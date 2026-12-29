@@ -277,6 +277,9 @@ export const quizResult = z
 
 export const feedback = z.object({ message: text("Feedback", 5, 1000) });
 
+export const question = z.object({ question: text("Question", 2, 200) });
+export const alertKey = z.object({ key: text("Alert", 3, 200) });
+
 export const recordId = z.object({ id: z.uuid({ error: "Id is not valid." }) });
 
 /* ---------- Checking ---------- */

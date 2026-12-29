@@ -36,6 +36,12 @@ function Page({ title, name = title, back, top, addButton = true, layout, childr
           </h1>
         </div>
         <span className="date">{shortDay(localToday())}</span>
+        {layout !== "ask" && (
+          <Link to="/ask" className={addButton ? "icon-button" : "ask-link"} aria-label="Ask a question">
+            <Icon name="ask" />
+            {!addButton && "Ask"}
+          </Link>
+        )}
         {addButton && (
           <button className="add-button" onClick={() => setAdding(true)}>
             <Icon name="plus" size={18} /> Add

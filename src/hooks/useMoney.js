@@ -8,3 +8,9 @@ export const useMoney = () => {
   const currency = useSession().user?.currency;
   return useCallback((value) => formatCurrency(value, currency), [currency]);
 };
+
+/** The same, with a proper minus sign for amounts below zero. */
+export const useSignedMoney = () => {
+  const money = useMoney();
+  return useCallback((value) => (value < 0 ? `− ${money(-value)}` : money(value)), [money]);
+};

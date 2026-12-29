@@ -25,6 +25,18 @@ export const weekday = (day) => format(day, { weekday: "long" });
 /** "Fri, 15 Jan" */
 export const shortDay = (day) => format(day, { weekday: "short", day: "numeric", month: "short" });
 
+/** "February 2027", "2027", "15 Jan 2027" or "5 Jan to 9 Mar 2027". */
+export const periodName = ({ from, to }) => {
+  const year = to.slice(0, 4);
+  if (from === to) return `${dayMonth(from)} ${year}`;
+  if (from === `${year}-01-01` && to === `${year}-12-31`) return year;
+
+  const lastDay = addDays(addMonths(`${to.slice(0, 7)}-01`, 1), -1);
+  if (from.endsWith("-01") && to === lastDay && from.slice(0, 7) === to.slice(0, 7)) return monthYear(from);
+  const start = from.slice(0, 4) === year ? dayMonth(from) : `${dayMonth(from)} ${from.slice(0, 4)}`;
+  return `${start} to ${dayMonth(to)} ${year}`;
+};
+
 /** "Today", "Yesterday", "Fri, 15 Jan", or "15 Jan 2025" in another year. */
 export const dayTitle = (day, today) => {
   if (day === today) return "Today";

@@ -179,4 +179,4 @@ const buildHome = async (user, today) => {
   };
 };
 
-module.exports = { buildHome, moneyIn };
+module.exports = { buildHome, keptFor, moneyIn };

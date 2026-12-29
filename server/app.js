@@ -44,6 +44,8 @@ app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/dashboard", protect, require("./routes/dashboardRoutes"));
 app.use("/api/budget", protect, require("./routes/budgetRoutes"));
 app.use("/api/transactions", protect, require("./routes/transactionRoutes"));
+app.use("/api/ask", protect, require("./routes/askRoutes"));
+app.use("/api/alerts", protect, require("./routes/alertRoutes"));
 app.use("/api/home", protect, require("./routes/homeRoutes"));
 app.use("/api/wealth", protect, require("./routes/wealthRoutes"));
 app.use("/api/debts", protect, require("./routes/debtRoutes"));
