@@ -6,12 +6,15 @@ import {
   FaPen,
   FaTrashCan
 } from "react-icons/fa6";
+import { useMoney } from "../../hooks/useMoney";
+import { formatDate } from "../../utils/formatDate";
 
 function InvestmentCard({
   investment,
   onEdit,
   onDelete
 }) {
+  const currency = useMoney();
   const {
     name,
     type,
@@ -33,19 +36,7 @@ function InvestmentCard({
 
   const isProfit = profit >= 0;
 
-  const currency = (value) =>
-    `₹${Number(value || 0).toLocaleString("en-IN")}`;
-
-  const formattedDate = purchaseDate
-    ? new Date(purchaseDate).toLocaleDateString(
-        "en-IN",
-        {
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
-        }
-      )
-    : "";
+  const formattedDate = formatDate(purchaseDate);
 
   return (
     <article className="portfolio-investment-card">

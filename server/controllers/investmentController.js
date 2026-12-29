@@ -1,6 +1,7 @@
 const Investment = require("../models/Investment");
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/apiResponse");
+const { roundMoney } = require("../utils/money");
 
 /* ========================= */
 /* CREATE INVESTMENT */
@@ -18,10 +19,10 @@ const createInvestment = asyncHandler(async (req, res) => {
     } = req.body;
 
     const normalizedInvestedAmount =
-      Number(investedAmount);
+      roundMoney(investedAmount);
 
     const normalizedCurrentValue =
-      Number(currentValue);
+      roundMoney(currentValue);
 
     if (!name || !type) {
       return res.status(400).json({
@@ -140,7 +141,7 @@ const updateInvestment = asyncHandler(async (req, res) => {
       updates.investedAmount !== undefined
     ) {
       const normalizedInvestedAmount =
-        Number(updates.investedAmount);
+        roundMoney(updates.investedAmount);
 
       if (
         !Number.isFinite(
@@ -163,7 +164,7 @@ const updateInvestment = asyncHandler(async (req, res) => {
       updates.currentValue !== undefined
     ) {
       const normalizedCurrentValue =
-        Number(updates.currentValue);
+        roundMoney(updates.currentValue);
 
       if (
         !Number.isFinite(
@@ -212,7 +213,7 @@ const updateInvestment = asyncHandler(async (req, res) => {
           $set: updates
         },
         {
-          new: true,
+          returnDocument: "after",
           runValidators: true
         }
       );

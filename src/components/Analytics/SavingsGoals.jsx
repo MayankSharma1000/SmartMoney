@@ -1,16 +1,12 @@
 import React from "react";
+import { useMoney } from "../../hooks/useMoney";
 
 function SavingsGoals({
   totalSavings = 0,
-  currency = "INR",
 }) {
   const savings = Number(totalSavings) || 0;
 
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = useMoney();
 
   return (
     <section className="analytics-card savings-goals-card">
@@ -29,7 +25,7 @@ function SavingsGoals({
           <p>Total Savings</p>
 
           <h1>
-            {formatter.format(savings)}
+            {money(savings)}
           </h1>
 
           <span>

@@ -10,26 +10,19 @@ const currencyLocales = {
   JPY: "ja-JP",
 };
 
-export function formatCurrency(
-  value = 0,
-  currency = "INR"
-) {
-  const safeCurrency =
-    currencyLocales[currency]
-      ? currency
-      : "INR";
+/** Shows paise or cents only when there are some. */
+export function formatCurrency(value = 0, currency = "INR") {
+  const code = currencyLocales[currency] ? currency : "INR";
+  const amount = Number(value) || 0;
 
-  const locale =
-    currencyLocales[safeCurrency];
+  const digits =
+    code === "JPY" || Number.isInteger(amount) ? 0 : 2;
 
-  const amount =
-    Number(value) || 0;
-
-  return new Intl.NumberFormat(locale, {
+  return new Intl.NumberFormat(currencyLocales[code], {
     style: "currency",
-    currency: safeCurrency,
-    maximumFractionDigits:
-      safeCurrency === "JPY" ? 0 : 0,
+    currency: code,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
   }).format(amount);
 }
 

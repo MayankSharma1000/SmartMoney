@@ -17,6 +17,8 @@ import {
   FaArrowTrendUp,
   FaChartLine
 } from "react-icons/fa6";
+import { useMoney } from "../../../hooks/useMoney";
+import { weeksSoFar } from "../../../utils/weeksSoFar";
 
 ChartJS.register(
   CategoryScale,
@@ -32,6 +34,8 @@ function MonthlyOverview({
   monthlyChart = [],
   variant = "default",
 }) {
+  const money = useMoney();
+
   const normalizedChart = monthlyChart.map(
     (item) => ({
       ...item,
@@ -58,8 +62,7 @@ function MonthlyOverview({
   const averageSpend =
     hasSpending && normalizedChart.length
       ? Math.round(
-          totalExpenses /
-            normalizedChart.length
+          totalExpenses / weeksSoFar()
         )
       : 0;
 
@@ -189,9 +192,7 @@ function MonthlyOverview({
 
         callbacks: {
           label: (context) =>
-            `₹${Number(
-              context.raw || 0
-            ).toLocaleString("en-IN")}`,
+            money(context.raw),
         },
       },
     },
@@ -237,9 +238,7 @@ function MonthlyOverview({
           },
 
           callback: (value) =>
-            `₹${Number(
-              value
-            ).toLocaleString("en-IN")}`,
+            money(value),
         },
       },
     },
@@ -289,10 +288,7 @@ function MonthlyOverview({
           <p>Total tracked</p>
 
           <h2>
-            ₹
-            {totalExpenses.toLocaleString(
-              "en-IN"
-            )}
+            {money(totalExpenses)}
           </h2>
         </div>
 
@@ -311,9 +307,7 @@ function MonthlyOverview({
 
           <strong>
             {hasSpending
-              ? `₹${averageSpend.toLocaleString(
-                  "en-IN"
-                )}`
+              ? money(averageSpend)
               : "—"}
           </strong>
         </div>

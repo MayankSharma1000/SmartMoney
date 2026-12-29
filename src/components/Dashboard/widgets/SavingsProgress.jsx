@@ -4,20 +4,16 @@ import "@/styles/dashboard/financial-widget.css";
 import "./SavingsProgress.css";
 
 import { FaPiggyBank } from "react-icons/fa";
+import { useMoney } from "../../../hooks/useMoney";
 
 function SavingsProgress({
   currentAmount = 0,
   targetAmount = 0,
-  currency = "INR",
 }) {
   const saved = Number(currentAmount) || 0;
   const target = Number(targetAmount) || 0;
 
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = useMoney();
 
   const hasGoal = target > 0;
 
@@ -65,7 +61,7 @@ function SavingsProgress({
       </div>
 
       <div className="widget-value">
-        {formatter.format(saved)}
+        {money(saved)}
       </div>
 
       {!hasGoal ? (
@@ -90,7 +86,7 @@ function SavingsProgress({
               <span>{progress}% complete</span>
 
               <span>
-                Goal {formatter.format(target)}
+                Goal {money(target)}
               </span>
             </div>
           </div>
@@ -102,7 +98,7 @@ function SavingsProgress({
               </span>
 
               <strong className="widget-metric-value">
-                {formatter.format(saved)}
+                {money(saved)}
               </strong>
             </div>
 
@@ -112,7 +108,7 @@ function SavingsProgress({
               </span>
 
               <strong className="widget-metric-value">
-                {formatter.format(remainingAmount)}
+                {money(remainingAmount)}
               </strong>
             </div>
           </div>
@@ -121,7 +117,7 @@ function SavingsProgress({
 
       <div className="widget-footer">
         {hasGoal
-          ? `Target ${formatter.format(target)}`
+          ? `Target ${money(target)}`
           : "Ready when you create your first goal"}
       </div>
     </Card>

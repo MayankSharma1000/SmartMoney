@@ -13,15 +13,22 @@ const {
   protect,
 } = require("../middleware/authMiddleware");
 
+const {
+  passwordLimiter,
+  registerLimiter,
+} = require("../middleware/credentialLimiter");
+
 const router = express.Router();
 
 router.post(
   "/register",
+  registerLimiter,
   registerUser
 );
 
 router.post(
   "/login",
+  passwordLimiter,
   loginUser
 );
 
@@ -40,12 +47,14 @@ router.patch(
 router.patch(
   "/password",
   protect,
+  passwordLimiter,
   changePassword
 );
 
 router.delete(
   "/account",
   protect,
+  passwordLimiter,
   deleteAccount
 );
 

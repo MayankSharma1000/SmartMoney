@@ -29,6 +29,11 @@ const userSchema = new mongoose.Schema(
       select: false
     },
 
+    tokenVersion: {
+      type: Number,
+      default: 0
+    },
+
     profilePicture: {
       type: String,
       default: ""
@@ -92,6 +97,7 @@ userSchema.set("toJSON", {
   versionKey: false,
   transform(doc, ret) {
     delete ret.password;
+    delete ret.tokenVersion;
     return ret;
   }
 });

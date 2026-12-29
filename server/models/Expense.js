@@ -58,9 +58,17 @@ const expenseSchema = new mongoose.Schema(
         "Credit Card",
         "Debit Card",
         "Net Banking",
+        "Auto Debit",
         "Other"
       ],
       default: "Cash"
+    },
+
+    /* Set when a recurring bill created this expense. */
+    recurringExpense: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "RecurringExpense",
+      default: null
     }
   },
   {

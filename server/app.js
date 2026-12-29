@@ -1,7 +1,6 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
-const rateLimit = require("express-rate-limit");
 const mongoSanitize = require("express-mongo-sanitize");
 const morgan = require("morgan");
 
@@ -17,6 +16,7 @@ const feedbackRoutes = require("./routes/feedbackRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
 const errorHandler = require("./middleware/errorHandler");
+const { setToday } = require("./utils/calendar");
 
 const app = express();
 
@@ -27,19 +27,6 @@ const app = express();
 if (process.env.NODE_ENV !== "test") {
   app.use(morgan("dev"));
 }
-
-/* ========================= */
-/* SECURITY */
-/* ========================= */
-
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 10,
-  message: {
-    success: false,
-    message: "Too many login attempts. Try again later."
-  }
-});
 
 /* ========================= */
 /* MIDDLEWARE */
@@ -61,7 +48,10 @@ app.use(
         return callback(null, true);
       }
 
-      return callback(new Error("Not allowed by CORS"));
+      const error = new Error("Not allowed by CORS");
+      error.statusCode = 403;
+
+      return callback(error);
     },
     credentials: true
   })
@@ -79,6 +69,8 @@ app.use(
 
 app.use(mongoSanitize());
 
+app.use(setToday);
+
 /* ========================= */
 /* HEALTH CHECK */
 /* ========================= */
@@ -86,7 +78,7 @@ app.use(mongoSanitize());
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "Smart Expense Tracker API Running 🚀"
+    message: "SmartMoney API is running"
   });
 });
 
@@ -94,15 +86,7 @@ app.get("/", (req, res) => {
 /* ROUTES */
 /* ========================= */
 
-if (process.env.NODE_ENV === "test") {
-  app.use("/api/auth", authRoutes);
-} else {
-  app.use(
-    "/api/auth",
-    authLimiter,
-    authRoutes
-  );
-}
+app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/budget", budgetRoutes);
 app.use("/api/expenses", expenseRoutes);
