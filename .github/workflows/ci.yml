@@ -17,6 +17,19 @@ jobs:
 
     timeout-minutes: 15
 
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: smartmoney_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 3s
+          --health-retries 20
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,6 +45,11 @@ jobs:
 
       - name: Run test suite
         run: npm test
+
+      - name: Run the API tests on a real Postgres server
+        run: npm run test:api -- --no-file-parallelism
+        env:
+          TEST_DATABASE_URL: postgres://postgres:test@localhost:5432/smartmoney_test
 
       - name: Build production application
         run: npm run build

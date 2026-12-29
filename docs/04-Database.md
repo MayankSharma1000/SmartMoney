@@ -1,30 +1,43 @@
 # Database
 
-SmartMoney uses MongoDB with Mongoose for data persistence.
+SmartMoney uses Postgres.
 
-## Models
+- **With `DATABASE_URL`** it connects to that server.
+- **Without it** it runs Postgres inside the app and keeps the data in `~/.smartmoney/database`. This is for one computer, and only one process can open it at a time. It is outside the project folder because cloud sync can damage a live database.
 
-### User
-Stores user account and profile information.
+## Tables
 
-### Expense
-Stores individual financial transactions and expense information.
+| Table | Holds |
+| --- | --- |
+| `users` | Account, date of birth, income, currency |
+| `sessions` | Who is logged in |
+| `transactions` | Every expense (and income, later) |
+| `recurring` | Bills and when they are next due |
+| `budgets` | One amount per month |
+| `goals` | Savings goals |
+| `holdings` | Investments |
+| `feedback` | Messages from users |
 
-### Budget
-Stores budget configuration and monthly budget information.
+The database itself refuses negative amounts, savings above the target, and two budgets for one month. Deleting a user deletes everything they own.
 
-### Savings
-Stores savings goals and progress.
+## Changing the tables
 
-### Investment
-Stores investment and portfolio information.
+Add a new numbered file to `server/db/migrations`. It runs once, when the server next starts. Never edit a file that has already run.
 
-### RecurringExpense
-Stores repeating financial obligations.
+## Bringing your data from MongoDB
 
-### Feedback
-Stores application feedback.
+1. Start MongoDB, and keep `MONGO_URI` in `.env`.
+2. Stop SmartMoney.
+3. Check first. This saves nothing:
 
-## Data Access
+   ```bash
+   npm run import:mongo -- --check
+   ```
 
-Database operations are separated through repository modules for users, expenses, budgets, savings, investments, and recurring expenses.
+4. Import:
+
+   ```bash
+   npm run import:mongo
+   ```
+
+It only reads from MongoDB. Rows and totals are compared for every user, and any difference undoes the whole import. Running it again skips users who are already there. Passwords keep working. Each user is asked for their date of birth at the next login, and can make a recovery code in Settings.

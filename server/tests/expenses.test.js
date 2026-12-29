@@ -1,5 +1,6 @@
 const request = require("supertest");
 const app = require("../app");
+const { createUser } = require("./helpers");
 
 /* ========================= */
 /* TEST HELPERS */
@@ -7,19 +8,7 @@ const app = require("../app");
 
 const createUserAndToken = async (
   email = "expense-user@example.com"
-) => {
-  const response =
-    await request(app)
-      .post("/api/auth/register")
-      .send({
-        name: "Expense User",
-        email,
-        password: "Password123"
-      })
-      .expect(201);
-
-  return response.body.token;
-};
+) => (await createUser({ email })).cookie;
 
 const validExpense = {
   title: "Groceries",
@@ -61,8 +50,8 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validExpense)
         .expect(201);
@@ -78,7 +67,7 @@ describe("Expense API", () => {
         validExpense.paymentMethod
     });
 
-    expect(response.body.data._id).toEqual(
+    expect(response.body.data.id).toEqual(
       expect.any(String)
     );
   });
@@ -91,8 +80,8 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validExpense,
@@ -115,8 +104,8 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validExpense,
@@ -135,8 +124,8 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validExpense,
@@ -162,8 +151,8 @@ describe("Expense API", () => {
     await request(app)
       .post("/api/expenses")
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send(validExpense)
       .expect(201);
@@ -172,8 +161,8 @@ describe("Expense API", () => {
       await request(app)
         .get("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -203,8 +192,8 @@ describe("Expense API", () => {
     await request(app)
       .post("/api/expenses")
       .set(
-        "Authorization",
-        `Bearer ${firstToken}`
+        "Cookie",
+        firstToken
       )
       .send(validExpense)
       .expect(201);
@@ -213,8 +202,8 @@ describe("Expense API", () => {
       await request(app)
         .get("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${secondToken}`
+          "Cookie",
+          secondToken
         )
         .expect(200);
 
@@ -237,14 +226,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -252,8 +241,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Updated Groceries",
@@ -280,14 +269,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -295,8 +284,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           amount: -1
@@ -318,14 +307,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -333,8 +322,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           amount: "not-a-number"
@@ -356,14 +345,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -371,8 +360,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           date: "invalid-date"
@@ -401,14 +390,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -416,8 +405,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${otherToken}`
+          "Cookie",
+          otherToken
         )
         .send({
           title: "Unauthorized Update"
@@ -442,14 +431,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -457,8 +446,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -468,8 +457,8 @@ describe("Expense API", () => {
       await request(app)
         .get("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -491,14 +480,14 @@ describe("Expense API", () => {
       await request(app)
         .post("/api/expenses")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .send(validExpense)
         .expect(201);
 
     const expenseId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
@@ -506,8 +495,8 @@ describe("Expense API", () => {
           `/api/expenses/${expenseId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${otherToken}`
+          "Cookie",
+          otherToken
         )
         .expect(404);
 

@@ -1,10 +1,10 @@
 # SmartMoney
 
-SmartMoney is a full-stack personal finance management application built with React, Node.js, Express, and MongoDB.
+SmartMoney is a full-stack personal finance management application built with React, Node.js, Express and Postgres.
 
 ## Features
 
-- Secure authentication and protected routes
+- Accounts with a recovery code, and logins that really end when you log out
 - Expense tracking and categorization
 - Monthly budget management
 - Savings goals and progress tracking
@@ -17,7 +17,7 @@ SmartMoney is a full-stack personal finance management application built with Re
 
 ## Tech Stack
 
-React, Vite, Node.js, Express.js, MongoDB, Mongoose, JWT, Axios, Recharts, Chart.js, jsPDF, ExcelJS.
+React, Vite, Node.js, Express.js, Postgres, Zod, Axios, Recharts, Chart.js, jsPDF, ExcelJS.
 
 ## Screenshots
 
@@ -49,7 +49,7 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env` first and fill in `MONGO_URI` and `JWT_SECRET`.
+That is all: with no settings, the data is kept on your computer in `~/.smartmoney`. See [Database](docs/04-Database.md) to use a Postgres server or bring your data from MongoDB. Needs Node 22.12 or newer.
 
 `npm test` runs every test. It uses its own temporary database, never yours.
 

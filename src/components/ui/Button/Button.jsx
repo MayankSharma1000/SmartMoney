@@ -17,7 +17,9 @@ function Button({
 
     type = "button",
 
-    disabled = false
+    loading = false,
+
+    disabled = loading
 
 }) {
 

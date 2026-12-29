@@ -109,7 +109,7 @@ function Savings() {
 
         setGoals((prev) =>
           prev.map((goal) =>
-            goal._id === editingId
+            goal.id === editingId
               ? response.data
               : goal
           )
@@ -155,7 +155,7 @@ function Savings() {
 
   const handleEdit = (goal) => {
 
-    setEditingId(goal._id);
+    setEditingId(goal.id);
 
     setFormData({
       title: goal.title || "",
@@ -186,7 +186,7 @@ function Savings() {
 
       await deleteSavingsGoal(id);
 
-      setGoals((prev) => prev.filter((goal) => goal._id !== id));
+      setGoals((prev) => prev.filter((goal) => goal.id !== id));
     } catch (err) {
       setError(
         err.response?.data?.message || "Failed to delete savings goal."

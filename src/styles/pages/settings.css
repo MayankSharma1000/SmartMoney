@@ -710,3 +710,8 @@
   margin: 0;
   padding: 0 0 32px;
 }
+
+.settings-form + .settings-form,
+.settings-form + .recovery-code {
+  margin-top: 24px;
+}

@@ -1,12 +1,3 @@
-export const categories = [
-  "All",
-  "Food",
-  "Transport",
-  "Shopping",
-  "Bills",
-  "Entertainment",
-  "Health",
-  "Education",
-  "Travel",
-  "Other"
-];
+import { EXPENSE_CATEGORIES } from "../../shared/options.mjs";
+
+export const categories = ["All", ...EXPENSE_CATEGORIES];

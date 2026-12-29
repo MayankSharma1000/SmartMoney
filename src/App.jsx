@@ -39,6 +39,10 @@ const Onboarding = lazy(
   () => import("./pages/Onboarding.jsx")
 );
 
+const Recover = lazy(
+  () => import("./pages/Recover.jsx")
+);
+
 const RecurringExpenses = lazy(
   () => import("./pages/RecurringExpenses.jsx")
 );
@@ -98,6 +102,11 @@ function App() {
         <Route
           path="/register"
           element={<Register />}
+        />
+
+        <Route
+          path="/recover"
+          element={<Recover />}
         />
 
         <Route

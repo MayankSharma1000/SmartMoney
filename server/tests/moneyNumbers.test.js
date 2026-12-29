@@ -1,6 +1,4 @@
-const Expense = require("../models/Expense");
-const RecurringExpense = require("../models/RecurringExpense");
-const User = require("../models/User");
+const { Expense, RecurringExpense, updateUser } = require("./records");
 const { createUser, day } = require("./helpers");
 
 const inUTC = (req) => req.set("X-Timezone", "UTC");
@@ -57,7 +55,7 @@ describe("Totals", () => {
           .set("X-Timezone", zone)
           .send({ title: "Lunch", category: "Food", amount: 5 })
           .expect(201)
-      ).body.data.date.slice(0, 10);
+      ).body.data.date;
 
     const localDay = (zone) =>
       new Intl.DateTimeFormat("en-CA", { timeZone: zone }).format(new Date());
@@ -84,17 +82,17 @@ describe("Recurring bills", () => {
     expect(data.recentTransactions[0].title).toBe("Rent");
 
     const bill = await RecurringExpense.findOne();
-    expect(bill.nextDueDate.getTime()).toBeGreaterThan(Date.now());
+    expect(bill.nextDueDate > day(0)).toBe(true);
   });
 
   test("is never counted twice, even when screens load at the same moment", async () => {
-    const { api } = await createUser();
-    await RecurringExpense.create({ ...rent(), user: (await User.findOne())._id });
+    const { api, id } = await createUser();
+    await RecurringExpense.create({ ...rent(), user: id });
 
     await Promise.all(Array.from({ length: 6 }, () => summary(api)));
 
     expect((await summary(api)).totalExpenses).toBe(100);
-    expect(await Expense.countDocuments()).toBe(1);
+    expect(await Expense.count()).toBe(1);
   });
 
   test("a payment already typed in by hand is not added again", async () => {
@@ -121,7 +119,7 @@ describe("Recurring bills", () => {
     await inUTC(api("post", "/api/recurring-expenses")).send(rent()).expect(201);
 
     const { body } = await inUTC(api("get", "/api/expenses")).expect(200);
-    await api("delete", `/api/expenses/${body.data.expenses[0]._id}`).expect(200);
+    await api("delete", `/api/expenses/${body.data.expenses[0].id}`).expect(200);
 
     expect((await summary(api)).totalExpenses).toBe(0);
   });
@@ -130,7 +128,7 @@ describe("Recurring bills", () => {
 describe("Health score and savings rate", () => {
   test("are based on typical full months, not on how early in the month it is", async () => {
     const { api, id } = await createUser();
-    await User.updateOne({ _id: id }, { monthlyIncome: 1000 });
+    await updateUser(id, { monthlyIncome: 1000 });
     await Expense.create([
       expense(id, 900, monthsAgo(1)),
       expense(id, 700, monthsAgo(2))
@@ -145,7 +143,7 @@ describe("Health score and savings rate", () => {
 
   test("one expensive month does not change what is usual, but does lower the score", async () => {
     const { api, id } = await createUser();
-    await User.updateOne({ _id: id }, { monthlyIncome: 1000 });
+    await updateUser(id, { monthlyIncome: 1000 });
     await Expense.create(expense(id, 300, monthsAgo(1)));
     const before = await summary(api);
 
@@ -159,7 +157,7 @@ describe("Health score and savings rate", () => {
 
   test("say there is not enough data instead of guessing", async () => {
     const { api, id } = await createUser();
-    await User.updateOne({ _id: id }, { monthlyIncome: 1000 });
+    await updateUser(id, { monthlyIncome: 1000 });
 
     const data = await summary(api);
     expect(data.savingsRate).toBeNull();
@@ -169,7 +167,7 @@ describe("Health score and savings rate", () => {
 
   test("spending more than you earn gives a negative savings rate", async () => {
     const { api, id } = await createUser();
-    await User.updateOne({ _id: id }, { monthlyIncome: 1000 });
+    await updateUser(id, { monthlyIncome: 1000 });
     await Expense.create(expense(id, 1500, monthsAgo(1)));
 
     expect((await summary(api)).savingsRate).toBe(-50);
@@ -178,9 +176,8 @@ describe("Health score and savings rate", () => {
 
 describe("Due dates", () => {
   const { nextDate, postDueBills } = require("../services/recurringService");
-  const date = (text) => new Date(`${text}T00:00:00.000Z`);
   const next = (from, frequency, dueDay) =>
-    nextDate(date(from), frequency, dueDay).toISOString().slice(0, 10);
+    nextDate(from, frequency, dueDay);
 
   test.each([
     ["2026-01-31", "Monthly", 31, "2026-02-28"],
@@ -199,20 +196,18 @@ describe("Due dates", () => {
     const bill = (title, nextDueDate) =>
       RecurringExpense.create({ ...rent({ title, nextDueDate }), user: id });
 
-    await bill("Gym", date("2026-01-31"));
-    await bill("Very old", date("2020-01-10"));
+    await bill("Gym", "2026-01-31");
+    await bill("Very old", "2020-01-10");
 
-    await postDueBills(id, date("2026-04-15"));
+    await postDueBills(id, "2026-04-15");
 
     const dates = async (title) =>
-      (await Expense.find({ title }).sort("date")).map((e) =>
-        e.date.toISOString().slice(0, 10)
-      );
+      (await Expense.find({ title })).map((e) => e.date).sort();
 
     expect(await dates("Gym")).toEqual(["2026-01-31", "2026-02-28", "2026-03-31"]);
     expect(await dates("Very old")).toHaveLength(12);
     expect((await RecurringExpense.findOne({ title: "Gym" })).nextDueDate).toEqual(
-      date("2026-04-30")
+      "2026-04-30"
     );
   });
 });

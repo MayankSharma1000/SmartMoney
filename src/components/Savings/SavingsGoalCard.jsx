@@ -56,7 +56,7 @@ function SavingsGoalCard({
 
           <Button
             className="delete-goal-btn"
-            onClick={() => handleDelete(goal._id)}
+            onClick={() => handleDelete(goal.id)}
           >
             <FaTrash />
           </Button>

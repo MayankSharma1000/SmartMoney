@@ -1,87 +1,15 @@
-import axios from "axios";
+import { api } from "../config/http";
 
-import { API_URL } from "../config/api";
+export const getCurrentUser = () => api.get("/auth/me");
+export const registerUser = (details) => api.post("/auth/register", details);
+export const loginUser = (details) => api.post("/auth/login", details);
+export const recoverAccount = (details) => api.post("/auth/recover", details);
+export const logoutUser = () => api.post("/auth/logout");
 
-const AUTH_API_URL = `${API_URL}/auth`;
+export const addDateOfBirth = (dateOfBirth) =>
+  api.patch("/auth/date-of-birth", { dateOfBirth });
 
-/* ========================= */
-/* REGISTER */
-/* ========================= */
-
-export const registerUser = async (userData) => {
-  const response = await axios.post(
-    `${AUTH_API_URL}/register`,
-    userData
-  );
-
-  return response.data;
-};
-
-/* ========================= */
-/* LOGIN */
-/* ========================= */
-
-export const loginUser = async (userData) => {
-  const response = await axios.post(
-    `${AUTH_API_URL}/login`,
-    userData
-  );
-
-  return response.data;
-};
-
-/* ========================= */
-/* AUTH HEADER */
-/* ========================= */
-
-export const getAuthHeader = () => {
-  const token =
-    localStorage.getItem("token");
-
-  return {
-    headers: {
-      Authorization: `Bearer ${token}`
-    }
-  };
-};
-/* ========================= */
-/* SETTINGS / PROFILE */
-/* ========================= */
-
-export const updateUserProfile = async (
-  profileData
-) => {
-  const response = await axios.patch(
-    `${AUTH_API_URL}/profile`,
-    profileData,
-    getAuthHeader()
-  );
-
-  return response.data;
-};
-
-export const changeUserPassword = async (
-  passwordData
-) => {
-  const response = await axios.patch(
-    `${AUTH_API_URL}/password`,
-    passwordData,
-    getAuthHeader()
-  );
-
-  return response.data;
-};
-
-export const deleteUserAccount = async (
-  credentials
-) => {
-  const response = await axios.delete(
-    `${AUTH_API_URL}/account`,
-    {
-      ...getAuthHeader(),
-      data: credentials,
-    }
-  );
-
-  return response.data;
-};
+export const updateUserProfile = (profile) => api.patch("/auth/profile", profile);
+export const changeUserPassword = (passwords) => api.patch("/auth/password", passwords);
+export const createRecoveryCode = (password) => api.post("/auth/recovery-code", { password });
+export const deleteUserAccount = (confirmation) => api.delete("/auth/account", confirmation);

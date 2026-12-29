@@ -1,13 +1,11 @@
 /*
- * A date such as a purchase date is a calendar day, not a moment in time.
- * It is stored as midnight UTC of that day, so month limits are UTC months and
- * only "what day is it today" depends on where the user is.
+ * A date such as a purchase date is a calendar day, not a moment in time, so it
+ * is text everywhere: "2026-12-29". Only "what day is it today" depends on where
+ * the user is.
  */
 
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December"
-];
+const toDate = (day) => new Date(`${day}T00:00:00.000Z`);
+const toDay = (date) => date.toISOString().slice(0, 10);
 
 const dayFormatter = (timeZone) =>
   new Intl.DateTimeFormat("en-CA", {
@@ -18,29 +16,28 @@ const dayFormatter = (timeZone) =>
   });
 
 /** Today's calendar day in `timeZone`; an unknown zone falls back to the server's. */
-const todayIn = (timeZone) => {
-  let formatter;
+const todayIn = (timeZone, now = new Date()) => {
   try {
-    formatter = dayFormatter(timeZone);
+    return dayFormatter(timeZone).format(now);
   } catch {
-    formatter = dayFormatter(undefined);
+    return dayFormatter(undefined).format(now);
   }
-  return new Date(`${formatter.format(new Date())}T00:00:00.000Z`);
 };
 
-const startOfMonth = (day, offset = 0) =>
-  new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth() + offset, 1));
+const startOfMonth = (day, offset = 0) => {
+  const date = toDate(day);
+  return toDay(new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + offset, 1)));
+};
 
 /** Same day `count` months later, or the last day of a shorter month. */
-const addMonths = (day, count, dayOfMonth = day.getUTCDate()) => {
+const addMonths = (day, count, dayOfMonth = Number(day.slice(8))) => {
   const first = startOfMonth(day, count);
-  const lastDay = new Date(startOfMonth(first, 1) - 1).getUTCDate();
-  first.setUTCDate(Math.min(dayOfMonth, lastDay));
-  return first;
+  const lastDay = Number(addDays(startOfMonth(first, 1), -1).slice(8));
+  return `${first.slice(0, 8)}${String(Math.min(dayOfMonth, lastDay)).padStart(2, "0")}`;
 };
 
 const addDays = (day, count) =>
-  new Date(day.getTime() + count * 24 * 60 * 60 * 1000);
+  toDay(new Date(toDate(day).getTime() + count * 24 * 60 * 60 * 1000));
 
 /** Express middleware: sets `req.today` from the browser's timezone. */
 const setToday = (req, res, next) => {
@@ -48,11 +45,4 @@ const setToday = (req, res, next) => {
   next();
 };
 
-module.exports = {
-  MONTHS,
-  todayIn,
-  startOfMonth,
-  addMonths,
-  addDays,
-  setToday
-};
+module.exports = { todayIn, startOfMonth, addMonths, addDays, setToday };

@@ -1,21 +1,22 @@
-const Feedback = require("../models/Feedback");
-const User = require("../models/User");
-const { app, request, createUser, PASSWORD } = require("./helpers");
-
-const NEW_PASSWORD = "Different456!";
+const db = require("../db");
+const { app, request, createUser, day, PASSWORD, ADULT_BIRTHDAY } = require("./helpers");
 
 describe("Bad input gets a clear 400, never a 500", () => {
   test.each([
     ["an id that is not an id", "put", "/api/expenses/not-an-id", { title: "Lunch" }],
     ["an unknown category", "post", "/api/expenses", { title: "Lunch", category: "Nope", amount: 5 }],
     ["a one-letter title", "post", "/api/savings", { title: "x", targetAmount: 5 }],
-    ["an object as a title", "post", "/api/expenses", { title: { a: 1 }, category: "Food", amount: 5 }]
+    ["an object as a title", "post", "/api/expenses", { title: { a: 1 }, category: "Food", amount: 5 }],
+    ["a day that does not exist", "post", "/api/expenses", { title: "Lunch", category: "Food", amount: 5, date: "2026-02-30" }],
+    ["an amount too big to be exact", "post", "/api/expenses", { title: "Lunch", category: "Food", amount: 1e15 }],
+    ["a zero byte", "post", "/api/expenses", { title: "Lunch\u0000", category: "Food", amount: 5 }],
+    ["a list instead of a record", "post", "/api/expenses", []]
   ])("%s", async (_, method, url, payload) => {
     const { api } = await createUser();
     const { body } = await api(method, url).send(payload).expect(400);
 
     expect(body.success).toBe(false);
-    expect(body.message).not.toMatch(/Cast|validation failed|`|ObjectId/);
+    expect(body.message).not.toMatch(/undefined|expected|received|syntax|constraint/i);
   });
 
   test("a login whose email is an object", async () => {
@@ -28,7 +29,7 @@ describe("Bad input gets a clear 400, never a 500", () => {
   test("a registration without a name", async () => {
     await request(app)
       .post("/api/auth/register")
-      .send({ email: "noname@example.com", password: PASSWORD })
+      .send({ email: "noname@example.com", password: PASSWORD, dateOfBirth: ADULT_BIRTHDAY })
       .expect(400);
   });
 
@@ -44,48 +45,71 @@ describe("Bad input gets a clear 400, never a 500", () => {
 
   test("unexpected failures do not reveal internal details", async () => {
     const { api } = await createUser();
-    const spy = jest
-      .spyOn(Feedback, "find")
-      .mockImplementation(() => {
-        throw new Error("mongodb://secret-host refused");
-      });
 
-    const { body } = await api("get", "/api/feedback").expect(500);
-    spy.mockRestore();
+    await db.exec("alter table feedback rename to secret_table_name");
+    const { body } = await api("get", "/api/feedback");
+    await db.exec("alter table secret_table_name rename to feedback");
 
-    expect(JSON.stringify(body)).not.toContain("secret-host");
+    expect(body).toEqual({ success: false, message: "Something went wrong. Please try again." });
   });
 });
 
-describe("Password change", () => {
-  test("ends every older login and keeps this one going", async () => {
+describe("Text is only ever text", () => {
+  test("quotes and SQL in a title or a search are stored and matched as typed", async () => {
     const { api } = await createUser();
+    const title = "x'); drop table users; --";
+    await api("post", "/api/expenses").send({ title, category: "Food", amount: 5 }).expect(201);
 
-    const { body } = await api("patch", "/api/auth/password")
-      .send({ currentPassword: PASSWORD, newPassword: NEW_PASSWORD })
-      .expect(200);
+    const { body } = await api("get", "/api/expenses").query({ search: title }).expect(200);
+    expect(body.data.expenses[0].title).toBe(title);
+  });
+});
 
-    await api("get", "/api/budget").expect(401);
-    await api("get", "/api/budget", body.token).expect(200);
+describe("Other websites", () => {
+  const from = (origin) =>
+    request(app).get("/api/auth/me").set("Host", "smartmoney.example").set("Origin", origin);
+
+  test("cannot call the API, but the app's own address can", async () => {
+    await from("https://evil.example").expect(403);
+    await from("null").expect(403);
+    await from("https://smartmoney.example").expect(200);
+    await from("http://localhost:5173").expect(200);
   });
 
-  test("a wrong current password is not reported as being logged out", async () => {
-    const { api } = await createUser();
-    await api("patch", "/api/auth/password")
-      .send({ currentPassword: "Wrong1234", newPassword: NEW_PASSWORD })
+  test("cannot send a plain form", async () => {
+    await request(app)
+      .post("/api/auth/login")
+      .type("form")
+      .send({ email: "a@example.com", password: PASSWORD })
       .expect(400);
   });
 });
 
-test("deleting an account removes everything, including feedback", async () => {
-  const { api } = await createUser();
-  await api("post", "/api/feedback").send({ message: "Nice app" }).expect(201);
-  await api("delete", "/api/auth/account")
+test("deleting an account removes everything that belongs to it, and nothing else", async () => {
+  const leaver = await createUser();
+  const stayer = await createUser();
+
+  for (const { api } of [leaver, stayer]) {
+    const send = (url, body) => api("post", url).send(body).expect((r) => expect(r.status).toBeLessThan(300));
+    await send("/api/feedback", { message: "Nice app" });
+    await send("/api/expenses", { title: "Lunch", category: "Food", amount: 5 });
+    await send("/api/savings", { title: "Bike", targetAmount: 100 });
+    await send("/api/budget", { monthlyBudget: 100 });
+    await send("/api/recurring-expenses", { title: "Rent", amount: 100, nextDueDate: day(-3) });
+    await send("/api/investments", { name: "Fund", type: "ETF", investedAmount: 10, currentValue: 11 });
+  }
+
+  await leaver.api("delete", "/api/auth/account")
+    .send({ password: "Wrong1234", confirmation: "DELETE" })
+    .expect(400);
+  await leaver.api("delete", "/api/auth/account")
     .send({ password: PASSWORD, confirmation: "DELETE" })
     .expect(200);
 
-  expect(await Feedback.countDocuments()).toBe(0);
-  expect(await User.countDocuments()).toBe(0);
+  for (const table of ["sessions", "transactions", "goals", "budgets", "recurring", "holdings", "feedback"]) {
+    const owners = await db.query(`select distinct user_id from ${table}`);
+    expect(owners, table).toEqual([{ user_id: stayer.id }]);
+  }
 });
 
 describe("Login limiter", () => {

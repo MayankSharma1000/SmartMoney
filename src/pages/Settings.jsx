@@ -28,6 +28,7 @@ import {
 } from "react-icons/fa";
 
 import AppShell from "@/components/layout/AppShell/AppShell";
+import RecoveryCodeSettings from "@/components/Settings/RecoveryCodeSettings";
 
 import {
   useAuth,
@@ -112,7 +113,6 @@ function Settings() {
   const {
     user,
     logout,
-    updateToken,
     updateUser,
   } = useAuth();
 
@@ -310,39 +310,10 @@ function Settings() {
     try {
       setBudgetSaving(true);
 
-      const now =
-        new Date();
-
-      const month =
-        now.toLocaleString(
-          "default",
-          {
-            month: "long",
-          }
-        );
-
-      const year =
-        now.getFullYear();
-
       const response =
-        await setBudget({
-          monthlyBudget: amount,
-          month,
-          year,
-        });
+        await setBudget({ monthlyBudget: amount });
 
-      const savedBudget =
-        response?.data ||
-        response?.budget ||
-        {
-          monthlyBudget: amount,
-          month,
-          year,
-        };
-
-      setBudgetState(
-        savedBudget
-      );
+      setBudgetState(response.data);
 
       setMessage(
         "Monthly budget updated successfully."
@@ -376,15 +347,12 @@ function Settings() {
       try {
         setPasswordSaving(true);
 
-        const response =
-          await changeUserPassword({
+        await changeUserPassword({
             currentPassword:
               passwordForm.currentPassword,
             newPassword:
               passwordForm.newPassword,
           });
-
-        updateToken(response.token);
 
         setPasswordForm({
           currentPassword: "",
@@ -393,8 +361,7 @@ function Settings() {
         });
 
         setMessage(
-          response.message ||
-          "Password changed successfully."
+          "Password changed. Every other device has been logged out."
         );
       } catch (err) {
         showError(
@@ -460,15 +427,18 @@ function Settings() {
       }
     };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    clearFeedback();
 
-    navigate(
-      "/login",
-      {
-        replace: true,
-      }
-    );
+    try {
+      await logout();
+      navigate("/login", { replace: true });
+    } catch (err) {
+      showError(
+        err,
+        "We could not log you out. Check your connection and try again."
+      );
+    }
   };
 
   const handleDeleteAccount =
@@ -506,7 +476,7 @@ function Settings() {
             deleteForm.confirmation,
         });
 
-        logout();
+        await logout();
 
         navigate(
           "/login",
@@ -863,6 +833,8 @@ function Settings() {
                   : "Change Password"}
               </button>
             </form>
+
+            <RecoveryCodeSettings />
           </section>
           </div>
 

@@ -177,7 +177,7 @@ function Support() {
                 ) : (
             <div className="feedback-list">
               {feedbackList.map((item) => (
-                <div className="feedback-item" key={item._id}>
+                <div className="feedback-item" key={item.id}>
                   <p>{item.message}</p>
 
                   <div className="feedback-meta">

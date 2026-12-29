@@ -44,7 +44,7 @@ function InvestmentList({
 
                         <InvestmentCard
 
-                            key={investment._id}
+                            key={investment.id}
 
                             investment={investment}
 
