@@ -296,7 +296,7 @@ function RecurringExpenses() {
       setItems((prev) =>
         prev.filter(
           (item) =>
-            (item._id || item.id) !== id
+            (item.id) !== id
         )
       );
     } catch (err) {
@@ -731,7 +731,7 @@ function RecurringExpenses() {
                       })
                       .map((item) => {
                         const itemId =
-                          item._id || item.id;
+                          item.id;
 
                         const categoryClass = (
                           item.category || "Other"

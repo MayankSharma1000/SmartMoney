@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
 import {
@@ -17,26 +17,26 @@ import {
 
 import AppShell from "../components/layout/AppShell/AppShell";
 import { categories } from "../constants/categories";
+import { PAYMENT_METHODS } from "../../shared/options.mjs";
 import { ITEMS_PER_PAGE } from "../constants/pagination";
 import { categoryIcons } from "../utils/categoryIcons.jsx";
 
 import {
   addExpense,
-  deleteExpense,
-  getExpenses
+  deleteExpense
 } from "../services/expenseService.js";
 
 import "../styles/pages/expenses.css";
+import { useExpenseList } from "../hooks/useExpenseList";
 import { useMoney } from "../hooks/useMoney";
 import { formatDate } from "../utils/formatDate";
+import { pageNumbers } from "../utils/pageNumbers";
 
 
 function Expenses() {
   const formatCurrency = useMoney();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [expenses, setExpenses] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -58,111 +58,33 @@ function Expenses() {
     paymentMethod: "UPI"
   });
 
-  const fetchExpenses = async () => {
-    try {
-      setLoading(true);
-      setError("");
+  const {
+    expenses,
+    count,
+    page: shownPage,
+    pages: totalPages,
+    totals,
+    loading,
+    error: loadError,
+    reload
+  } = useExpenseList({
+    page: currentPage,
+    search: searchText.trim(),
+    category: selectedCategory,
+    paymentMethod: selectedPayment
+  });
 
-      const data = await getExpenses();
-      setExpenses(data.data?.expenses || []);
-    } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Failed to load expenses. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchExpenses();
-  }, []);
+  const isFiltered =
+    Boolean(searchText.trim()) ||
+    selectedCategory !== "All" ||
+    selectedPayment !== "All";
 
   useEffect(() => {
     setSearchText(searchParams.get("search") || "");
   }, [searchParams]);
 
-  const totalExpense = useMemo(
-    () =>
-      expenses.reduce(
-        (sum, expense) => sum + Number(expense.amount || 0),
-        0
-      ),
-    [expenses]
-  );
-
-  const dailyAverage = useMemo(() => {
-    if (!expenses.length) return 0;
-
-    const datedExpenses = expenses.filter((expense) => expense.date);
-
-    if (!datedExpenses.length) {
-      return totalExpense / expenses.length;
-    }
-
-    const uniqueDays = new Set(
-      datedExpenses.map((expense) =>
-        new Date(expense.date).toDateString()
-      )
-    );
-
-    return totalExpense / Math.max(uniqueDays.size, 1);
-  }, [expenses, totalExpense]);
-
-  const highestExpense = useMemo(
-    () =>
-      expenses.reduce(
-        (highest, expense) =>
-          Math.max(highest, Number(expense.amount || 0)),
-        0
-      ),
-    [expenses]
-  );
-
-  const filteredExpenses = useMemo(() => {
-    return expenses.filter((expense) => {
-      const searchValue = searchText.toLowerCase().trim();
-
-      const matchesSearch =
-        !searchValue ||
-        expense.title?.toLowerCase().includes(searchValue) ||
-        expense.category?.toLowerCase().includes(searchValue) ||
-        expense.paymentMethod?.toLowerCase().includes(searchValue) ||
-        expense.note?.toLowerCase().includes(searchValue);
-
-      const matchesCategory =
-        selectedCategory === "All" ||
-        expense.category === selectedCategory;
-
-      const matchesPayment =
-        selectedPayment === "All" ||
-        (expense.paymentMethod || "UPI") === selectedPayment;
-
-      return matchesSearch && matchesCategory && matchesPayment;
-    });
-  }, [expenses, searchText, selectedCategory, selectedPayment]);
-
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filteredExpenses.length / ITEMS_PER_PAGE)
-  );
-
-  const safeCurrentPage = Math.min(currentPage, totalPages);
-
-  const currentExpenses = filteredExpenses.slice(
-    (safeCurrentPage - 1) * ITEMS_PER_PAGE,
-    safeCurrentPage * ITEMS_PER_PAGE
-  );
-
-  const resultStart = filteredExpenses.length
-    ? (safeCurrentPage - 1) * ITEMS_PER_PAGE + 1
-    : 0;
-
-  const resultEnd = Math.min(
-    safeCurrentPage * ITEMS_PER_PAGE,
-    filteredExpenses.length
-  );
+  const resultStart = count ? (shownPage - 1) * ITEMS_PER_PAGE + 1 : 0;
+  const resultEnd = Math.min(shownPage * ITEMS_PER_PAGE, count);
 
   const handleSearchChange = (value) => {
     setCurrentPage(1);
@@ -197,16 +119,10 @@ function Expenses() {
       setSubmitLoading(true);
       setError("");
 
-      const data = await addExpense({
+      await addExpense({
         ...formData,
         amount: Number(formData.amount)
       });
-
-      setExpenses((prev) =>
-        [data.data, ...prev].sort(
-          (a, b) => new Date(b.date) - new Date(a.date)
-        )
-      );
 
       setFormData({
         title: "",
@@ -217,8 +133,9 @@ function Expenses() {
         paymentMethod: "UPI"
       });
 
-      setCurrentPage(1);
       setShowForm(false);
+      if (currentPage === 1) await reload();
+      else setCurrentPage(1);
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -239,10 +156,7 @@ function Expenses() {
     try {
       setError("");
       await deleteExpense(id);
-
-      setExpenses((prev) =>
-        prev.filter((expense) => expense._id !== id)
-      );
+      await reload();
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -270,9 +184,9 @@ function Expenses() {
           </button>
         </header>
 
-        {error && (
-          <div className="expenses-error">
-            {error}
+        {(error || loadError) && (
+          <div className="expenses-error" role="alert">
+            {error || loadError}
           </div>
         )}
 
@@ -349,11 +263,9 @@ function Expenses() {
                 value={formData.paymentMethod}
                 onChange={handleChange}
               >
-                <option>UPI</option>
-                <option>Cash</option>
-                <option>Credit Card</option>
-                <option>Debit Card</option>
-                <option>Net Banking</option>
+                {PAYMENT_METHODS.filter((method) => method !== "Auto Debit").map((method) => (
+                  <option key={method}>{method}</option>
+                ))}
               </select>
 
               <input
@@ -387,8 +299,8 @@ function Expenses() {
               <FaWallet />
             </div>
             <div>
-              <span>Total Expenses</span>
-              <strong>{formatCurrency(totalExpense)}</strong>
+              <span>{isFiltered ? "Total for these filters" : "Total Expenses"}</span>
+              <strong>{formatCurrency(totals.amount)}</strong>
             </div>
           </article>
 
@@ -398,7 +310,7 @@ function Expenses() {
             </div>
             <div>
               <span>Average per spending day</span>
-              <strong>{formatCurrency(Math.round(dailyAverage))}</strong>
+              <strong>{formatCurrency(Math.round(totals.perSpendingDay))}</strong>
             </div>
           </article>
 
@@ -408,7 +320,7 @@ function Expenses() {
             </div>
             <div>
               <span>Transactions</span>
-              <strong>{expenses.length}</strong>
+              <strong>{count}</strong>
             </div>
           </article>
 
@@ -418,7 +330,7 @@ function Expenses() {
             </div>
             <div>
               <span>Highest Expense</span>
-              <strong>{formatCurrency(highestExpense)}</strong>
+              <strong>{formatCurrency(totals.highest)}</strong>
             </div>
           </article>
         </section>
@@ -431,7 +343,7 @@ function Expenses() {
             </div>
 
             <span className="transaction-count">
-              {filteredExpenses.length} records
+              {count} {count === 1 ? "record" : "records"}
             </span>
           </div>
 
@@ -478,20 +390,14 @@ function Expenses() {
                   }}
                 >
                   <option>All</option>
-                  <option>UPI</option>
-                  <option>Cash</option>
-                  <option>Credit Card</option>
-                  <option>Debit Card</option>
-                  <option>Net Banking</option>
-                  <option>Auto Debit</option>
-                  <option>Other</option>
+                  {PAYMENT_METHODS.map((method) => (
+                    <option key={method}>{method}</option>
+                  ))}
                 </select>
               </div>
             </div>
 
-            {(searchText ||
-              selectedCategory !== "All" ||
-              selectedPayment !== "All") && (
+            {isFiltered && (
               <button
                 className="clear-filter-button"
                 type="button"
@@ -506,13 +412,13 @@ function Expenses() {
             <div className="expenses-empty-state">
               Loading transactions...
             </div>
-          ) : expenses.length === 0 ? (
+          ) : count === 0 ? (
             <div className="expenses-empty-state">
-              No transactions yet. Add your first expense.
-            </div>
-          ) : filteredExpenses.length === 0 ? (
-            <div className="expenses-empty-state">
-              No transactions match your filters.
+              {loadError
+                ? "Your expenses are not loaded."
+                : isFiltered
+                  ? "No transactions match your filters."
+                  : "No transactions yet. Add your first expense."}
             </div>
           ) : (
             <>
@@ -532,10 +438,10 @@ function Expenses() {
                 </div>
 
                 <div className="transaction-list">
-                  {currentExpenses.map((expense) => (
+                  {expenses.map((expense) => (
                     <article
                       className="premium-transaction-row"
-                      key={expense._id}
+                      key={expense.id}
                     >
                       <div className="transaction-date-cell">
                         {formatDate(expense.date) || "No date"}
@@ -593,7 +499,7 @@ function Expenses() {
                           className="transaction-delete"
                           type="button"
                           onClick={() =>
-                            handleDelete(expense._id)
+                            handleDelete(expense.id)
                           }
                           aria-label={`Delete ${expense.title}`}
                         >
@@ -609,49 +515,45 @@ function Expenses() {
                 <p>
                   Showing <strong>{resultStart}</strong> to{" "}
                   <strong>{resultEnd}</strong> of{" "}
-                  <strong>{filteredExpenses.length}</strong>{" "}
+                  <strong>{count}</strong>{" "}
                   results
                 </p>
 
                 <div className="pagination-controls">
                   <button
                     type="button"
-                    disabled={safeCurrentPage === 1}
+                    disabled={shownPage === 1}
                     onClick={() =>
-                      setCurrentPage((page) =>
-                        Math.max(1, page - 1)
-                      )
+                      setCurrentPage(shownPage - 1)
                     }
                     aria-label="Previous page"
                   >
                     <FaChevronLeft />
                   </button>
 
-                  {Array.from(
-                    { length: totalPages },
-                    (_, index) => index + 1
-                  ).map((page) => (
-                    <button
-                      type="button"
-                      key={page}
-                      className={
-                        safeCurrentPage === page
-                          ? "active"
-                          : ""
-                      }
-                      onClick={() => setCurrentPage(page)}
-                    >
-                      {page}
-                    </button>
-                  ))}
+                  {pageNumbers(shownPage, totalPages).map((page, index) =>
+                    page === null ? (
+                      <span key={`gap-${index}`} aria-hidden="true">
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        key={page}
+                        className={shownPage === page ? "active" : ""}
+                        aria-current={shownPage === page ? "page" : undefined}
+                        onClick={() => setCurrentPage(page)}
+                      >
+                        {page}
+                      </button>
+                    )
+                  )}
 
                   <button
                     type="button"
-                    disabled={safeCurrentPage === totalPages}
+                    disabled={shownPage === totalPages}
                     onClick={() =>
-                      setCurrentPage((page) =>
-                        Math.min(totalPages, page + 1)
-                      )
+                      setCurrentPage(shownPage + 1)
                     }
                     aria-label="Next page"
                   >

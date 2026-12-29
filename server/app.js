@@ -1,108 +1,53 @@
 const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
-const mongoSanitize = require("express-mongo-sanitize");
 const morgan = require("morgan");
 
-const authRoutes = require("./routes/authRoutes");
-const dashboardRoutes = require("./routes/dashboardRoutes");
-const budgetRoutes = require("./routes/budgetRoutes");
-const expenseRoutes = require("./routes/expenseRoutes");
-const savingsRoutes = require("./routes/savingsRoutes");
-const investmentRoutes = require("./routes/investmentRoutes");
-const recurringExpenseRoutes = require("./routes/recurringExpenseRoutes");
-const aiRoutes = require("./routes/aiRoutes");
-const feedbackRoutes = require("./routes/feedbackRoutes");
-const adminRoutes = require("./routes/adminRoutes");
-
 const errorHandler = require("./middleware/errorHandler");
+const { protect } = require("./middleware/session");
 const { setToday } = require("./utils/calendar");
+const fail = require("./utils/fail");
 
 const app = express();
-
-/* ========================= */
-/* LOGGING */
-/* ========================= */
-
-if (process.env.NODE_ENV !== "test") {
-  app.use(morgan("dev"));
-}
-
-/* ========================= */
-/* MIDDLEWARE */
-/* ========================= */
 
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5501",
-  ...(process.env.CLIENT_URL || "")
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean)
+  ...(process.env.CLIENT_URL || "").split(",").map((origin) => origin.trim()).filter(Boolean)
 ];
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+const hostOf = (origin) => (URL.canParse(origin) ? new URL(origin).host : null);
 
-      const error = new Error("Not allowed by CORS");
-      error.statusCode = 403;
+/* The login is a cookie, so other websites must not be able to use it. */
+const checkOrigin = cors((req, done) => {
+  const origin = req.get("Origin");
+  const allowed =
+    !origin || allowedOrigins.includes(origin) || hostOf(origin) === req.get("Host");
 
-      return callback(error);
-    },
-    credentials: true
-  })
-);
-
-app.use(helmet());
-
-app.use(express.json());
-
-app.use(
-  express.urlencoded({
-    extended: true
-  })
-);
-
-app.use(mongoSanitize());
-
-app.use(setToday);
-
-/* ========================= */
-/* HEALTH CHECK */
-/* ========================= */
-
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "SmartMoney API is running"
-  });
+  done(allowed ? null : fail(403, "Not allowed by CORS"), { origin: true, credentials: true });
 });
 
-/* ========================= */
-/* ROUTES */
-/* ========================= */
+if (process.env.NODE_ENV !== "test") app.use(morgan("dev"));
 
-app.use("/api/auth", authRoutes);
-app.use("/api/dashboard", dashboardRoutes);
-app.use("/api/budget", budgetRoutes);
-app.use("/api/expenses", expenseRoutes);
-app.use("/api/savings", savingsRoutes);
-app.use("/api/investments", investmentRoutes);
-app.use(
-  "/api/recurring-expenses",
-  recurringExpenseRoutes
-);
-app.use("/api/ai", aiRoutes);
-app.use("/api/feedback", feedbackRoutes);
-app.use("/api/admin", adminRoutes);
+app.use(helmet());
+app.use(checkOrigin);
 
-/* ========================= */
-/* ERROR HANDLER */
-/* ========================= */
+/* JSON only: a plain HTML form on another site cannot send it. */
+app.use(express.json());
+app.use(setToday);
+
+app.get("/", (req, res) => {
+  res.json({ success: true, message: "SmartMoney API is running" });
+});
+
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/dashboard", protect, require("./routes/dashboardRoutes"));
+app.use("/api/budget", protect, require("./routes/budgetRoutes"));
+app.use("/api/expenses", protect, require("./routes/expenseRoutes"));
+app.use("/api/savings", protect, require("./routes/savingsRoutes"));
+app.use("/api/investments", protect, require("./routes/investmentRoutes"));
+app.use("/api/recurring-expenses", protect, require("./routes/recurringExpenseRoutes"));
+app.use("/api/feedback", protect, require("./routes/feedbackRoutes"));
 
 app.use(errorHandler);
 

@@ -1,43 +1,15 @@
-process.env.JWT_SECRET =
-  "smart-expense-tracker-test-secret";
+const db = require("../db");
 
-const mongoose = require("mongoose");
-const {
-  MongoMemoryServer
-} = require("mongodb-memory-server");
+/*
+ * Each test file gets its own Postgres, in memory, inside the test process.
+ * TEST_DATABASE_URL runs them on a real server instead. Its data is wiped, so
+ * only ever point it at a database made for testing.
+ */
+const url = process.env.TEST_DATABASE_URL;
 
-let mongoServer;
+beforeAll(() => db.connect(url ? { url } : { memory: true }));
 
-beforeAll(async () => {
-  mongoServer =
-    await MongoMemoryServer.create();
+/* Every other table belongs to a user, so this clears them all. */
+afterEach(() => db.query("delete from users"));
 
-  const mongoUri =
-    mongoServer.getUri();
-
-  /* Jest cannot run the import() the driver uses to load "os". */
-  await mongoose.connect(mongoUri, {
-    runtimeAdapters: { os: require("os") }
-  });
-});
-
-afterEach(async () => {
-  const collections =
-    mongoose.connection.collections;
-
-  for (
-    const collection of
-    Object.values(collections)
-  ) {
-    await collection.deleteMany({});
-  }
-});
-
-afterAll(async () => {
-  await mongoose.connection.dropDatabase();
-  await mongoose.connection.close();
-
-  if (mongoServer) {
-    await mongoServer.stop();
-  }
-});
+afterAll(() => db.close());

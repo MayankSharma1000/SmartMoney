@@ -128,7 +128,7 @@ Each phase is its own pull request and leaves the app working.
 
 **Done when:** every probe above gives the right answer, and no critical or high vulnerability is left without a written reason.
 
-### Phase 2: New foundation
+### Phase 2: New foundation (built, 29 December 2026)
 - Postgres tables, routes/services/queries split, cookie sessions.
 - Sign-up with date of birth, login, logout, recovery code, and the teen and adult account types.
 - Expense list by page, with search, filters and totals done in the database.
@@ -136,6 +136,10 @@ Each phase is its own pull request and leaves the app working.
 - One-time import script for your existing MongoDB data, checked by matching totals before and after.
 
 **Done when:** with 20,000 expenses, the list and dashboard each answer in under 50 ms locally, with under 50 KB per response.
+
+**Measured** (`npm run measure`, 95% of requests): list 9 ms, last page 14 ms, search 40 ms, dashboard 3 ms, each about 2 KB. Before: list 499 ms and 5.9 MB.
+
+**Changed from the plan:** only the tables this phase uses exist. Accounts, merchant rules, debts and lesson progress arrive with the features that need them. The unused admin totals and "financial advice" endpoints were not carried over. Teen accounts exist but stay switched off until parent approval is built.
 
 ### Phase 3: Brilliant interface
 - I will show you 2 or 3 visual directions to pick from before building, each with a teen and an adult home screen.

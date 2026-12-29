@@ -26,7 +26,7 @@ function SavingsGoalsList({
 
       {goals.map(goal => (
         <SavingsGoalCard
-        key={goal._id}
+        key={goal.id}
         goal={goal}
         handleDelete={handleDelete}
         handleEdit={handleEdit}

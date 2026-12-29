@@ -1,44 +1,16 @@
 const request = require("supertest");
 
 const app = require("../app");
-const User = require("../models/User");
-const Feedback = require("../models/Feedback");
+const { createUser } = require("./helpers");
+const { Feedback } = require("./records");
 
 const createUserAndToken = async ({
   name = "Feedback User",
   email = "feedback@example.com"
 } = {}) => {
-  const password = "Password123!";
+  const { user, cookie } = await createUser({ name, email });
 
-  await request(app)
-    .post("/api/auth/register")
-    .send({
-      name,
-      email,
-      password
-    })
-    .expect(201);
-
-  const loginResponse = await request(app)
-    .post("/api/auth/login")
-    .send({
-      email,
-      password
-    })
-    .expect(200);
-
-  const token =
-    loginResponse.body?.data?.token ||
-    loginResponse.body?.token;
-
-  const user = await User.findOne({
-    email
-  });
-
-  return {
-    user,
-    token
-  };
+  return { user, token: cookie };
 };
 
 describe("Feedback API", () => {
@@ -72,8 +44,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .post("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           message:
@@ -93,8 +65,8 @@ describe("Feedback API", () => {
       );
 
       expect(
-        response.body.data.user.toString()
-      ).toBe(user._id.toString());
+        (await Feedback.findOne()).userId
+      ).toBe(user.id);
 
       expect(response.body.data.name).toBe(
         user.name
@@ -104,9 +76,7 @@ describe("Feedback API", () => {
         user.email
       );
 
-      const stored = await Feedback.findOne({
-        user: user._id
-      });
+      const stored = await Feedback.findOne({ userId: user.id });
 
       expect(stored).toBeTruthy();
 
@@ -125,8 +95,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .post("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({})
         .expect(400);
@@ -134,9 +104,7 @@ describe("Feedback API", () => {
       expect(response.body.success).toBe(false);
 
       expect(
-        await Feedback.countDocuments({
-          user: user._id
-        })
+        await Feedback.count()
       ).toBe(0);
     }
   );
@@ -150,8 +118,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .post("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           message: "Bad"
@@ -161,9 +129,7 @@ describe("Feedback API", () => {
       expect(response.body.success).toBe(false);
 
       expect(
-        await Feedback.countDocuments({
-          user: user._id
-        })
+        await Feedback.count()
       ).toBe(0);
     }
   );
@@ -177,8 +143,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .post("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           name: "Forged Name",
@@ -198,8 +164,8 @@ describe("Feedback API", () => {
       );
 
       expect(
-        response.body.data.user.toString()
-      ).toBe(user._id.toString());
+        (await Feedback.findOne()).userId
+      ).toBe(user.id);
     }
   );
 
@@ -212,8 +178,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .post("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           message: "a".repeat(1001)
@@ -223,9 +189,7 @@ describe("Feedback API", () => {
       expect(response.body.success).toBe(false);
 
       expect(
-        await Feedback.countDocuments({
-          user: user._id
-        })
+        await Feedback.count()
       ).toBe(0);
     }
   );
@@ -238,13 +202,13 @@ describe("Feedback API", () => {
 
       await Feedback.create([
         {
-          user: user._id,
+          user: user.id,
           name: user.name,
           email: user.email,
           message: "First feedback message"
         },
         {
-          user: user._id,
+          user: user.id,
           name: user.name,
           email: user.email,
           message: "Second feedback message"
@@ -254,8 +218,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .get("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -283,14 +247,14 @@ describe("Feedback API", () => {
         });
 
       await Feedback.create({
-        user: first.user._id,
+        user: first.user.id,
         name: first.user.name,
         email: first.user.email,
         message: "First user's feedback"
       });
 
       await Feedback.create({
-        user: second.user._id,
+        user: second.user.id,
         name: second.user.name,
         email: second.user.email,
         message: "Second user's feedback"
@@ -299,8 +263,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .get("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${first.token}`
+          "Cookie",
+          first.token
         )
         .expect(200);
 
@@ -310,9 +274,9 @@ describe("Feedback API", () => {
         "First user's feedback"
       );
 
-      expect(
-        response.body.data[0].user.toString()
-      ).toBe(first.user._id.toString());
+      expect(response.body.data[0].email).toBe(
+        first.user.email
+      );
     }
   );
 
@@ -323,7 +287,7 @@ describe("Feedback API", () => {
         await createUserAndToken();
 
       await Feedback.create({
-        user: user._id,
+        user: user.id,
         name: user.name,
         email: user.email,
         message: "Older feedback",
@@ -332,7 +296,7 @@ describe("Feedback API", () => {
       });
 
       await Feedback.create({
-        user: user._id,
+        user: user.id,
         name: user.name,
         email: user.email,
         message: "Newer feedback",
@@ -343,8 +307,8 @@ describe("Feedback API", () => {
       const response = await request(app)
         .get("/api/feedback")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 

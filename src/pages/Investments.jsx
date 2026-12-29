@@ -118,7 +118,7 @@ function Investments() {
 
         setInvestments((prev) =>
           prev.map((item) =>
-            item._id === editingId
+            item.id === editingId
               ? response.data
               : item
           )
@@ -155,7 +155,7 @@ function Investments() {
   };
 
   const handleEdit = (investment) => {
-    setEditingId(investment._id);
+    setEditingId(investment.id);
 
     setFormData({
       name: investment.name || "",
@@ -190,7 +190,7 @@ function Investments() {
       await deleteInvestment(id);
 
       setInvestments((prev) =>
-        prev.filter((item) => item._id !== id)
+        prev.filter((item) => item.id !== id)
       );
     } catch (err) {
       setError(

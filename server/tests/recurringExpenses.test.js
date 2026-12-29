@@ -1,45 +1,14 @@
 const request = require("supertest");
-const mongoose = require("mongoose");
 
 const app = require("../app");
+const { createUser } = require("./helpers");
 
-const User = require("../models/User");
-const RecurringExpense =
-  require("../models/RecurringExpense");
+const { RecurringExpense } = require("./records");
 
 const createUserAndLogin = async () => {
-  const userData = {
-    name: "Recurring Test User",
-    email:
-      `recurring-${new mongoose.Types.ObjectId()}@example.com`,
-    password: "Password123!"
-  };
+  const { user, cookie } = await createUser();
 
-  await request(app)
-    .post("/api/auth/register")
-    .send(userData)
-    .expect(201);
-
-  const loginResponse = await request(app)
-    .post("/api/auth/login")
-    .send({
-      email: userData.email,
-      password: userData.password
-    })
-    .expect(200);
-
-  const token =
-    loginResponse.body?.data?.token ||
-    loginResponse.body?.token;
-
-  const user = await User.findOne({
-    email: userData.email
-  });
-
-  return {
-    user,
-    token
-  };
+  return { user, token: cookie };
 };
 
 const futureDate = () => {
@@ -87,8 +56,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Internet Bill",
@@ -125,7 +94,6 @@ describe("Recurring Expense API", () => {
 
       const stored =
         await RecurringExpense.findOne({
-          user: user._id,
           title: "Internet Bill"
         });
 
@@ -143,8 +111,8 @@ describe("Recurring Expense API", () => {
       await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Default Recurring",
@@ -155,7 +123,6 @@ describe("Recurring Expense API", () => {
 
       const stored =
         await RecurringExpense.findOne({
-          user: user._id,
           title: "Default Recurring"
         });
 
@@ -181,8 +148,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           amount: 500,
@@ -203,8 +170,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Missing Date",
@@ -225,8 +192,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Invalid Amount",
@@ -248,8 +215,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Negative Amount",
@@ -271,8 +238,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Malformed Amount",
@@ -294,8 +261,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Invalid Date",
@@ -317,8 +284,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Invalid Category",
@@ -341,8 +308,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Invalid Frequency",
@@ -365,8 +332,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .post("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Invalid Payment",
@@ -395,7 +362,7 @@ describe("Recurring Expense API", () => {
 
       await RecurringExpense.create([
         {
-          user: user._id,
+          user: user.id,
           title: "First Recurring",
           category: "Bills",
           amount: 500,
@@ -403,7 +370,7 @@ describe("Recurring Expense API", () => {
           nextDueDate: firstDate
         },
         {
-          user: user._id,
+          user: user.id,
           title: "Second Recurring",
           category: "Rent",
           amount: 10000,
@@ -415,8 +382,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .get("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -444,7 +411,7 @@ describe("Recurring Expense API", () => {
         await createUserAndLogin();
 
       await RecurringExpense.create({
-        user: first.user._id,
+        user: first.user.id,
         title: "First User Recurring",
         category: "Bills",
         amount: 500,
@@ -452,7 +419,7 @@ describe("Recurring Expense API", () => {
       });
 
       await RecurringExpense.create({
-        user: second.user._id,
+        user: second.user.id,
         title: "Second User Recurring",
         category: "Rent",
         amount: 9000,
@@ -462,8 +429,8 @@ describe("Recurring Expense API", () => {
       const response = await request(app)
         .get("/api/recurring-expenses")
         .set(
-          "Authorization",
-          `Bearer ${first.token}`
+          "Cookie",
+          first.token
         )
         .expect(200);
 
@@ -490,7 +457,7 @@ describe("Recurring Expense API", () => {
 
       const recurringExpense =
         await RecurringExpense.create({
-          user: user._id,
+          user: user.id,
           title: "Delete Me",
           category: "Subscription",
           amount: 299,
@@ -499,11 +466,11 @@ describe("Recurring Expense API", () => {
 
       const response = await request(app)
         .delete(
-          `/api/recurring-expenses/${recurringExpense._id}`
+          `/api/recurring-expenses/${recurringExpense.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -511,7 +478,7 @@ describe("Recurring Expense API", () => {
 
       const stored =
         await RecurringExpense.findById(
-          recurringExpense._id
+          recurringExpense.id
         );
 
       expect(stored).toBeNull();
@@ -529,7 +496,7 @@ describe("Recurring Expense API", () => {
 
       const recurringExpense =
         await RecurringExpense.create({
-          user: second.user._id,
+          user: second.user.id,
           title: "Protected Recurring",
           category: "Insurance",
           amount: 2000,
@@ -538,11 +505,11 @@ describe("Recurring Expense API", () => {
 
       const response = await request(app)
         .delete(
-          `/api/recurring-expenses/${recurringExpense._id}`
+          `/api/recurring-expenses/${recurringExpense.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${first.token}`
+          "Cookie",
+          first.token
         )
         .expect(404);
 
@@ -550,7 +517,7 @@ describe("Recurring Expense API", () => {
 
       const stored =
         await RecurringExpense.findById(
-          recurringExpense._id
+          recurringExpense.id
         );
 
       expect(stored).not.toBeNull();
