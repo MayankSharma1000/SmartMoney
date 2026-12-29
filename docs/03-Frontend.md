@@ -43,7 +43,7 @@ React 18 and Vite. The first load is about 66 KB of compressed JavaScript; every
 
 ## Changing a lesson or a fact
 
-- Words are in `src/learn`. A new lesson also needs its id in `shared/lessons.mjs`.
+- Words are in `src/learn`. A new lesson also needs its id in `shared/lessons.js`.
 - Every rate, limit or rule needs an entry in `facts.js`: its source, the link and the day you read it. After 90 days the page warns that it may have changed.
 - `npm run test:app` checks sources, quiz answers and the reading level. Keep it at grade 6 or below.
 - Explain how things work. Never say which one to buy, and never show loans, cards or trading to teens.

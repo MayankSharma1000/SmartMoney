@@ -26,7 +26,7 @@ export default [
     languageOptions: { sourceType: "commonjs", globals: globals.node }
   },
   {
-    files: ["**/*.mjs", "vite.config.js"],
+    files: ["**/*.mjs", "shared/*.js", "vite.config.js"],
     languageOptions: { sourceType: "module", globals: globals.node }
   },
   {

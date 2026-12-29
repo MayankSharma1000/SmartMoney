@@ -4,7 +4,7 @@ import * as z from "zod";
 import {
   CURRENCIES, DEBT_TYPES, EMPLOYMENT_TYPES, EXPENSE_CATEGORIES, FREQUENCIES, GOAL_CATEGORIES,
   HOLDING_TYPES, INCOME_CATEGORIES, MONTHS, PAYMENT_METHODS, RECURRING_CATEGORIES, RECURRING_INCOME
-} from "./options.mjs";
+} from "./options.js";
 
 /* Far above any personal amount, and still exact when stored in paise. */
 const MAX_AMOUNT = 1e12;

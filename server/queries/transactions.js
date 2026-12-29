@@ -1,7 +1,7 @@
 const changes = require("./changes");
 const {
   EXPENSE_CATEGORIES, INCOME_CATEGORIES, PAYMENT_METHODS
-} = require("../../shared/options.mjs");
+} = require("../../shared/options.js");
 
 const CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
 

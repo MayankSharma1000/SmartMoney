@@ -1,6 +1,6 @@
 const db = require("../db");
 const budgets = require("../queries/budgets");
-const { MONTHS } = require("../../shared/options.mjs");
+const { MONTHS } = require("../../shared/options.js");
 const { startOfMonth } = require("../utils/calendar");
 const { fromPaise, toPaise } = require("../utils/money");
 

@@ -1,4 +1,4 @@
-const { check } = require("../../shared/schemas.mjs");
+const { check } = require("../../shared/schemas.js");
 const fail = require("./fail");
 
 /** Returns the checked input, or fails with a 400 that says what to fix. */

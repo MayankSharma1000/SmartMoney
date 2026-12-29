@@ -1,7 +1,7 @@
 const db = require("../db");
 const bills = require("../queries/recurring");
 const transactions = require("../queries/transactions");
-const { kindOf } = require("../../shared/options.mjs");
+const { kindOf } = require("../../shared/options.js");
 const { addDays, addMonths } = require("../utils/calendar");
 const fail = require("../utils/fail");
 const { fromPaise, toPaise } = require("../utils/money");

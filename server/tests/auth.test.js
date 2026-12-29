@@ -1,4 +1,4 @@
-const { ageOn, accountTypeOn } = require("../../shared/age.mjs");
+const { ageOn, accountTypeOn } = require("../../shared/age.js");
 const db = require("../db");
 const { app, request, createUser, cookieOf, day, PASSWORD, ADULT_BIRTHDAY } = require("./helpers");
 const { User } = require("./records");

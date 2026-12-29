@@ -2,7 +2,7 @@ const db = require("../db");
 const transactions = require("../queries/transactions");
 const { learn, learnNew } = require("./categoryService");
 const { postDueBills } = require("./recurringService");
-const { kindOf } = require("../../shared/options.mjs");
+const { kindOf } = require("../../shared/options.js");
 const fail = require("../utils/fail");
 const { fromPaise, toPaise } = require("../utils/money");
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { CURRENCIES, EMPLOYMENT_TYPES } from "../../shared/options.mjs";
+import { CURRENCIES, EMPLOYMENT_TYPES } from "../../shared/options.js";
 import { api } from "../api";
 import { AmountField, Choices, Field, Problem } from "../components/Form";
 import Page from "../components/Page";

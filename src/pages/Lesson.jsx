@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import { LESSONS } from "../../shared/lessons.mjs";
+import { LESSONS } from "../../shared/lessons.js";
 import { api } from "../api";
 import { Problem } from "../components/Form";
 import Page from "../components/Page";
