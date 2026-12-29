@@ -4,6 +4,7 @@ import { Link, Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useNotice } from "../context/Notice";
 import { useSession } from "../context/Session";
 import BirthdayStep from "../pages/BirthdayStep";
+import { logOut } from "../utils/logOut";
 import Icon from "./Icon";
 
 const SCREENS = [
@@ -24,10 +25,14 @@ function DemoStrip() {
   const other = user.accountType === "teen" ? "adult" : "teen";
 
   const swap = async () => {
+    await openDemo(other);
+    navigate("/");
+  };
+
+  const run = async (work) => {
     setBusy(true);
     try {
-      await openDemo(other);
-      navigate("/");
+      await work();
     } catch (error) {
       notify(error.message);
     }
@@ -37,10 +42,13 @@ function DemoStrip() {
   return (
     <aside className="demo-strip" aria-label="Demo">
       <span>Demo with made-up data. Change anything.</span>
-      <button disabled={busy} onClick={swap}>
-        See the {other} demo
+      <button disabled={busy} onClick={() => run(logOut)}>
+        Leave demo
       </button>
-      <Link to="/register">Create an account</Link>
+      <button disabled={busy} onClick={() => run(swap)}>
+        {other === "teen" ? "Teen demo" : "Adult demo"}
+      </button>
+      <Link to="/register">Create account</Link>
     </aside>
   );
 }

@@ -12,10 +12,8 @@ import { refresh } from "../hooks/useData";
 import { useForm } from "../hooks/useForm";
 import { useWide } from "../hooks/useWide";
 import { downloadReport } from "../utils/downloadReport";
+import { logOut, startAgain } from "../utils/logOut";
 import { chooseTheme, chosenTheme } from "../utils/theme";
-
-/* A full reload, so nothing about this person stays in the page's memory. */
-const startAgain = () => window.location.assign("/");
 
 /* Closed on a phone to save scrolling; a computer has room to show them. */
 function Section({ title, closed, children }) {
@@ -215,8 +213,7 @@ function Account() {
 
   const leave = async () => {
     try {
-      await api.post("/auth/logout");
-      startAgain();
+      await logOut();
     } catch (error) {
       notify(error.message);
     }
@@ -266,9 +263,12 @@ function Account() {
           </Section>
         )}
       </div>
-      <button className="quiet" onClick={leave}>
-        {user.isDemo ? "Leave the demo" : "Log out"}
-      </button>
+      {/* A demo is left from the bar at the top. */}
+      {!user.isDemo && (
+        <button className="quiet" onClick={leave}>
+          Log out
+        </button>
+      )}
     </Page>
   );
 }
