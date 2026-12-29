@@ -11,11 +11,11 @@ export const exportExcelReport = async ({
   currency = "INR",
   dashboardData = {},
   budgetStats = {},
-  expenses = [],
+  transactions = [],
   insights = [],
 }) => {
   try {
-    const safeExpenses = safeArray(expenses);
+    const records = safeArray(transactions);
     const safeInsights = safeArray(insights);
 
     const workbook = new ExcelJS.Workbook();
@@ -51,17 +51,22 @@ export const exportExcelReport = async ({
     );
 
     /* =====================================
-       EXPENSES SHEET
+       MONEY IN AND OUT SHEET
     ===================================== */
 
-    const expensesSheet =
-      workbook.addWorksheet("Expenses");
+    const recordsSheet =
+      workbook.addWorksheet("Money in and out");
 
-    expensesSheet.columns = [
+    recordsSheet.columns = [
       {
         header: "Title",
         key: "title",
         width: 24,
+      },
+      {
+        header: "In or out",
+        key: "kind",
+        width: 12,
       },
       {
         header: "Category",
@@ -90,24 +95,26 @@ export const exportExcelReport = async ({
       },
     ];
 
-    safeExpenses.forEach((expense) => {
-      expensesSheet.addRow({
+    records.forEach((record) => {
+      recordsSheet.addRow({
         title:
-          expense?.title || "Untitled",
+          record?.title || "Untitled",
+        kind:
+          record?.kind === "income" ? "In" : "Out",
         category:
-          expense?.category ||
+          record?.category ||
           "Uncategorized",
         amount: safeNumber(
-          expense?.amount
+          record?.amount
         ),
         date: formatDate(
-          expense?.date
+          record?.date
         ),
         payment:
-          expense?.paymentMethod ||
+          record?.paymentMethod ||
           "N/A",
         note:
-          expense?.note || "",
+          record?.note || "",
       });
     });
 
@@ -149,7 +156,7 @@ export const exportExcelReport = async ({
 
     [
       summarySheet,
-      expensesSheet,
+      recordsSheet,
       insightsSheet,
     ].forEach((sheet) => {
       const headerRow = sheet.getRow(1);

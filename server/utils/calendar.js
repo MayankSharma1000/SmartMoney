@@ -39,10 +39,14 @@ const addMonths = (day, count, dayOfMonth = Number(day.slice(8))) => {
 const addDays = (day, count) =>
   toDay(new Date(toDate(day).getTime() + count * 24 * 60 * 60 * 1000));
 
+/** Whole days from one calendar day to another. */
+const daysBetween = (from, to) =>
+  Math.round((toDate(to) - toDate(from)) / (24 * 60 * 60 * 1000));
+
 /** Express middleware: sets `req.today` from the browser's timezone. */
 const setToday = (req, res, next) => {
   req.today = todayIn(req.get("X-Timezone"));
   next();
 };
 
-module.exports = { todayIn, startOfMonth, addMonths, addDays, setToday };
+module.exports = { todayIn, startOfMonth, addMonths, addDays, daysBetween, setToday };

@@ -6,22 +6,25 @@ const COLUMNS = {
   currentAmount: "saved",
   targetDate: "target_date",
   category: "category",
-  notes: "notes"
+  notes: "notes",
+  plan: "plan",
+  planPeriod: "plan_period"
 };
 
 const FIELDS = `id, title, target as "targetAmount", saved as "currentAmount",
-  target_date as "targetDate", category, notes, saved >= target as "isCompleted",
+  target_date as "targetDate", category, notes, plan, plan_period as "planPeriod", saved >= target as "isCompleted",
   created_at as "createdAt"`;
 
 module.exports = {
   create: async (db, userId, goal) =>
     (
       await db.query(
-        `insert into goals (user_id, title, target, saved, target_date, category, notes)
-         values ($1, $2, $3, $4, $5, $6, $7) returning ${FIELDS}`,
+        `insert into goals (user_id, title, target, saved, target_date, category, notes, plan, plan_period)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning ${FIELDS}`,
         [
           userId, goal.title, goal.targetAmount, goal.currentAmount,
-          goal.targetDate ?? null, goal.category, goal.notes
+          goal.targetDate ?? null, goal.category, goal.notes,
+          goal.plan ?? null, goal.planPeriod ?? "month"
         ]
       )
     )[0],
@@ -39,6 +42,20 @@ module.exports = {
 
   remove: (db, userId, id) =>
     db.query("delete from goals where id = $1 and user_id = $2", [id, userId]),
+
+  addDeposit: (db, { userId, goalId, amount, date }) =>
+    db.query(
+      "insert into goal_deposits (goal_id, user_id, amount, date) values ($1, $2, $3, $4)",
+      [goalId, userId, amount, date]
+    ),
+
+  /** What went into each goal between two days. */
+  deposits: (db, userId, from, before) =>
+    db.query(
+      `select goal_id as "goalId", sum(amount)::bigint as amount
+       from goal_deposits where user_id = $1 and date >= $2 and date < $3 group by goal_id`,
+      [userId, from, before]
+    ),
 
   totals: async (db, userId) =>
     (

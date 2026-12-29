@@ -55,7 +55,7 @@ describe("Import from MongoDB", () => {
     const get = async (url) =>
       (await request(app).get(url).set("Cookie", cookieOf(login)).expect(200)).body.data;
 
-    const { expenses, totals } = await get("/api/expenses");
+    const { transactions: expenses, totals } = await get("/api/transactions");
     expect(totals.amount).toBe(900.3);
     expect(expenses[1]).toMatchObject({ title: "Bun", date: "2026-03-02", note: "Two" });
     expect((await get("/api/recurring-expenses"))[0].nextDueDate).toBe("2999-04-30");
