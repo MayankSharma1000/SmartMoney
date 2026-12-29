@@ -1,39 +1,28 @@
 services:
-
   backend:
     build: .
-
     ports:
       - "5500:5500"
-
-    env_file:
-      - .env
-
     environment:
-      MONGO_URI: mongodb://mongodb:27017/smartExpenseTracker
-
+      DATABASE_URL: postgres://smartmoney:smartmoney@postgres:5432/smartmoney
     depends_on:
-      - mongodb
+      postgres:
+        condition: service_healthy
 
-    volumes:
-      - .:/app
-
-    working_dir: /app/server
-
-    command: node server.js
-
-  mongodb:
-    image: mongo:8
-
+  # For local use only: the password is in this file and the port is not opened.
+  postgres:
+    image: postgres:17
     restart: always
-
-    ports:
-      - "27017:27017"
-
+    environment:
+      POSTGRES_USER: smartmoney
+      POSTGRES_PASSWORD: smartmoney
+      POSTGRES_DB: smartmoney
     volumes:
-      - mongo-data:/data/db
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartmoney"]
+      interval: 3s
+      retries: 20
 
 volumes:
-  mongo-data:
-    external: true
-    name: project-4expensetracker_mongo-data
+  postgres-data:

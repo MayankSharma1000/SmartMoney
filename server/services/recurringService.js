@@ -1,9 +1,9 @@
-const crypto = require("crypto");
-const mongoose = require("mongoose");
-
-const Expense = require("../models/Expense");
-const RecurringExpense = require("../models/RecurringExpense");
+const db = require("../db");
+const bills = require("../queries/recurring");
+const transactions = require("../queries/transactions");
 const { addDays, addMonths } = require("../utils/calendar");
+const fail = require("../utils/fail");
+const { fromPaise, toPaise } = require("../utils/money");
 
 /* Bills older than this are skipped rather than added to the history. */
 const CATCH_UP_MONTHS = 12;
@@ -20,78 +20,57 @@ const EXPENSE_CATEGORY = {
 const nextDate = (date, frequency, dueDay) =>
   frequency === "Weekly"
     ? addDays(date, 7)
-    : addMonths(date, MONTHS_PER_PERIOD[frequency] || 1, dueDay);
-
-/* The same bill and day always give the same id, so MongoDB refuses a second copy. */
-const paymentId = (billId, date) =>
-  new mongoose.Types.ObjectId(
-    crypto
-      .createHash("sha256")
-      .update(`${billId}:${date.toISOString()}`)
-      .digest("hex")
-      .slice(0, 24)
-  );
-
-/** True when the user already typed this payment in themselves. */
-const enteredByHand = (bill, date) => {
-  const days = bill.frequency === "Weekly" ? 3 : 5;
-
-  return Expense.exists({
-    user: bill.user,
-    recurringExpense: null,
-    title: bill.title,
-    amount: bill.amount,
-    date: { $gte: addDays(date, -days), $lte: addDays(date, days) }
-  }).collation({ locale: "en", strength: 2 });
-};
-
-const addPayment = async (bill, date) => {
-  if (await enteredByHand(bill, date)) return;
-
-  try {
-    await Expense.create({
-      _id: paymentId(bill._id, date),
-      user: bill.user,
-      recurringExpense: bill._id,
-      title: bill.title,
-      category: EXPENSE_CATEGORY[bill.category] || "Bills",
-      amount: bill.amount,
-      paymentMethod: bill.paymentMethod,
-      date
-    });
-  } catch (error) {
-    if (error.code !== 11000) throw error;
-  }
-};
+    : addMonths(date, MONTHS_PER_PERIOD[frequency], dueDay);
 
 /** Records every bill due up to `today` as an expense and moves its due date on. */
 const postDueBills = async (userId, today) => {
-  const bills = await RecurringExpense.find({
-    user: userId,
-    isActive: true,
-    nextDueDate: { $lt: addDays(today, 1) }
-  }).lean();
+  if (!(await bills.anyDue(db, userId, today))) return;
 
   const oldest = addMonths(today, -CATCH_UP_MONTHS);
 
-  await Promise.all(
-    bills.map(async (bill) => {
-      const dueDay = bill.dueDay || bill.nextDueDate.getUTCDate();
-      let due = new Date(bill.nextDueDate);
-      due.setUTCHours(0, 0, 0, 0);
+  await db.transaction(async (tx) => {
+    for (const bill of await bills.lockDue(tx, userId, today)) {
+      let due = bill.nextDueDate;
 
       while (due <= today) {
-        if (due >= oldest) await addPayment(bill, due);
-        due = nextDate(due, bill.frequency, dueDay);
+        if (due >= oldest) {
+          await transactions.addBillPayment(tx, bill, {
+            date: due,
+            category: EXPENSE_CATEGORY[bill.category] || "Bills",
+            days: bill.frequency === "Weekly" ? 3 : 5
+          });
+        }
+        due = nextDate(due, bill.frequency, bill.dueDay);
       }
 
-      /* Only moves on if another request has not already done so. */
-      await RecurringExpense.updateOne(
-        { _id: bill._id, nextDueDate: bill.nextDueDate },
-        { $set: { nextDueDate: due, dueDay } }
-      );
-    })
-  );
+      await bills.moveTo(tx, bill.id, due);
+    }
+  });
 };
 
-module.exports = { postDueBills, nextDate };
+const toPublic = ({ userId, dueDay, ...bill }) => ({
+  ...bill,
+  amount: fromPaise(bill.amount)
+});
+
+module.exports = {
+  nextDate,
+  postDueBills,
+
+  async create(userId, bill, today) {
+    const { id } = await bills.create(db, userId, { ...bill, amount: toPaise(bill.amount) });
+
+    /* A bill due today or earlier is recorded straight away. */
+    await postDueBills(userId, today);
+    return toPublic(await bills.find(db, userId, id));
+  },
+
+  async list(userId, today) {
+    await postDueBills(userId, today);
+    return (await bills.list(db, userId)).map(toPublic);
+  },
+
+  async remove(userId, id) {
+    if (!(await bills.remove(db, userId, id))) throw fail(404, "Recurring expense not found");
+  }
+};

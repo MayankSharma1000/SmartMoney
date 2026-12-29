@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 
 import { useAuth } from "../context/AuthContext";
-import { getExpenses } from "../services/expenseService";
+import { getAllExpenses } from "../services/expenseService";
 import { calculateBudgetStats } from "../utils/calculateBudgetStats";
 import { generateInsights } from "../utils/generateInsights";
 import { useDashboard } from "./useDashboard";
@@ -30,7 +30,7 @@ export const useFinancialReport = () => {
       throw new Error("Your financial data has not loaded yet.");
     }
 
-    const { data } = await getExpenses();
+    const { data } = await getAllExpenses();
 
     return {
       currency: user?.currency || "INR",

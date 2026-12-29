@@ -320,3 +320,59 @@
       gap: 22px;
     }
   }
+.auth-card .btn {
+  width: 100%;
+}
+
+.input-group .input-hint {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-link {
+  border: none;
+  padding: 0;
+  background: none;
+  color: var(--accent-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.recovery-code {
+  display: grid;
+  gap: 16px;
+}
+
+.recovery-code p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.recovery-code output {
+  padding: 16px;
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+  color: var(--text-primary);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 18px;
+  text-align: center;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.recovery-code-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+}
+
+.recovery-code-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--accent-primary);
+}

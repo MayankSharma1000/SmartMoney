@@ -1,5 +1,6 @@
 const request = require("supertest");
 const app = require("../app");
+const { createUser } = require("./helpers");
 
 /* ========================= */
 /* TEST HELPERS */
@@ -7,19 +8,7 @@ const app = require("../app");
 
 const createUserAndToken = async (
   email = "savings-user@example.com"
-) => {
-  const response =
-    await request(app)
-      .post("/api/auth/register")
-      .send({
-        name: "Savings User",
-        email,
-        password: "Password123"
-      })
-      .expect(201);
-
-  return response.body.token;
-};
+) => (await createUser({ email })).cookie;
 
 const validGoal = {
   title: "Emergency Fund",
@@ -61,8 +50,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
@@ -80,7 +69,7 @@ describe("Savings API", () => {
       isCompleted: false
     });
 
-    expect(response.body.data._id).toEqual(
+    expect(response.body.data.id).toEqual(
       expect.any(String)
     );
   });
@@ -98,8 +87,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(goalWithoutCurrentAmount)
         .expect(201);
@@ -121,8 +110,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -145,8 +134,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -169,8 +158,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -194,8 +183,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -214,8 +203,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -238,8 +227,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -264,8 +253,8 @@ describe("Savings API", () => {
     await request(app)
       .post("/api/savings")
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send(validGoal)
       .expect(201);
@@ -274,8 +263,8 @@ describe("Savings API", () => {
       await request(app)
         .get("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -305,8 +294,8 @@ describe("Savings API", () => {
     await request(app)
       .post("/api/savings")
       .set(
-        "Authorization",
-        `Bearer ${firstToken}`
+        "Cookie",
+        firstToken
       )
       .send(validGoal)
       .expect(201);
@@ -315,8 +304,8 @@ describe("Savings API", () => {
       await request(app)
         .get("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${secondToken}`
+          "Cookie",
+          secondToken
         )
         .expect(200);
 
@@ -338,21 +327,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           title: "Updated Emergency Fund",
@@ -379,21 +368,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           currentAmount:
@@ -414,21 +403,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           targetDate: "not-a-date"
@@ -450,21 +439,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           currentAmount: -1
@@ -482,21 +471,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           currentAmount:
@@ -515,21 +504,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           targetAmount: "not-a-number"
@@ -547,8 +536,8 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validGoal,
@@ -558,7 +547,7 @@ describe("Savings API", () => {
         .expect(201);
 
     const goalId =
-      createResponse.body.data._id;
+      createResponse.body.data.id;
 
     const response =
       await request(app)
@@ -566,8 +555,8 @@ describe("Savings API", () => {
           `/api/savings/${goalId}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           targetAmount: 30000
@@ -584,15 +573,15 @@ describe("Savings API", () => {
       await request(app)
         .get("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
     const savedGoal =
       getResponse.body.data.goals.find(
         (goal) =>
-          goal._id === goalId
+          goal.id === goalId
       );
 
     expect(savedGoal).toBeDefined();
@@ -621,21 +610,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .put(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${otherToken}`
+          "Cookie",
+          otherToken
         )
         .send({
           title: "Unauthorized Change"
@@ -657,21 +646,21 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     const response =
       await request(app)
         .delete(`/api/savings/${goalId}`)
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -681,8 +670,8 @@ describe("Savings API", () => {
       await request(app)
         .get("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -706,20 +695,20 @@ describe("Savings API", () => {
       await request(app)
         .post("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .send(validGoal)
         .expect(201);
 
     const goalId =
-      created.body.data._id;
+      created.body.data.id;
 
     await request(app)
       .delete(`/api/savings/${goalId}`)
       .set(
-        "Authorization",
-        `Bearer ${otherToken}`
+        "Cookie",
+        otherToken
       )
       .expect(200);
 
@@ -727,8 +716,8 @@ describe("Savings API", () => {
       await request(app)
         .get("/api/savings")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .expect(200);
 

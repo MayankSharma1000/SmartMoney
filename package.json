@@ -1,7 +1,7 @@
 {
   "name": "smartmoney",
   "version": "1.0.0",
-  "description": "AI-ready smart expense tracker with authentication, analytics, savings, investments, and theme modes.",
+  "description": "Personal finance app: spending, bills, savings goals and investments, with exact numbers.",
   "main": "server/server.js",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
@@ -11,9 +11,11 @@
     "preview": "vite preview",
     "start": "node server/server.js",
     "test": "npm run test:api && npm run test:app",
-    "test:watch": "jest --watch",
-    "test:api": "jest --maxWorkers=50%",
-    "test:app": "node --test \"src/tests/*.test.mjs\""
+    "test:watch": "vitest",
+    "test:api": "vitest run",
+    "test:app": "node --test \"src/tests/*.test.mjs\"",
+    "import:mongo": "node scripts/import-mongo.js",
+    "measure": "node scripts/measure-speed.js"
   },
   "keywords": [
     "expense-tracker",
@@ -35,37 +37,40 @@
     "dotenv": "^16.4.7",
     "exceljs": "^4.4.0",
     "express": "^4.22.3",
-    "express-mongo-sanitize": "^2.2.0",
     "express-rate-limit": "^8.5.2",
     "framer-motion": "^11.15.0",
     "helmet": "^8.2.0",
-    "jsonwebtoken": "^9.0.2",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
-    "mongoose": "^9.13.7",
     "morgan": "^1.11.0",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-chartjs-2": "^5.3.0",
     "react-dom": "^18.3.1",
     "react-icons": "^5.4.0",
     "react-router-dom": "^7.1.1",
     "recharts": "^3.8.1",
-    "winston": "^3.19.0"
+    "winston": "^3.19.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@vitejs/plugin-react": "^5.0.0",
     "concurrently": "^9.1.2",
     "eslint": "^10.7.0",
-    "jest": "^30.4.2",
-    "mongodb-memory-server": "^11.2.0",
+    "mongodb": "^8.0.0",
     "nodemon": "^3.1.9",
     "supertest": "^7.2.2",
-    "vite": "^6.0.7"
+    "vite": "^6.0.7",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "exceljs": {
       "uuid": "11.1.1",
       "unzipper": "0.12.5"
     }
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

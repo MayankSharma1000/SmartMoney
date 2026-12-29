@@ -1,5 +1,6 @@
 const request = require("supertest");
 const app = require("../app");
+const { createUser } = require("./helpers");
 
 /* ========================= */
 /* TEST HELPERS */
@@ -7,19 +8,7 @@ const app = require("../app");
 
 const createUserAndToken = async (
   email = "investment-user@example.com"
-) => {
-  const response =
-    await request(app)
-      .post("/api/auth/register")
-      .send({
-        name: "Investment User",
-        email,
-        password: "Password123"
-      })
-      .expect(201);
-
-  return response.body.token;
-};
+) => (await createUser({ email })).cookie;
 
 const validInvestment = {
   name: "Nifty 50 Index Fund",
@@ -39,8 +28,8 @@ const createInvestment = async (
     await request(app)
       .post("/api/investments")
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send({
         ...validInvestment,
@@ -82,8 +71,8 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validInvestment)
         .expect(201);
@@ -101,7 +90,7 @@ describe("Investment API", () => {
       notes: validInvestment.notes
     });
 
-    expect(response.body.data._id).toEqual(
+    expect(response.body.data.id).toEqual(
       expect.any(String)
     );
 
@@ -119,8 +108,8 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validInvestment,
@@ -143,8 +132,8 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validInvestment,
@@ -163,8 +152,8 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validInvestment,
@@ -187,8 +176,8 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validInvestment,
@@ -207,8 +196,8 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validInvestment,
@@ -237,8 +226,8 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -282,8 +271,8 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${firstToken}`
+          "Cookie",
+          firstToken
         )
         .expect(200);
 
@@ -308,11 +297,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           currentValue: 60000,
@@ -342,11 +331,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           purchaseDate: "not-a-date"
@@ -370,11 +359,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           investedAmount: 0
@@ -394,11 +383,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           investedAmount: "not-a-number"
@@ -418,11 +407,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           currentValue: -1
@@ -442,11 +431,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           currentValue: "not-a-number"
@@ -464,22 +453,22 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validInvestment)
         .expect(201);
 
     const investmentId =
-      created.body.data._id;
+      created.body.data.id;
 
     await request(app)
       .put(
         `/api/investments/${investmentId}`
       )
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send({
         investedAmount: 0
@@ -490,15 +479,15 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
     const investment =
       response.body.data.investments.find(
         (item) =>
-          item._id === investmentId
+          item.id === investmentId
       );
 
     expect(investment).toBeDefined();
@@ -518,22 +507,22 @@ describe("Investment API", () => {
       await request(app)
         .post("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validInvestment)
         .expect(201);
 
     const investmentId =
-      created.body.data._id;
+      created.body.data.id;
 
     await request(app)
       .put(
         `/api/investments/${investmentId}`
       )
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send({
         currentValue: -1
@@ -544,15 +533,15 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
     const investment =
       response.body.data.investments.find(
         (item) =>
-          item._id === investmentId
+          item.id === investmentId
       );
 
     expect(investment).toBeDefined();
@@ -581,11 +570,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .put(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${otherToken}`
+          "Cookie",
+          otherToken
         )
         .send({
           currentValue: 999999
@@ -598,8 +587,8 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .expect(200);
 
@@ -623,11 +612,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .delete(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -637,8 +626,8 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -662,11 +651,11 @@ describe("Investment API", () => {
     const response =
       await request(app)
         .delete(
-          `/api/investments/${investment._id}`
+          `/api/investments/${investment.id}`
         )
         .set(
-          "Authorization",
-          `Bearer ${otherToken}`
+          "Cookie",
+          otherToken
         )
         .expect(404);
 
@@ -676,8 +665,8 @@ describe("Investment API", () => {
       await request(app)
         .get("/api/investments")
         .set(
-          "Authorization",
-          `Bearer ${ownerToken}`
+          "Cookie",
+          ownerToken
         )
         .expect(200);
 

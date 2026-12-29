@@ -1,49 +1,16 @@
 const request = require("supertest");
-const mongoose = require("mongoose");
 
 const app = require("../app");
+const { createUser } = require("./helpers");
 
-const User = require("../models/User");
-const Expense = require("../models/Expense");
-const Savings = require("../models/Savings");
-const Investment = require("../models/Investment");
-const Budget = require("../models/Budget");
+const {
+  Budget, Expense, Investment, Savings, updateUser
+} = require("./records");
 
-const createUserAndLogin = async (
-  overrides = {}
-) => {
-  const userData = {
-    name: "Dashboard Test User",
-    email: `dashboard-${new mongoose.Types.ObjectId()}@example.com`,
-    password: "Password123!",
-    ...overrides
-  };
+const createUserAndLogin = async () => {
+  const { user, cookie } = await createUser();
 
-  await request(app)
-    .post("/api/auth/register")
-    .send(userData)
-    .expect(201);
-
-  const loginResponse = await request(app)
-    .post("/api/auth/login")
-    .send({
-      email: userData.email,
-      password: userData.password
-    })
-    .expect(200);
-
-  const token =
-    loginResponse.body?.data?.token ||
-    loginResponse.body?.token;
-
-  const user = await User.findOne({
-    email: userData.email
-  });
-
-  return {
-    user,
-    token
-  };
+  return { user, token: cookie };
 };
 
 describe("Dashboard API", () => {
@@ -67,8 +34,8 @@ describe("Dashboard API", () => {
       const response = await request(app)
         .get("/api/dashboard/summary")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -123,8 +90,8 @@ describe("Dashboard API", () => {
 
       const now = new Date();
 
-      await User.findByIdAndUpdate(
-        user._id,
+      await updateUser(
+        user.id,
         {
           monthlyIncome: 50000,
           currency: "INR",
@@ -134,7 +101,7 @@ describe("Dashboard API", () => {
 
       await Expense.create([
         {
-          user: user._id,
+          user: user.id,
           title: "Groceries",
           category: "Food",
           amount: 1500,
@@ -142,7 +109,7 @@ describe("Dashboard API", () => {
           date: now
         },
         {
-          user: user._id,
+          user: user.id,
           title: "Transport",
           category: "Transport",
           amount: 500,
@@ -153,13 +120,13 @@ describe("Dashboard API", () => {
 
       await Savings.create([
         {
-          user: user._id,
+          user: user.id,
           title: "Emergency Fund",
           targetAmount: 10000,
           currentAmount: 4000
         },
         {
-          user: user._id,
+          user: user.id,
           title: "Travel Fund",
           targetAmount: 20000,
           currentAmount: 6000
@@ -168,14 +135,14 @@ describe("Dashboard API", () => {
 
       await Investment.create([
         {
-          user: user._id,
+          user: user.id,
           name: "Index Fund",
           type: "Mutual Fund",
           investedAmount: 10000,
           currentValue: 12000
         },
         {
-          user: user._id,
+          user: user.id,
           name: "Gold Holding",
           type: "Gold",
           investedAmount: 5000,
@@ -191,7 +158,7 @@ describe("Dashboard API", () => {
       const year = now.getFullYear();
 
       await Budget.create({
-        user: user._id,
+        user: user.id,
         monthlyBudget: 25000,
         month,
         year
@@ -200,8 +167,8 @@ describe("Dashboard API", () => {
       const response = await request(app)
         .get("/api/dashboard/summary")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -258,7 +225,7 @@ describe("Dashboard API", () => {
 
       await Expense.create([
         {
-          user: user._id,
+          user: user.id,
           title: "Current Expense",
           category: "Food",
           amount: 700,
@@ -266,7 +233,7 @@ describe("Dashboard API", () => {
           date: now
         },
         {
-          user: user._id,
+          user: user.id,
           title: "Old Expense",
           category: "Shopping",
           amount: 9000,
@@ -278,8 +245,8 @@ describe("Dashboard API", () => {
       const response = await request(app)
         .get("/api/dashboard/summary")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -312,7 +279,7 @@ describe("Dashboard API", () => {
       const now = new Date();
 
       await Expense.create({
-        user: first.user._id,
+        user: first.user.id,
         title: "First User Expense",
         category: "Food",
         amount: 1000,
@@ -321,7 +288,7 @@ describe("Dashboard API", () => {
       });
 
       await Expense.create({
-        user: second.user._id,
+        user: second.user.id,
         title: "Second User Expense",
         category: "Shopping",
         amount: 9999,
@@ -330,14 +297,14 @@ describe("Dashboard API", () => {
       });
 
       await Savings.create({
-        user: second.user._id,
+        user: second.user.id,
         title: "Other User Savings",
         targetAmount: 50000,
         currentAmount: 40000
       });
 
       await Investment.create({
-        user: second.user._id,
+        user: second.user.id,
         name: "Other User Investment",
         type: "Stock",
         investedAmount: 30000,
@@ -347,8 +314,8 @@ describe("Dashboard API", () => {
       const response = await request(app)
         .get("/api/dashboard/summary")
         .set(
-          "Authorization",
-          `Bearer ${first.token}`
+          "Cookie",
+          first.token
         )
         .expect(200);
 
@@ -405,7 +372,7 @@ describe("Dashboard API", () => {
 
       await Expense.create([
         {
-          user: user._id,
+          user: user.id,
           title: "Older Expense",
           category: "Bills",
           amount: 300,
@@ -413,7 +380,7 @@ describe("Dashboard API", () => {
           date: olderDate
         },
         {
-          user: user._id,
+          user: user.id,
           title: "Newer Expense",
           category: "Food",
           amount: 400,
@@ -425,8 +392,8 @@ describe("Dashboard API", () => {
       const response = await request(app)
         .get("/api/dashboard/summary")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 

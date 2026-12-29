@@ -1,23 +1,28 @@
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const app = require("./app");
-const connectDB = require("./config/db");
+const db = require("./db");
 
 const PORT = process.env.PORT || 5500;
 
-const startServer = async () => {
-  if (!process.env.JWT_SECRET) {
-    console.error("JWT_SECRET is missing. Add it to .env before starting.");
-    process.exit(1);
-  }
+const start = async () => {
+  await db.connect();
 
-  await connectDB();
-
-  app.listen(PORT, () => {
-    console.log(
-      `SmartMoney server running on port ${PORT}`
-    );
+  const server = app.listen(PORT, () => {
+    console.log(`SmartMoney server running on port ${PORT}`);
   });
+
+  /* Close the database cleanly. SIGUSR2 is how nodemon asks for a restart. */
+  for (const signal of ["SIGINT", "SIGTERM", "SIGUSR2"]) {
+    process.once(signal, async () => {
+      server.close();
+      await db.close().catch(() => {});
+      process.exit(0);
+    });
+  }
 };
 
-startServer();
+start().catch((error) => {
+  console.error(`SmartMoney could not start: ${error.message}`);
+  process.exit(1);
+});

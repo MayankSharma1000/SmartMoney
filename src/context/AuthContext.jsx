@@ -1,97 +1,69 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import axios from "axios";
-import { API_URL } from "../config/api";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+
 import { watchForExpiredLogin } from "../config/http";
+import {
+  getCurrentUser,
+  loginUser,
+  logoutUser,
+  recoverAccount,
+  registerUser
+} from "../services/authService";
 
 const AuthContext = createContext();
 
-const AUTH_API_URL = `${API_URL}/auth`;
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
   const [loading, setLoading] = useState(true);
+  const [unreachable, setUnreachable] = useState(false);
+
+  /* The login is a cookie that scripts cannot read, so the server says who this is. */
+  const checkLogin = useCallback(async () => {
+    setLoading(true);
+    setUnreachable(false);
+
+    try {
+      setUser((await getCurrentUser()).user);
+    } catch {
+      setUnreachable(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("user");
-
-    if (savedUser && token) {
-      setUser(JSON.parse(savedUser));
-    }
-
-    setLoading(false);
-  }, [token]);
-
-  useEffect(() => watchForExpiredLogin(logout), []);
-
-  const register = async (formData) => {
-    const { data } = await axios.post(`${AUTH_API_URL}/register`, formData);
-
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
-
-    setToken(data.token);
-    setUser(data.user);
-
-    return data;
-  };
-
-  const login = async (formData) => {
-    const { data } = await axios.post(`${AUTH_API_URL}/login`, formData);
-
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
-
-    setToken(data.token);
-    setUser(data.user);
-
-    return data;
-  };
-
-  const updateUser = (updatedUser) => {
-    if (!updatedUser) return;
-
-    localStorage.setItem(
-      "user",
-      JSON.stringify(updatedUser)
-    );
-
-    setUser(updatedUser);
-  };
-
-  /* Changing the password ends every older login, including this one's token. */
-  const updateToken = (newToken) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
-  };
-
-  const logout = () => {
+    /* Left over from before logins moved to a cookie. */
     localStorage.removeItem("token");
     localStorage.removeItem("user");
 
-    setToken(null);
-    setUser(null);
-  };
+    checkLogin();
+    return watchForExpiredLogin(() => setUser(null));
+  }, [checkLogin]);
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        loading,
-        register,
-        login,
-        logout,
-        updateUser,
-        updateToken,
-        isAuthenticated: Boolean(token && user)
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
-  );
+  const value = useMemo(() => {
+    const enter = (request) => async (details) => {
+      const result = await request(details);
+      setUser(result.user);
+      return result;
+    };
+
+    return {
+      user,
+      loading,
+      unreachable,
+      checkLogin,
+      isAuthenticated: Boolean(user),
+      register: enter(registerUser),
+      login: enter(loginUser),
+      recover: enter(recoverAccount),
+      updateUser: (updated) => updated && setUser(updated),
+      logout: async () => {
+        await logoutUser();
+        setUser(null);
+      }
+    };
+  }, [user, loading, unreachable, checkLogin]);
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export function useAuth() {
-  return useContext(AuthContext);
-}
+export const useAuth = () => useContext(AuthContext);
