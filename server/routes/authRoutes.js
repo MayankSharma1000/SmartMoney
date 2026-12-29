@@ -7,7 +7,7 @@ const demo = require("../services/demoService");
 const sessions = require("../services/sessionService");
 const asyncHandler = require("../utils/asyncHandler");
 const parse = require("../utils/parse");
-const schemas = require("../../shared/schemas.mjs");
+const schemas = require("../../shared/schemas.js");
 
 const router = express.Router();
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 
-import { DEBT_TYPES, HOLDING_TYPES } from "../../shared/options.mjs";
+import { DEBT_TYPES, HOLDING_TYPES } from "../../shared/options.js";
 import { api } from "../api";
 import BigNumber from "../components/BigNumber";
 import Dialog from "../components/Dialog";

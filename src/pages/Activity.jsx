@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../../shared/options.mjs";
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../../shared/options.js";
 import { Choices, Field, Problem } from "../components/Form";
 import Loaded from "../components/Loaded";
 import Page from "../components/Page";

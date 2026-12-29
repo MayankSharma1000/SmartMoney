@@ -4,7 +4,7 @@ const goals = require("../services/goalService");
 const { success } = require("../utils/apiResponse");
 const asyncHandler = require("../utils/asyncHandler");
 const parse = require("../utils/parse");
-const schemas = require("../../shared/schemas.mjs");
+const schemas = require("../../shared/schemas.js");
 
 const router = express.Router();
 const recordId = (req) => parse(schemas.recordId, req.params).id;

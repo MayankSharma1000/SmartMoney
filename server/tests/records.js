@@ -3,7 +3,7 @@
  * need a starting point or want to check what was really stored.
  */
 const db = require("../db");
-const { MONTHS } = require("../../shared/options.mjs");
+const { MONTHS } = require("../../shared/options.js");
 
 const paise = (amount) => Math.round(amount * 100);
 const toDay = (value = new Date()) =>

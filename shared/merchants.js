@@ -2,7 +2,7 @@
  * Which category a purchase belongs to, from its name. Someone's own corrections
  * come first, then these words. Anything else is "Other", never a guess.
  */
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "./options.mjs";
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "./options.js";
 
 const WORDS = {
   "Pocket money": ["pocket money", "allowance"],

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { LESSONS } from "../../shared/lessons.mjs";
+import { LESSONS } from "../../shared/lessons.js";
 import Loaded from "../components/Loaded";
 import Page from "../components/Page";
 import { useSession } from "../context/Session";

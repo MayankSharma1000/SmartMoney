@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import { CURRENCIES, EMPLOYMENT_TYPES } from "../../shared/options.mjs";
+import { CURRENCIES, EMPLOYMENT_TYPES } from "../../shared/options.js";
 import { api } from "../api";
 import AuthPage from "../components/AuthPage";
 import { AmountField, Field } from "../components/Form";

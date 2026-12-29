@@ -2,7 +2,7 @@ const db = require("../db");
 const dismissed = require("../queries/dismissedAlerts");
 const bills = require("../queries/recurring");
 const transactions = require("../queries/transactions");
-const { merchantOf } = require("../../shared/merchants.mjs");
+const { merchantOf } = require("../../shared/merchants.js");
 const { addDays, addMonths, daysBetween } = require("../utils/calendar");
 const { fromPaise } = require("../utils/money");
 

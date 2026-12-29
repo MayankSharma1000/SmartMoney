@@ -6,7 +6,7 @@
  */
 const crypto = require("node:crypto");
 
-const { MONTHS } = require("../../shared/options.mjs");
+const { MONTHS } = require("../../shared/options.js");
 const { toPaise } = require("../utils/money");
 
 const COLLECTIONS = [
