@@ -136,7 +136,7 @@ function Savings() {
         targetAmount: "",
         currentAmount: "",
         targetDate: "",
-        category: "",
+        category: "Emergency Fund",
         notes: "",
       });
 
@@ -164,7 +164,7 @@ function Savings() {
       targetDate: goal.targetDate
         ? goal.targetDate.substring(0, 10)
         : "",
-      category: goal.category || "",
+      category: goal.category || "Other",
       notes: goal.notes || "",
     });
 

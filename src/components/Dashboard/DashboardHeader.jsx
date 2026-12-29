@@ -10,11 +10,11 @@ import {
   FaPiggyBank,
   FaWallet,
 } from "react-icons/fa6";
+import { useMoney } from "../../hooks/useMoney";
 
 function DashboardHeader({
   user,
   dashboardData,
-  currency = "INR",
 }) {
   const hour = new Date().getHours();
 
@@ -26,11 +26,7 @@ function DashboardHeader({
     greeting = "Good Afternoon";
   }
 
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = useMoney();
 
   const firstName =
     user?.name?.trim()?.split(/\s+/)[0] ||
@@ -129,7 +125,7 @@ function DashboardHeader({
           </div>
 
           <div className="wallet-value">
-            {formatter.format(netWorth)}
+            {money(netWorth)}
           </div>
 
           <div className="wallet-footer">
@@ -168,7 +164,7 @@ function DashboardHeader({
               </div>
 
               <h3>
-                {formatter.format(value)}
+                {money(value)}
               </h3>
             </div>
           )

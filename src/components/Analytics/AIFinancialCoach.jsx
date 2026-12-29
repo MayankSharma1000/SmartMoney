@@ -45,7 +45,7 @@ function AIFinancialCoach({
           </span>
 
           <h1>
-            {health}
+            {healthLabel === "Not enough data" ? "–" : health}
           </h1>
 
           <small>

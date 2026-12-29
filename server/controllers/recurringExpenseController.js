@@ -1,13 +1,15 @@
 const RecurringExpense = require("../models/RecurringExpense");
+const { postDueBills } = require("../services/recurringService");
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/apiResponse");
+const { roundMoney } = require("../utils/money");
 
 const createRecurringExpense = asyncHandler(async (req, res) => {
     const { title, category, amount, frequency, nextDueDate, paymentMethod } =
       req.body;
 
     const recurringAmount =
-      Number(amount);
+      roundMoney(amount);
 
     if (!title || !nextDueDate) {
       return res.status(400).json({
@@ -114,18 +116,25 @@ const createRecurringExpense = asyncHandler(async (req, res) => {
         frequency,
         nextDueDate:
           normalizedNextDueDate,
+        dueDay:
+          normalizedNextDueDate.getUTCDate(),
         paymentMethod
       });
 
+    /* A bill due today or earlier is recorded straight away. */
+    await postDueBills(req.user._id, req.today);
+
     return ApiResponse.success(
       res,
-      recurringExpense,
+      await RecurringExpense.findById(recurringExpense._id),
       "Recurring expense created successfully",
       201
     )
 });
 
 const getRecurringExpenses = asyncHandler(async (req, res) => {
+    await postDueBills(req.user._id, req.today);
+
     const recurringExpenses = await RecurringExpense.find({
       user: req.user._id
     }).sort({ nextDueDate: 1 });

@@ -1,6 +1,8 @@
 const Budget = require("../models/Budget");
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/apiResponse");
+const { roundMoney } = require("../utils/money");
+const { MONTHS } = require("../utils/calendar");
 
 const setBudget = asyncHandler(async (req, res) => {
     const { monthlyBudget, month, year } = req.body;
@@ -12,7 +14,7 @@ const setBudget = asyncHandler(async (req, res) => {
       });
     }
 
-    const budgetAmount = Number(monthlyBudget);
+    const budgetAmount = roundMoney(monthlyBudget);
 
     if (
       !Number.isFinite(budgetAmount) ||
@@ -26,26 +28,9 @@ const setBudget = asyncHandler(async (req, res) => {
 
     const selectedMonth =
       month ||
-      new Date().toLocaleString("default", {
-        month: "long"
-      });
+      MONTHS[req.today.getUTCMonth()];
 
-    const validMonths = [
-      "January",
-      "February",
-      "March",
-      "April",
-      "May",
-      "June",
-      "July",
-      "August",
-      "September",
-      "October",
-      "November",
-      "December"
-    ];
-
-    if (!validMonths.includes(selectedMonth)) {
+    if (!MONTHS.includes(selectedMonth)) {
       return res.status(400).json({
         success: false,
         message:
@@ -57,7 +42,7 @@ const setBudget = asyncHandler(async (req, res) => {
       year === undefined ||
       year === null ||
       year === ""
-        ? new Date().getFullYear()
+        ? req.today.getUTCFullYear()
         : Number(year);
 
     if (
@@ -84,7 +69,7 @@ const setBudget = asyncHandler(async (req, res) => {
         year: selectedYear
       },
       {
-        new: true,
+        returnDocument: "after",
         upsert: true,
         runValidators: true
       }
@@ -105,11 +90,9 @@ const getBudget = asyncHandler(async (req, res) => {
       });
     }
 
-    const month = new Date().toLocaleString("default", {
-      month: "long"
-    });
+    const month = MONTHS[req.today.getUTCMonth()];
 
-    const year = new Date().getFullYear();
+    const year = req.today.getUTCFullYear();
 
     const budget = await Budget.findOne({
       user: req.user._id,

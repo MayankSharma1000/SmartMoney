@@ -1,119 +1,70 @@
 import { useMemo } from "react";
 
-import { useBudget } from "./useBudget";
-import { useDashboard } from "./useDashboard";
-import { useExpenses } from "./useExpenses";
-
+import { useAuth } from "../context/AuthContext";
+import { getExpenses } from "../services/expenseService";
 import { calculateBudgetStats } from "../utils/calculateBudgetStats";
 import { generateInsights } from "../utils/generateInsights";
+import { useDashboard } from "./useDashboard";
 
 export const useFinancialReport = () => {
-  const {
-    dashboardData,
-    loading: dashboardLoading,
-    error: dashboardError,
-  } = useDashboard();
+  const { user } = useAuth();
+  const { dashboardData, loading, error, reload } = useDashboard();
 
-  const {
-    budget,
-    loading: budgetLoading,
-  } = useBudget();
+  const budgetStats = useMemo(
+    () =>
+      calculateBudgetStats(
+        dashboardData?.monthlyBudget || 0,
+        dashboardData?.totalExpenses || 0
+      ),
+    [dashboardData]
+  );
 
-  const {
-    expenses,
-    loading: expensesLoading,
-  } = useExpenses();
+  const insights = useMemo(
+    () => generateInsights(dashboardData || undefined),
+    [dashboardData]
+  );
 
-  const budgetStats = useMemo(() => {
-    return calculateBudgetStats(
-      budget?.monthlyBudget || 0,
-      dashboardData?.totalExpenses || 0
-    );
-  }, [
-    budget?.monthlyBudget,
-    dashboardData?.totalExpenses,
-  ]);
-
-  const insights = useMemo(() => {
-    return generateInsights(
-      expenses || [],
-      budget,
-      dashboardData
-    );
-  }, [
-    expenses,
-    budget,
-    dashboardData,
-  ]);
-
-  const reportData = useMemo(() => {
-    return {
-      dashboardData: dashboardData || {},
-      budget: budget || {},
-      budgetStats: budgetStats || {},
-      expenses: expenses || [],
-      insights: insights || [],
-    };
-  }, [
-    dashboardData,
-    budget,
-    budgetStats,
-    expenses,
-    insights,
-  ]);
-
-  const loading =
-    dashboardLoading ||
-    budgetLoading ||
-    expensesLoading;
-
-  const exportPDF = async () => {
-    if (loading) {
-      console.warn(
-        "Financial data is still loading."
-      );
-      return;
+  /* The full expense list is only needed, and only downloaded, for a report. */
+  const buildReport = async () => {
+    if (!dashboardData) {
+      throw new Error("Your financial data has not loaded yet.");
     }
 
-    const {
-      exportPDFReport,
-    } = await import(
-      "../utils/exportPDFReport"
-    );
+    const { data } = await getExpenses();
 
-    exportPDFReport(reportData);
+    return {
+      currency: user?.currency || "INR",
+      dashboardData,
+      budgetStats,
+      insights,
+      expenses: data.expenses,
+    };
+  };
+
+  const exportPDF = async () => {
+    const [report, { exportPDFReport }] = await Promise.all([
+      buildReport(),
+      import("../utils/exportPDFReport"),
+    ]);
+    exportPDFReport(report);
   };
 
   const exportExcel = async () => {
-    if (loading) {
-      console.warn(
-        "Financial data is still loading."
-      );
-      return;
-    }
-
-    const {
-      exportExcelReport,
-    } = await import(
-      "../utils/exportExcelReport"
-    );
-
-    await exportExcelReport(reportData);
+    const [report, { exportExcelReport }] = await Promise.all([
+      buildReport(),
+      import("../utils/exportExcelReport"),
+    ]);
+    await exportExcelReport(report);
   };
 
   return {
-    reportData,
-
     exportPDF,
     exportExcel,
-
     loading,
-    error: dashboardError,
-
+    error,
+    reload,
     dashboardData,
-    budget,
     budgetStats,
-    expenses,
     insights,
   };
 };

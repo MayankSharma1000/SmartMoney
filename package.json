@@ -10,8 +10,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server/server.js",
-    "test": "jest --runInBand",
-    "test:watch": "jest --watch --runInBand"
+    "test": "npm run test:api && npm run test:app",
+    "test:watch": "jest --watch",
+    "test:api": "jest --maxWorkers=50%",
+    "test:app": "node --test \"src/tests/*.test.mjs\""
   },
   "keywords": [
     "expense-tracker",
@@ -32,7 +34,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "exceljs": "^4.4.0",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "express-mongo-sanitize": "^2.2.0",
     "express-rate-limit": "^8.5.2",
     "framer-motion": "^11.15.0",
@@ -40,7 +42,7 @@
     "jsonwebtoken": "^9.0.2",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
-    "mongoose": "^8.9.2",
+    "mongoose": "^9.13.7",
     "morgan": "^1.11.0",
     "react": "^18.3.1",
     "react-chartjs-2": "^5.3.0",
@@ -62,7 +64,8 @@
   },
   "overrides": {
     "exceljs": {
-      "uuid": "11.1.1"
+      "uuid": "11.1.1",
+      "unzipper": "0.12.5"
     }
   }
 }

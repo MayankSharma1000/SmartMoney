@@ -4,11 +4,11 @@ import "@/styles/dashboard/financial-widget.css";
 import "./InvestmentSummary.css";
 
 import { FaArrowTrendUp } from "react-icons/fa6";
+import { useMoney } from "../../../hooks/useMoney";
 
 function InvestmentSummary({
   portfolioValue = 0,
   investedAmount = 0,
-  currency = "INR",
 }) {
   const currentValue =
     Number(portfolioValue) || 0;
@@ -24,11 +24,7 @@ function InvestmentSummary({
       ? (profit / invested) * 100
       : 0;
 
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = useMoney();
 
   const hasInvestments =
     invested > 0 || currentValue > 0;
@@ -82,7 +78,7 @@ function InvestmentSummary({
       </div>
 
       <div className="widget-value">
-        {formatter.format(currentValue)}
+        {money(currentValue)}
       </div>
 
       {!hasInvestments ? (
@@ -124,7 +120,7 @@ function InvestmentSummary({
               </span>
 
               <strong className="widget-metric-value">
-                {formatter.format(invested)}
+                {money(invested)}
               </strong>
             </div>
 
@@ -135,7 +131,7 @@ function InvestmentSummary({
 
               <strong className="widget-metric-value">
                 {profit > 0 ? "+" : ""}
-                {formatter.format(profit)}
+                {money(profit)}
               </strong>
             </div>
           </div>

@@ -38,8 +38,8 @@ function FinancialHealth({ dashboardData }) {
       color: "#8b5cf6"
     },
     {
-      title: "Profitability",
-      value: clamp(breakdown.profitabilityScore),
+      title: "Expense Control",
+      value: clamp(breakdown.expenseControl),
       color: "#f59e0b"
     }
   ];
@@ -60,12 +60,14 @@ function FinancialHealth({ dashboardData }) {
     metrics[0]
   );
 
+  /* Without a score there is nothing to compare. */
   const hasFinancialData =
+    healthLabel !== "Not enough data" && (
     Number(dashboardData?.totalExpenses || 0) > 0 ||
     Number(dashboardData?.totalSavings || 0) > 0 ||
     Number(
       dashboardData?.currentInvestmentValue || 0
-    ) > 0;
+    ) > 0);
 
   return (
     <div className="glass-card analytics-card financial-health-card">
@@ -74,7 +76,7 @@ function FinancialHealth({ dashboardData }) {
           <h2>Financial Health</h2>
 
           <p className="health-change">
-            Based on your current financial data
+            Based on your usual month, or this month if you have spent more
           </p>
         </div>
 
@@ -153,9 +155,8 @@ function FinancialHealth({ dashboardData }) {
               </p>
             ) : (
               <p>
-                Add expenses, savings and investments
-                to generate a meaningful financial
-                health assessment.
+                Add your income, and either a budget or a
+                full month of expenses, to see your score.
               </p>
             )}
           </div>

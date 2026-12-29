@@ -15,7 +15,10 @@ beforeAll(async () => {
   const mongoUri =
     mongoServer.getUri();
 
-  await mongoose.connect(mongoUri);
+  /* Jest cannot run the import() the driver uses to load "os". */
+  await mongoose.connect(mongoUri, {
+    runtimeAdapters: { os: require("os") }
+  });
 });
 
 afterEach(async () => {

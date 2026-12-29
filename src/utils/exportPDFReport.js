@@ -3,18 +3,25 @@ import autoTable from "jspdf-autotable";
 
 import {
   safeArray,
+  getSummaryRows,
   safeNumber,
   formatDate,
 } from "./reportHelpers";
 
 export const exportPDFReport = ({
+  currency = "INR",
   dashboardData = {},
-  budget = {},
   budgetStats = {},
   expenses = [],
   insights = [],
 }) => {
   const doc = new jsPDF();
+
+  /* The PDF's built-in font has no rupee sign, so amounts use the code. */
+  const money = (value) =>
+    `${currency} ${safeNumber(value).toLocaleString(
+      currency === "INR" ? "en-IN" : "en-US"
+    )}`;
 
   const safeExpenses = safeArray(expenses);
   const safeInsights = safeArray(insights);
@@ -24,7 +31,7 @@ export const exportPDFReport = ({
 
   doc.setFontSize(11);
   doc.text(
-    `Generated on: ${new Date().toLocaleDateString("en-IN")}`,
+    `Generated on: ${new Date().toLocaleDateString("en-IN", { dateStyle: "medium" })}`,
     14,
     28
   );
@@ -34,62 +41,12 @@ export const exportPDFReport = ({
   autoTable(doc, {
     startY: 38,
     head: [["Metric", "Value"]],
-    body: [
-      [
-        "Total Expenses",
-        `Rs. ${safeNumber(
-          dashboardData.totalExpenses
-        ).toLocaleString("en-IN")}`,
-      ],
-      [
-        "Total Savings",
-        `Rs. ${safeNumber(
-          dashboardData.totalSavings
-        ).toLocaleString("en-IN")}`,
-      ],
-      [
-        "Investment Value",
-        `Rs. ${safeNumber(
-          dashboardData.currentInvestmentValue
-        ).toLocaleString("en-IN")}`,
-      ],
-      [
-        "Investment Profit",
-        `Rs. ${safeNumber(
-          dashboardData.investmentProfit
-        ).toLocaleString("en-IN")}`,
-      ],
-      [
-        "Savings Rate",
-        `${safeNumber(
-          dashboardData.savingsRate
-        )}%`,
-      ],
-      [
-        "Health Score",
-        `${safeNumber(
-          dashboardData.financialHealthScore
-        )}/100`,
-      ],
-      [
-        "Monthly Budget",
-        `Rs. ${safeNumber(
-          budget?.monthlyBudget
-        ).toLocaleString("en-IN")}`,
-      ],
-      [
-        "Budget Used",
-        `${safeNumber(
-          budgetStats.percentageUsed
-        )}%`,
-      ],
-      [
-        "Remaining Budget",
-        `Rs. ${safeNumber(
-          budgetStats.remaining
-        ).toLocaleString("en-IN")}`,
-      ],
-    ],
+    body: getSummaryRows({ dashboardData, budgetStats }).map(
+      ([label, value]) => [
+        label,
+        typeof value === "number" ? money(value) : value,
+      ]
+    ),
   });
 
   /* ---------- Smart Insights ---------- */
@@ -126,9 +83,7 @@ export const exportPDFReport = ({
       body: safeExpenses.map((expense) => [
         expense?.title || "Untitled",
         expense?.category || "Uncategorized",
-        `Rs. ${safeNumber(
-          expense?.amount
-        ).toLocaleString("en-IN")}`,
+        money(expense?.amount),
         formatDate(expense?.date),
         expense?.paymentMethod || "N/A",
       ]),

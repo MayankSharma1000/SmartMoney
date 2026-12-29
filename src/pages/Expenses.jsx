@@ -9,7 +9,7 @@ import {
   FaWallet,
   FaArrowTrendUp,
   FaReceipt,
-  FaIndianRupeeSign,
+  FaCoins,
   FaChevronLeft,
   FaChevronRight,
   FaSliders
@@ -27,9 +27,12 @@ import {
 } from "../services/expenseService.js";
 
 import "../styles/pages/expenses.css";
+import { useMoney } from "../hooks/useMoney";
+import { formatDate } from "../utils/formatDate";
 
 
 function Expenses() {
+  const formatCurrency = useMoney();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [expenses, setExpenses] = useState([]);
@@ -199,7 +202,11 @@ function Expenses() {
         amount: Number(formData.amount)
       });
 
-      setExpenses((prev) => [data.data, ...prev]);
+      setExpenses((prev) =>
+        [data.data, ...prev].sort(
+          (a, b) => new Date(b.date) - new Date(a.date)
+        )
+      );
 
       setFormData({
         title: "",
@@ -242,19 +249,6 @@ function Expenses() {
           "Failed to delete expense. Please try again."
       );
     }
-  };
-
-  const formatCurrency = (value) =>
-    `₹${Number(value || 0).toLocaleString("en-IN")}`;
-
-  const formatDate = (date) => {
-    if (!date) return "No date";
-
-    return new Date(date).toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    });
   };
 
   return (
@@ -403,7 +397,7 @@ function Expenses() {
               <FaArrowTrendUp />
             </div>
             <div>
-              <span>Daily Average</span>
+              <span>Average per spending day</span>
               <strong>{formatCurrency(Math.round(dailyAverage))}</strong>
             </div>
           </article>
@@ -420,7 +414,7 @@ function Expenses() {
 
           <article className="expense-stat-card">
             <div className="stat-icon">
-              <FaIndianRupeeSign />
+              <FaCoins />
             </div>
             <div>
               <span>Highest Expense</span>
@@ -489,6 +483,7 @@ function Expenses() {
                   <option>Credit Card</option>
                   <option>Debit Card</option>
                   <option>Net Banking</option>
+                  <option>Auto Debit</option>
                   <option>Other</option>
                 </select>
               </div>
@@ -543,7 +538,7 @@ function Expenses() {
                       key={expense._id}
                     >
                       <div className="transaction-date-cell">
-                        {formatDate(expense.date)}
+                        {formatDate(expense.date) || "No date"}
                       </div>
 
                       <div className="transaction-title-cell">

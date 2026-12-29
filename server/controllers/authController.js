@@ -6,6 +6,7 @@ const Expense = require("../models/Expense");
 const Savings = require("../models/Savings");
 const Investment = require("../models/Investment");
 const RecurringExpense = require("../models/RecurringExpense");
+const Feedback = require("../models/Feedback");
 
 const generateToken = require("../utils/generateToken");
 
@@ -40,6 +41,10 @@ const EMAIL_REGEX =
 const PASSWORD_REGEX =
   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/;
 
+/* Anything that is not text (an object, a number) counts as empty. */
+const asText = (value) =>
+  typeof value === "string" ? value : "";
+
 /* ========================= */
 /* USER RESPONSE */
 /* ========================= */
@@ -65,7 +70,7 @@ const buildUserResponse = (user) => ({
 /* REGISTER USER */
 /* ========================= */
 
-const registerUser = async (req, res) => {
+const registerUser = async (req, res, next) => {
   try {
     const {
       name,
@@ -74,7 +79,7 @@ const registerUser = async (req, res) => {
     } = req.body;
 
     const normalizedEmail =
-      email?.trim().toLowerCase();
+      asText(email).trim().toLowerCase();
 
     if (
       !normalizedEmail ||
@@ -87,8 +92,7 @@ const registerUser = async (req, res) => {
     }
 
     if (
-      !password ||
-      !PASSWORD_REGEX.test(password)
+      !PASSWORD_REGEX.test(asText(password))
     ) {
       return res.status(400).json({
         success: false,
@@ -120,7 +124,7 @@ const registerUser = async (req, res) => {
 
     const user =
       await User.create({
-        name: name?.trim(),
+        name: asText(name).trim(),
         email: normalizedEmail,
         password: hashedPassword,
       });
@@ -128,18 +132,10 @@ const registerUser = async (req, res) => {
     return res.status(201).json({
       success: true,
       user: buildUserResponse(user),
-      token: generateToken(user._id),
+      token: generateToken(user),
     });
   } catch (error) {
-    console.error(
-      "Register Error:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message: "Internal Server Error",
-    });
+    return next(error);
   }
 };
 
@@ -147,7 +143,7 @@ const registerUser = async (req, res) => {
 /* LOGIN USER */
 /* ========================= */
 
-const loginUser = async (req, res) => {
+const loginUser = async (req, res, next) => {
   try {
     const {
       email,
@@ -155,7 +151,18 @@ const loginUser = async (req, res) => {
     } = req.body;
 
     const normalizedEmail =
-      email?.trim().toLowerCase();
+      asText(email).trim().toLowerCase();
+
+    if (
+      !normalizedEmail ||
+      !asText(password)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "Email and password are required",
+      });
+    }
 
     const user =
       await User.findOne({
@@ -164,7 +171,6 @@ const loginUser = async (req, res) => {
 
     if (
       !user ||
-      !password ||
       !(await bcrypt.compare(
         password,
         user.password
@@ -179,18 +185,10 @@ const loginUser = async (req, res) => {
     return res.status(200).json({
       success: true,
       user: buildUserResponse(user),
-      token: generateToken(user._id),
+      token: generateToken(user),
     });
   } catch (error) {
-    console.error(
-      "Login Error:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message: "Internal Server Error",
-    });
+    return next(error);
   }
 };
 
@@ -198,10 +196,7 @@ const loginUser = async (req, res) => {
 /* COMPLETE ONBOARDING */
 /* ========================= */
 
-const completeOnboarding = async (
-  req,
-  res
-) => {
+const completeOnboarding = async (req, res, next) => {
   try {
     const {
       monthlyIncome,
@@ -275,17 +270,7 @@ const completeOnboarding = async (
         buildUserResponse(user),
     });
   } catch (error) {
-    console.error(
-      "Onboarding Error:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message:
-        error.message ||
-        "Internal Server Error",
-    });
+    return next(error);
   }
 };
 
@@ -293,10 +278,7 @@ const completeOnboarding = async (
 /* UPDATE PROFILE */
 /* ========================= */
 
-const updateProfile = async (
-  req,
-  res
-) => {
+const updateProfile = async (req, res, next) => {
   try {
     const {
       name,
@@ -437,17 +419,7 @@ const updateProfile = async (
         buildUserResponse(user),
     });
   } catch (error) {
-    console.error(
-      "Update Profile Error:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message:
-        error.message ||
-        "Unable to update profile",
-    });
+    return next(error);
   }
 };
 
@@ -455,10 +427,7 @@ const updateProfile = async (
 /* CHANGE PASSWORD */
 /* ========================= */
 
-const changePassword = async (
-  req,
-  res
-) => {
+const changePassword = async (req, res, next) => {
   try {
     const {
       currentPassword,
@@ -466,8 +435,8 @@ const changePassword = async (
     } = req.body;
 
     if (
-      !currentPassword ||
-      !newPassword
+      !asText(currentPassword) ||
+      !asText(newPassword)
     ) {
       return res.status(400).json({
         success: false,
@@ -507,7 +476,7 @@ const changePassword = async (
       );
 
     if (!matches) {
-      return res.status(401).json({
+      return res.status(400).json({
         success: false,
         message:
           "Current password is incorrect",
@@ -537,24 +506,19 @@ const changePassword = async (
         salt
       );
 
+    user.tokenVersion =
+      (user.tokenVersion || 0) + 1;
+
     await user.save();
 
     return res.status(200).json({
       success: true,
       message:
         "Password changed successfully",
+      token: generateToken(user),
     });
   } catch (error) {
-    console.error(
-      "Change Password Error:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message:
-        "Unable to change password",
-    });
+    return next(error);
   }
 };
 
@@ -562,10 +526,7 @@ const changePassword = async (
 /* DELETE ACCOUNT */
 /* ========================= */
 
-const deleteAccount = async (
-  req,
-  res
-) => {
+const deleteAccount = async (req, res, next) => {
   try {
     const {
       password,
@@ -582,7 +543,7 @@ const deleteAccount = async (
       });
     }
 
-    if (!password) {
+    if (!asText(password)) {
       return res.status(400).json({
         success: false,
         message:
@@ -609,7 +570,7 @@ const deleteAccount = async (
       );
 
     if (!matches) {
-      return res.status(401).json({
+      return res.status(400).json({
         success: false,
         message:
           "Password is incorrect",
@@ -634,6 +595,9 @@ const deleteAccount = async (
       RecurringExpense.deleteMany({
         user: userId,
       }),
+      Feedback.deleteMany({
+        user: userId,
+      }),
     ]);
 
     await User.deleteOne({
@@ -646,16 +610,7 @@ const deleteAccount = async (
         "Account deleted successfully",
     });
   } catch (error) {
-    console.error(
-      "Delete Account Error:",
-      error
-    );
-
-    return res.status(500).json({
-      success: false,
-      message:
-        "Unable to delete account",
-    });
+    return next(error);
   }
 };
 
