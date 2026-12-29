@@ -1,25 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look="teen">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="SmartMoney shows where your money goes, plans what comes next and helps you reach your goals."
+      content="SmartMoney shows what is safe to spend after your bills and savings, and helps you reach your goals. For ages 12 and up."
     />
     <title>SmartMoney</title>
-
-    <link rel="icon" type="image/svg+xml" href="/wallet.svg" />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      /* Before anything is drawn, so a dark screen never flashes white. Same rules as src/utils/theme.js. */
+      (function (root) {
+        var chosen = localStorage.getItem("sm-theme") || "auto";
+        var dark = matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = chosen === "auto" ? (dark ? "dark" : "light") : chosen;
+      })(document.documentElement);
+    </script>
   </head>
 
   <body>
     <div id="root"></div>
-
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

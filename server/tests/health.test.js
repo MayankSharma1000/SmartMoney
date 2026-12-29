@@ -1,5 +1,5 @@
 const request = require("supertest");
-const app = require("../app");
+const { app } = require("./helpers");
 
 describe("API health check", () => {
   test("GET / returns API health response", async () => {

@@ -23,4 +23,7 @@ const passwordLimiter = createLimiter({
 
 const registerLimiter = createLimiter({ limit: 20 });
 
-module.exports = { passwordLimiter, registerLimiter };
+/* High enough for a class or an office sharing one connection. */
+const demoLimiter = createLimiter({ limit: 100 });
+
+module.exports = { passwordLimiter, registerLimiter, demoLimiter };

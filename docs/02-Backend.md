@@ -23,7 +23,20 @@ The date of birth decides the account type: teen (12 to 17) or adult. It is work
 
 Sign-up is refused under 18 for now, because keeping a child's data needs a parent's verified approval, which is not built. `TEEN_ACCOUNTS=on` allows it on the server for development. Do not set it on a public site.
 
+## The first screen's numbers
+
+`homeService` works them out, and Home shows the same steps when you tap the number.
+
+- **Adult, safe to spend** = money in this month − spent − bills still to come − kept for goals. A recorded salary replaces the usual monthly income. "Kept for goals" is each goal's plan for the month, or what was really put in if that is more.
+- **Teen, can spend** = all money − money in goals − bills before the next pocket money.
+
+## Demos
+
+`POST /api/auth/demo` makes a private account with made-up records dated around today. It has no password, and stops working after a day. Old ones are deleted when the next demo opens.
+
 ## Recurring bills
+
+Regular income, such as a salary or pocket money, works the same way.
 
 When someone opens a screen that shows spending, bills that are due become expenses and their due date moves on. The bill is locked while this happens and each due date can be paid only once, so two screens loading together cannot add it twice.
 
@@ -35,4 +48,4 @@ When someone opens a screen that shows spending, bills that are due become expen
 TEST_DATABASE_URL=postgres://localhost/smartmoney_test npm run test:api -- --no-file-parallelism
 ```
 
-`npm run measure` times the main screens with 20,000 expenses.
+`npm run measure` times the main screens with 20,000 records.

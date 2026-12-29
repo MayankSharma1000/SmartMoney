@@ -1,5 +1,15 @@
+const http = require("node:http");
 const request = require("supertest");
-const app = require("../app");
+
+/*
+ * One server for the whole test file, on a port that is only ours. Given the
+ * bare app, supertest opens a new port for every request, and now and then
+ * another program on the computer already answers there.
+ */
+const app = http.createServer(require("../app"));
+
+beforeAll(() => new Promise((ready) => app.listen(0, "127.0.0.1", ready)));
+afterAll(() => new Promise((closed) => app.close(closed)));
 
 const PASSWORD = "Password123!";
 const ADULT_BIRTHDAY = "1990-05-15";

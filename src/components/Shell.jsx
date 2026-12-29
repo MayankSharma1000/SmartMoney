@@ -1,0 +1,82 @@
+import { Suspense, useState } from "react";
+import { Link, Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
+
+import { useNotice } from "../context/Notice";
+import { useSession } from "../context/Session";
+import BirthdayStep from "../pages/BirthdayStep";
+import Icon from "./Icon";
+
+const SCREENS = [
+  { to: "/", name: "Home", icon: "home" },
+  { to: "/activity", name: "Activity", icon: "activity" },
+  { to: "/plan", name: "Plan", icon: "plan" },
+  { to: "/wealth", name: "Wealth", icon: "wealth", adultsOnly: true }
+];
+
+/** Says that this is sample data, and offers the ways out. */
+function DemoStrip() {
+  const { user, openDemo } = useSession();
+  const navigate = useNavigate();
+  const notify = useNotice();
+  const [busy, setBusy] = useState(false);
+  const other = user.accountType === "teen" ? "adult" : "teen";
+
+  const swap = async () => {
+    setBusy(true);
+    try {
+      await openDemo(other);
+      navigate("/");
+    } catch (error) {
+      notify(error.message);
+    }
+    setBusy(false);
+  };
+
+  return (
+    <aside className="demo-strip" aria-label="Demo">
+      <span>Demo with made-up data. Change anything.</span>
+      <button disabled={busy} onClick={swap}>
+        See the {other} demo
+      </button>
+      <Link to="/register">Create an account</Link>
+    </aside>
+  );
+}
+
+/** Everything around the screens you see after logging in. */
+function Shell() {
+  const { user } = useSession();
+
+  if (!user) return <Navigate to="/login" replace />;
+  /* Accounts made before we asked for a date of birth. */
+  if (!user.accountType) return <BirthdayStep />;
+
+  return (
+    <div className="shell">
+      {user.isDemo && <DemoStrip />}
+      <nav aria-label="Main">
+        <Link to="/" className="brand">
+          SmartMoney
+        </Link>
+        {SCREENS.filter((screen) => !screen.adultsOnly || user.accountType === "adult").map(
+          ({ to, name, icon }) => (
+            <NavLink key={to} to={to} end>
+              <Icon name={icon} />
+              {name}
+            </NavLink>
+          )
+        )}
+        {/* On a phone the same link is at the top of each screen. */}
+        <NavLink to="/account" className="nav-account">
+          <Icon name="person" />
+          Account
+        </NavLink>
+      </nav>
+      <Suspense fallback={<main className="page" />}>
+        <Outlet />
+      </Suspense>
+    </div>
+  );
+}
+
+export default Shell;

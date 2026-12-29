@@ -1,105 +1,58 @@
 import { useState } from "react";
-import { FaArrowRight, FaBirthdayCake, FaEnvelope, FaLock, FaUser } from "react-icons/fa";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 
-import * as schemas from "../../shared/schemas.mjs";
-import AuthField from "../components/Auth/AuthField.jsx";
-import AuthLayout from "../components/Auth/AuthLayout.jsx";
-import RecoveryCode from "../components/Auth/RecoveryCode.jsx";
-import Button from "../components/ui/Button/Button";
-import { errorMessage } from "../config/http";
-import { useAuth } from "../context/AuthContext.jsx";
+import AuthPage from "../components/AuthPage";
+import { Field } from "../components/Form";
+import PasswordField from "../components/PasswordField";
+import RecoveryCode from "../components/RecoveryCode";
+import { useSession } from "../context/Session";
+import { useForm } from "../hooks/useForm";
 import { ageProblem } from "../utils/ageProblem";
 import { localToday } from "../utils/localToday";
 
 function Register() {
   const navigate = useNavigate();
-  const { register } = useAuth();
+  const { user, register } = useSession();
+  const [code, setCode] = useState("");
 
-  const [form, setForm] = useState({ name: "", dateOfBirth: "", email: "", password: "" });
-  const [recoveryCode, setRecoveryCode] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const form = useForm({ name: "", dateOfBirth: "", email: "", password: "" }, async (values) => {
+    const problem = ageProblem(values.dateOfBirth);
+    if (problem) throw new Error(problem);
+    setCode((await register(values)).recoveryCode);
+  });
 
-  const change = ({ target }) => setForm({ ...form, [target.name]: target.value });
-
-  const submit = async (event) => {
-    event.preventDefault();
-
-    const problem =
-      ageProblem(form.dateOfBirth) || schemas.check(schemas.register, form).message || "";
-    setError(problem);
-    if (problem) return;
-
-    setLoading(true);
-    try {
-      setRecoveryCode((await register(form)).recoveryCode);
-    } catch (err) {
-      setError(errorMessage(err, "We could not create your account. Check your connection and try again."));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (recoveryCode) {
+  if (code) {
     return (
-      <AuthLayout title="Save your recovery code">
-        <RecoveryCode code={recoveryCode} onDone={() => navigate("/onboarding", { replace: true })} />
-      </AuthLayout>
+      <AuthPage title="Save your recovery code">
+        <RecoveryCode code={code} onDone={() => navigate("/setup", { replace: true })} />
+      </AuthPage>
     );
   }
+  /* Someone trying a demo can sign up from there. */
+  if (user && !user.isDemo && !form.saving) return <Navigate to="/" replace />;
 
   return (
-    <AuthLayout title="Create your account" intro="It takes about a minute." error={error}>
-      <form onSubmit={submit}>
-        <AuthField
-          label="Your name"
-          icon={<FaUser />}
-          type="text"
-          name="name"
-          autoComplete="name"
-          value={form.name}
-          onChange={change}
-        />
-        <AuthField
+    <AuthPage title="Create your account" intro="It takes about a minute." error={form.error}>
+      <form onSubmit={form.submit}>
+        <Field label="Your name" autoComplete="name" minLength={2} maxLength={60} {...form.field("name")} />
+        <Field
           label="Date of birth"
           hint="We use this only to show the version for your age."
-          icon={<FaBirthdayCake />}
           type="date"
-          name="dateOfBirth"
           autoComplete="bday"
           max={localToday()}
-          value={form.dateOfBirth}
-          onChange={change}
+          {...form.field("dateOfBirth")}
         />
-        <AuthField
-          label="Email address"
-          icon={<FaEnvelope />}
-          type="email"
-          name="email"
-          autoComplete="email"
-          value={form.email}
-          onChange={change}
-        />
-        <AuthField
-          label="Password"
-          hint="At least 8 characters, with a capital letter, a small letter and a number."
-          icon={<FaLock />}
-          type="password"
-          name="password"
-          autoComplete="new-password"
-          value={form.password}
-          onChange={change}
-        />
-        <Button type="submit" loading={loading} icon={<FaArrowRight />}>
+        <Field label="Email address" type="email" autoComplete="email" {...form.field("email")} />
+        <PasswordField {...form.field("password")} />
+        <button className="main-button" disabled={form.saving}>
           Create account
-        </Button>
+        </button>
       </form>
-
-      <p className="auth-switch">
+      <p>
         Already have an account? <Link to="/login">Log in</Link>
       </p>
-    </AuthLayout>
+    </AuthPage>
   );
 }
 

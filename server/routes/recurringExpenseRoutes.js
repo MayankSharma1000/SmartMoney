@@ -22,6 +22,12 @@ router.post("/", asyncHandler(async (req, res) => {
   );
 }));
 
+router.put("/:id", asyncHandler(async (req, res) => {
+  const { id } = parse(schemas.recordId, req.params);
+  const bill = parse(schemas.recurring, req.body);
+  success(res, await recurring.update(req.user.id, id, bill, req.today), "Saved");
+}));
+
 router.delete("/:id", asyncHandler(async (req, res) => {
   await recurring.remove(req.user.id, parse(schemas.recordId, req.params).id);
   success(res, null, "Recurring expense deleted successfully");
