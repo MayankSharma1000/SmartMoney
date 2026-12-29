@@ -182,7 +182,7 @@ const readAfford = (question, today) => {
   return { kind: "afford", amount, by: date?.to ?? null };
 };
 
-const readNow = (question, today, { titles, goals, bills }) => {
+const readNow = (question, today, { goals, bills }) => {
   const onlyPlain = (text, extra = "") => {
     const more = new Set(extra.split(" "));
     return wordsOf(text).every((word) => PLAIN.has(word) || more.has(word) || word.startsWith("@"));

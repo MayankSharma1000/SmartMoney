@@ -185,6 +185,8 @@ Each phase is its own pull request and leaves the app working.
 
 **You will need to:** create the Neon database and add its connection string to Vercel yourself.
 
+**Ready 29 December 2026.** Vercel's own build tool was run on a computer, and its output passed every browser check against a real Postgres server. It has not run on Vercel or Neon yet. Steps: [Putting it online](07-Launch.md). The live link goes into the README after that.
+
 ## Left out on purpose
 
 Bank account linking, importing bank statements, reading bank messages, paid AI, recommending specific funds or shares, moving real money, live market prices, native mobile apps, admin dashboard.

@@ -155,7 +155,8 @@ const insert = async (tx, table, rows, describe) => {
       await save(rows.slice(i, i + BATCH));
     } catch (error) {
       throw new Error(
-        `Could not save ${describe} ${i + 1} to ${Math.min(i + BATCH, rows.length)}: ${error.message}`
+        `Could not save ${describe} ${i + 1} to ${Math.min(i + BATCH, rows.length)}: ${error.message}`,
+        { cause: error }
       );
     }
   }

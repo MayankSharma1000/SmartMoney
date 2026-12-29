@@ -19,6 +19,8 @@ const main = async () => {
   wrong.forEach((one) => console.log("  WRONG", JSON.stringify(one)));
   refusedNeedlessly.forEach((one) => console.log(`  MISSED ${one}`));
 
+  if (wrong.length) process.exitCode = 1;
+
   console.log("\nCategories");
   for (const [name, { right, other, wrong: mistaken, total: all }] of Object.entries(categorise())) {
     console.log(`  ${name}: ${right} of ${all} right, ${other} left as "Other", ${mistaken} wrong`);

@@ -47,7 +47,7 @@ describe("Recurring Expense API", () => {
   test(
     "POST /api/recurring-expenses creates recurring expense",
     async () => {
-      const { user, token } =
+      const { token } =
         await createUserAndLogin();
 
       const dueDate = futureDate();
@@ -104,7 +104,7 @@ describe("Recurring Expense API", () => {
   test(
     "POST /api/recurring-expenses applies schema defaults",
     async () => {
-      const { user, token } =
+      const { token } =
         await createUserAndLogin();
 
       await request(app)

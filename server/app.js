@@ -5,14 +5,18 @@ const morgan = require("morgan");
 
 const errorHandler = require("./middleware/errorHandler");
 const { protect } = require("./middleware/session");
+const db = require("./db");
+const asyncHandler = require("./utils/asyncHandler");
 const { setToday } = require("./utils/calendar");
 const fail = require("./utils/fail");
 
 const app = express();
 
+/* On Vercel, the visitor's address is in a header that Vercel itself sets. */
+if (process.env.VERCEL) app.set("trust proxy", 1);
+
 const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:5501",
+  ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5173"]),
   ...(process.env.CLIENT_URL || "").split(",").map((origin) => origin.trim()).filter(Boolean)
 ];
 
@@ -39,6 +43,12 @@ app.use(setToday);
 app.get("/", (req, res) => {
   res.json({ success: true, message: "SmartMoney API is running" });
 });
+
+/** Says whether the API can reach its database. */
+app.get("/api/health", asyncHandler(async (req, res) => {
+  await db.query("select 1");
+  res.json({ success: true, message: "SmartMoney is running" });
+}));
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/dashboard", protect, require("./routes/dashboardRoutes"));

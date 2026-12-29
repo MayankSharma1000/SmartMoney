@@ -8,7 +8,7 @@ React app  ->  /api (Express)  ->  Postgres
 ```
 
 - `src` is the React app. Every request goes through `src/api.js`.
-- `server` is the API.
+- `server` is the API. On a computer `server/server.js` starts it. On Vercel `api/index.js` runs the same app as one function, and `vercel.json` holds the addresses and security headers.
 - `shared` holds what both sides must agree on: the lists of choices, the age rules and what each request may contain.
 
 ## Three rules
