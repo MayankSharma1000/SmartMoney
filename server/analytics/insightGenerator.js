@@ -1,6 +1,7 @@
 function generateInsights({
   monthlyIncome = 0,
   totalExpenses = 0,
+  spendingBasis = null,
   totalSavings = 0,
   currentInvestmentValue = 0,
   financialHealthScore = 0
@@ -31,9 +32,9 @@ function generateInsights({
   }
 
   const expenseRate =
-    (expenses / income) * 100;
+    ((spendingBasis ?? expenses) / income) * 100;
 
-  if (expenses === 0) {
+  if (expenses === 0 && spendingBasis === null) {
     insights.push({
       type: "info",
       title: "No Expenses Recorded",
@@ -45,14 +46,17 @@ function generateInsights({
       type: "warning",
       title: "High Spending",
       message:
-        "Your recorded expenses are using more than 80% of your monthly income."
+        "Your monthly spending is more than 80% of your income."
     });
-  } else if (expenseRate <= 50) {
+  } else if (
+    spendingBasis !== null &&
+    expenseRate <= 50
+  ) {
     insights.push({
       type: "success",
       title: "Controlled Spending",
       message:
-        "Your recorded expenses are currently below 50% of your monthly income."
+        "Your typical monthly spending is half of your income or less."
     });
   }
 

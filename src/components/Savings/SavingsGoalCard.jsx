@@ -5,12 +5,15 @@ import {
   FaTrash
 } from "react-icons/fa";
 import Button from "../ui/Button/Button";
+import { useMoney } from "../../hooks/useMoney";
+import { formatDate } from "../../utils/formatDate";
 
 function SavingsGoalCard({
   goal,
   handleDelete,
   handleEdit
 }) {
+  const money = useMoney();
   const current = Number(goal.currentAmount || 0);
   const target = Number(goal.targetAmount || 0);
 
@@ -96,7 +99,7 @@ function SavingsGoalCard({
           <small>Current</small>
 
           <h4>
-            ₹{current.toLocaleString("en-IN")}
+            {money(current)}
           </h4>
 
         </div>
@@ -106,7 +109,7 @@ function SavingsGoalCard({
           <small>Target</small>
 
           <h4>
-            ₹{target.toLocaleString("en-IN")}
+            {money(target)}
           </h4>
 
         </div>
@@ -122,7 +125,7 @@ function SavingsGoalCard({
           <span>
 
             {goal.targetDate
-              ? new Date(goal.targetDate).toLocaleDateString("en-IN")
+              ? formatDate(goal.targetDate)
               : "No Target"}
 
           </span>

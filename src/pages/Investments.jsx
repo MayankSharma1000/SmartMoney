@@ -9,7 +9,7 @@ import {
 } from "react";
 
 import {
-  FaIndianRupeeSign,
+  FaCoins,
   FaWallet,
   FaArrowTrendUp,
   FaArrowTrendDown
@@ -25,8 +25,10 @@ import {
 } from "@/services/investmentService";
 
 import "../styles/pages/investments.css";
+import { useMoney } from "../hooks/useMoney";
 
 function Investments() {
+  const currency = useMoney();
   const [investments, setInvestments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitLoading, setSubmitLoading] = useState(false);
@@ -198,9 +200,6 @@ function Investments() {
     }
   };
 
-  const currency = (value) =>
-    `₹${Number(value || 0).toLocaleString("en-IN")}`;
-
   const isPositive = profit >= 0;
 
   return (
@@ -214,7 +213,7 @@ function Investments() {
             <p>
               Track mutual funds, stocks, gold, crypto,
               SIPs, invested amount, current value and
-              profit/loss from MongoDB.
+              profit or loss.
             </p>
           </div>
         </header>
@@ -229,7 +228,7 @@ function Investments() {
 
           <article className="investment-summary-card invested">
             <div className="investment-summary-icon">
-              <FaIndianRupeeSign />
+              <FaCoins />
             </div>
 
             <div className="investment-summary-copy">

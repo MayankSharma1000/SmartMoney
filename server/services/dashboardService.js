@@ -8,184 +8,226 @@ const {
   generateAnalytics
 } = require("../analytics/analyticsEngine");
 
+const { postDueBills } = require("./recurringService");
+const { MONTHS, startOfMonth } = require("../utils/calendar");
+const { roundMoney } = require("../utils/money");
+
 const {
   calculateDashboardTotals,
   getRecentTransactions
 } = require("../utils/dashboardCalculations");
 
-async function buildDashboard(userId) {
-  try {
-    const now = new Date();
+/* How many past months describe "typical" spending. */
+const TYPICAL_MONTHS = 3;
 
-    const monthStart =
-      new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        1
-      );
-
-    const nextMonthStart =
-      new Date(
-        now.getFullYear(),
-        now.getMonth() + 1,
-        1
-      );
-
-    const currentMonth =
-      now.toLocaleString("default", {
-        month: "long"
-      });
-
-    const currentYear =
-      now.getFullYear();
-
-    /*
-     * Fetch the authenticated user's actual
-     * financial data.
-     */
-    const [
-      user,
-      expenses,
-      savings,
-      investments,
-      budget
-    ] = await Promise.all([
-      User.findById(userId)
-        .select(
-          "name email monthlyIncome currency onboardingCompleted"
-        )
-        .lean(),
-
-      Expense.find({
+/**
+ * Average spending over the last full months that have any, or null.
+ * This month is left out because it is not finished.
+ */
+async function getTypicalMonthlySpend(userId, monthStart) {
+  const months = await Expense.aggregate([
+    {
+      $match: {
         user: userId,
         date: {
-          $gte: monthStart,
-          $lt: nextMonthStart
+          $gte: startOfMonth(monthStart, -TYPICAL_MONTHS),
+          $lt: monthStart
         }
-      })
-        .select(
-          "title category amount paymentMethod date"
-        )
-        .sort({ date: -1 })
-        .lean(),
-
-      Savings.find({
-        user: userId
-      }).lean(),
-
-      Investment.find({
-        user: userId
-      }).lean(),
-
-      Budget.findOne({
-        user: userId,
-        month: currentMonth,
-        year: currentYear
-      }).lean()
-    ]);
-
-    if (!user) {
-      throw new Error("User not found");
+      }
+    },
+    {
+      $group: {
+        _id: { $month: "$date" },
+        total: { $sum: "$amount" }
+      }
     }
+  ]);
 
-    const {
-      totalExpenses,
-      totalSavings,
-      totalSavingsTarget,
-      totalInvested,
-      currentInvestmentValue,
-      investmentProfit
-    } = calculateDashboardTotals(
-      expenses,
-      savings,
-      investments
-    );
+  if (!months.length) return null;
 
-    const monthlyIncome =
-      Number(user.monthlyIncome) || 0;
+  return roundMoney(
+    months.reduce((sum, month) => sum + month.total, 0) / months.length
+  );
+}
 
-    const monthlyBudget =
-      Number(budget?.monthlyBudget) || 0;
+/**
+ * The monthly spending to judge someone by. The first days of a month look
+ * cheap, so this never uses the current month alone.
+ */
+function getSpendingBasis(typicalSpend, monthlyBudget, spentSoFar) {
+  const expected = typicalSpend ?? (monthlyBudget || null);
 
-    const analytics =
-      generateAnalytics(
-        {
-          monthlyIncome,
-          monthlyBudget,
-          totalExpenses,
-          totalSavings,
-          totalSavingsTarget,
-          currentInvestmentValue
-        },
-        expenses
-      );
+  return expected === null ? null : Math.max(expected, spentSoFar);
+}
 
-    return {
-      user: {
-        name: user.name,
-        email: user.email,
-        currency: user.currency || "INR",
-        monthlyIncome,
-        onboardingCompleted:
-          Boolean(user.onboardingCompleted)
-      },
+async function buildDashboard(userId, today) {
+  await postDueBills(userId, today);
 
-      period: {
-        month: currentMonth,
-        year: currentYear
-      },
+  const monthStart = startOfMonth(today);
+  const nextMonthStart = startOfMonth(today, 1);
+  const currentMonth = MONTHS[today.getUTCMonth()];
+  const currentYear = today.getUTCFullYear();
 
-      monthlyIncome,
+  /*
+   * Fetch the authenticated user's actual
+   * financial data.
+   */
+  const [
+    user,
+    expenses,
+    savings,
+    investments,
+    budget,
+    typicalMonthlySpend
+  ] = await Promise.all([
+    User.findById(userId)
+      .select(
+        "name email monthlyIncome currency onboardingCompleted"
+      )
+      .lean(),
 
-      monthlyBudget,
+    Expense.find({
+      user: userId,
+      date: {
+        $gte: monthStart,
+        $lt: nextMonthStart
+      }
+    })
+      .select(
+        "title category amount paymentMethod date"
+      )
+      .sort({ date: -1, createdAt: -1 })
+      .lean(),
 
-      totalExpenses,
+    Savings.find({
+      user: userId
+    }).lean(),
 
-      totalSavings,
+    Investment.find({
+      user: userId
+    }).lean(),
 
-      totalSavingsTarget,
+    Budget.findOne({
+      user: userId,
+      month: currentMonth,
+      year: currentYear
+    }).lean(),
 
-      totalInvested,
+    getTypicalMonthlySpend(userId, monthStart)
+  ]);
 
-      currentInvestmentValue,
-
-      investmentProfit,
-
-      expenseCount:
-        expenses.length,
-
-      savingsGoalCount:
-        savings.length,
-
-      investmentCount:
-        investments.length,
-
-      financialHealthScore:
-        analytics.financialHealthScore,
-
-      financialHealthLabel:
-        analytics.financialHealthLabel,
-
-      healthBreakdown:
-        analytics.healthBreakdown,
-
-      categoryChart:
-        analytics.categoryChart || [],
-
-      monthlyChart:
-        analytics.monthlyChart || [],
-
-      insights:
-        analytics.insights || [],
-
-      recentTransactions:
-        getRecentTransactions(expenses)
-    };
-  } catch (error) {
-    throw new Error(
-      `Failed to build dashboard: ${error.message}`
-    );
+  if (!user) {
+    throw new Error("User not found");
   }
+
+  const {
+    totalExpenses,
+    totalSavings,
+    totalSavingsTarget,
+    totalInvested,
+    currentInvestmentValue,
+    investmentProfit
+  } = calculateDashboardTotals(
+    expenses,
+    savings,
+    investments
+  );
+
+  const monthlyIncome =
+    Number(user.monthlyIncome) || 0;
+
+  const monthlyBudget =
+    Number(budget?.monthlyBudget) || 0;
+
+  const spendingBasis = getSpendingBasis(
+    typicalMonthlySpend,
+    monthlyBudget,
+    totalExpenses
+  );
+
+  const savingsRate =
+    monthlyIncome > 0 && typicalMonthlySpend !== null
+      ? Math.round((1 - typicalMonthlySpend / monthlyIncome) * 100)
+      : null;
+
+  const analytics =
+    generateAnalytics(
+      {
+        monthlyIncome,
+        monthlyBudget,
+        totalExpenses,
+        spendingBasis,
+        totalSavings,
+        currentInvestmentValue
+      },
+      expenses
+    );
+
+  return {
+    user: {
+      name: user.name,
+      email: user.email,
+      currency: user.currency || "INR",
+      monthlyIncome,
+      onboardingCompleted:
+        Boolean(user.onboardingCompleted)
+    },
+
+    period: {
+      month: currentMonth,
+      year: currentYear
+    },
+
+    monthlyIncome,
+
+    monthlyBudget,
+
+    totalExpenses,
+
+    typicalMonthlySpend,
+
+    savingsRate,
+
+    totalSavings,
+
+    totalSavingsTarget,
+
+    totalInvested,
+
+    currentInvestmentValue,
+
+    investmentProfit,
+
+    expenseCount:
+      expenses.length,
+
+    savingsGoalCount:
+      savings.length,
+
+    investmentCount:
+      investments.length,
+
+    financialHealthScore:
+      analytics.financialHealthScore,
+
+    financialHealthLabel:
+      analytics.financialHealthLabel,
+
+    healthBreakdown:
+      analytics.healthBreakdown,
+
+    categoryChart:
+      analytics.categoryChart || [],
+
+    monthlyChart:
+      analytics.monthlyChart || [],
+
+    insights:
+      analytics.insights || [],
+
+    recentTransactions:
+      getRecentTransactions(expenses)
+  };
 }
 
 module.exports = {

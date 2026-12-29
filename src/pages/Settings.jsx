@@ -112,6 +112,7 @@ function Settings() {
   const {
     user,
     logout,
+    updateToken,
     updateUser,
   } = useAuth();
 
@@ -382,6 +383,8 @@ function Settings() {
             newPassword:
               passwordForm.newPassword,
           });
+
+        updateToken(response.token);
 
         setPasswordForm({
           currentPassword: "",

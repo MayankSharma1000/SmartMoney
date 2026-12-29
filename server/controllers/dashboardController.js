@@ -6,7 +6,7 @@ const ApiResponse = require("../utils/apiResponse");
 const asyncHandler = require("../utils/asyncHandler");
 
 const buildDashboard = asyncHandler(async (req, res) => {
-    const summary = await buildDashboardService(req.user._id);
+    const summary = await buildDashboardService(req.user._id, req.today);
 
     return ApiResponse.success(
       res,

@@ -5,7 +5,7 @@ import {
   FaCirclePlus,
   FaClock,
   FaCreditCard,
-  FaIndianRupeeSign,
+  FaCoins,
   FaLayerGroup,
   FaTrashCan,
 } from "react-icons/fa6";
@@ -29,6 +29,8 @@ import {
 } from "../services/recurringExpenseService";
 
 import "../styles/pages/recurringExpenses.css";
+import { useMoney } from "../hooks/useMoney";
+import { daysUntil, formatDate } from "../utils/formatDate";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -76,6 +78,7 @@ const CHART_COLORS = [
 ];
 
 function RecurringExpenses() {
+  const formatCurrency = useMoney();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitLoading, setSubmitLoading] = useState(false);
@@ -214,42 +217,11 @@ function RecurringExpenses() {
     [categoryTotals]
   );
 
-  const formatCurrency = (value) =>
-    `₹${Math.round(
-      Number(value || 0)
-    ).toLocaleString("en-IN")}`;
-
-  const formatDate = (date) => {
-    if (!date) return "Not set";
-
-    return new Date(date).toLocaleDateString(
-      "en-IN",
-      {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }
-    );
-  };
-
-  const getDaysUntil = (date) => {
-    if (!date) return null;
-
-    const today = new Date();
-    const due = new Date(date);
-
-    today.setHours(0, 0, 0, 0);
-    due.setHours(0, 0, 0, 0);
-
-    return Math.ceil(
-      (due - today) / (1000 * 60 * 60 * 24)
-    );
-  };
-
   const getDueLabel = (date) => {
-    const days = getDaysUntil(date);
+    if (!date) return "No due date";
 
-    if (days === null) return "No due date";
+    const days = daysUntil(date);
+
     if (days < 0) return `${Math.abs(days)}d overdue`;
     if (days === 0) return "Due today";
     if (days === 1) return "Due tomorrow";
@@ -368,7 +340,7 @@ function RecurringExpenses() {
         <section className="recurring-stat-grid">
           <article className="recurring-stat-card">
             <div className="recurring-stat-icon">
-              <FaIndianRupeeSign />
+              <FaCoins />
             </div>
 
             <div>
@@ -444,6 +416,8 @@ function RecurringExpenses() {
                     <p>
                       Add a payment that repeats on a
                       regular schedule.
+                      {" "}When it falls due, it is added to your
+                      expenses automatically.
                     </p>
                   </div>
 
@@ -471,7 +445,7 @@ function RecurringExpenses() {
                   <label className="recurring-field">
                     <span>AMOUNT</span>
                     <div className="amount-input-shell">
-                      <FaIndianRupeeSign />
+                      <FaCoins />
                       <input
                         type="number"
                         name="amount"
@@ -802,13 +776,11 @@ function RecurringExpenses() {
 
                             <div className="recurring-due-date">
                               <strong>
-                                {formatDate(
-                                  item.nextDueDate
-                                )}
+                                {formatDate(item.nextDueDate) || "Not set"}
                               </strong>
                               <small
                                 className={
-                                  (getDaysUntil(
+                                  (daysUntil(
                                     item.nextDueDate
                                   ) ?? 0) < 0
                                     ? "overdue"

@@ -1,50 +1,31 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { getDashboardSummary } from "../services/dashboardService";
 
 export const useDashboard = () => {
-  const [dashboardData, setDashboardData] =
-  useState({
-    totalExpenses: 0,
-    totalSavings: 0,
-    totalInvested: 0,
-    currentInvestmentValue: 0,
-    investmentProfit: 0,
-    financialHealthScore: 0,
-    financialHealthLabel: "Loading...",
-    categoryChart: [],
-    monthlyChart: [],
-    recentTransactions: []
-  });
-
+  const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
-
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data =
-          await getDashboardSummary();
+  const reload = useCallback(async () => {
+    setLoading(true);
+    setError("");
 
-        setDashboardData(data.data);
-
-      } catch (err) {
-        setError(
-          err.response?.data?.message ||
-            "Unable to load dashboard"
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
+    try {
+      setDashboardData((await getDashboardSummary()).data);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Check your connection and try again."
+      );
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  return {
-    dashboardData,
-    loading,
-    error
-  };
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  return { dashboardData, loading, error, reload };
 };

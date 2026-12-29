@@ -8,21 +8,15 @@ import {
 import { categoryIcons } from "../../utils/categoryIcons";
 
 import "./RecentTransactions.css";
+import { useMoney } from "../../hooks/useMoney";
+import { formatDate } from "../../utils/formatDate";
 
 function RecentTransactions({
   transactions = [],
-  currency = "INR",
 }) {
   const navigate = useNavigate();
 
-  const formatter = new Intl.NumberFormat(
-    "en-IN",
-    {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0,
-    }
-  );
+  const money = useMoney();
 
   const visibleTransactions =
     transactions.slice(0, 5);
@@ -105,17 +99,7 @@ function RecentTransactions({
                 "Other";
 
               const date =
-                transaction.date
-                  ? new Date(
-                      transaction.date
-                    ).toLocaleDateString(
-                      "en-IN",
-                      {
-                        day: "2-digit",
-                        month: "short",
-                      }
-                    )
-                  : "--";
+                formatDate(transaction.date, { year: false }) || "--";
 
               return (
                 <button
@@ -159,7 +143,7 @@ function RecentTransactions({
 
                     <strong>
                       -
-                      {formatter.format(
+                      {money(
                         Number(
                           transaction.amount
                         ) || 0

@@ -15,13 +15,20 @@ function generateAnalytics(
   summary = {},
   expenses = []
 ) {
+  /* Null until there is a full month of spending or a budget to go by. */
+  const spendingBasis =
+    summary.spendingBasis ?? null;
+
   const financial =
     calculateFinancialScore({
+      /* No income means no score. */
       income:
-        summary.monthlyIncome || 0,
+        spendingBasis === null
+          ? 0
+          : summary.monthlyIncome || 0,
 
       expenses:
-        summary.totalExpenses || 0,
+        spendingBasis || 0,
 
       savings:
         summary.totalSavings || 0,
@@ -41,6 +48,8 @@ function generateAnalytics(
       totalExpenses:
         summary.totalExpenses || 0,
 
+      spendingBasis,
+
       totalSavings:
         summary.totalSavings || 0,
 
@@ -54,7 +63,10 @@ function generateAnalytics(
   let financialHealthLabel =
     "Not enough data";
 
-  if ((summary.monthlyIncome || 0) > 0) {
+  if (
+    (summary.monthlyIncome || 0) > 0 &&
+    spendingBasis !== null
+  ) {
     if (financial.score >= 85) {
       financialHealthLabel = "Excellent";
     } else if (financial.score >= 70) {

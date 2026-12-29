@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 import { API_URL } from "../config/api";
+import { watchForExpiredLogin } from "../config/http";
 
 const AuthContext = createContext();
 
@@ -20,6 +21,8 @@ export function AuthProvider({ children }) {
 
     setLoading(false);
   }, [token]);
+
+  useEffect(() => watchForExpiredLogin(logout), []);
 
   const register = async (formData) => {
     const { data } = await axios.post(`${AUTH_API_URL}/register`, formData);
@@ -56,6 +59,12 @@ export function AuthProvider({ children }) {
     setUser(updatedUser);
   };
 
+  /* Changing the password ends every older login, including this one's token. */
+  const updateToken = (newToken) => {
+    localStorage.setItem("token", newToken);
+    setToken(newToken);
+  };
+
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -74,6 +83,7 @@ export function AuthProvider({ children }) {
         login,
         logout,
         updateUser,
+        updateToken,
         isAuthenticated: Boolean(token && user)
       }}
     >

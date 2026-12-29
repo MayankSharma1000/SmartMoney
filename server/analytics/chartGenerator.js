@@ -1,3 +1,5 @@
+const { roundMoney } = require("../utils/money");
+
 function generateCategoryChart(expenses) {
   const categoryTotals = {};
 
@@ -5,9 +7,10 @@ function generateCategoryChart(expenses) {
     const category =
       expense.category || "Other";
 
-    categoryTotals[category] =
+    categoryTotals[category] = roundMoney(
       (categoryTotals[category] || 0) +
-      Number(expense.amount || 0);
+        Number(expense.amount || 0)
+    );
 
   });
 
@@ -35,7 +38,7 @@ function generateMonthlyChart(expenses) {
         : new Date();
 
     const day =
-      date.getDate();
+      date.getUTCDate();
 
     let week = "Week 4";
 
@@ -48,8 +51,9 @@ function generateMonthlyChart(expenses) {
     else if (day <= 21)
       week = "Week 3";
 
-    weeklyTotals[week] +=
-      Number(expense.amount || 0);
+    weeklyTotals[week] = roundMoney(
+      weeklyTotals[week] + Number(expense.amount || 0)
+    );
   });
 
   return Object.entries(weeklyTotals)

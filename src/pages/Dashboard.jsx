@@ -1,9 +1,13 @@
+import { useState } from "react";
+
 import AppShell from "@/components/layout/AppShell";
+import EmptyState from "@/components/shared/EmptyState";
 import Section from "@/components/shared/Section";
 
 import AIInsights from "../components/Dashboard/AIInsights";
 import ChartsSection from "../components/Dashboard/ChartsSection";
 import DashboardHeader from "../components/Dashboard/DashboardHeader";
+import DashboardSkeleton from "../components/Dashboard/DashboardSkeleton";
 import QuickActions from "../components/Dashboard/QuickActions";
 import RecentTransactions from "../components/Dashboard/RecentTransactions";
 
@@ -19,37 +23,44 @@ function Dashboard() {
 
   const {
     dashboardData,
-    budget,
     budgetStats,
     insights,
     exportPDF,
     exportExcel,
     loading,
+    error,
+    reload,
   } = useFinancialReport();
 
-  const currency = user?.currency || "INR";
+  const [exportError, setExportError] = useState("");
 
   const handleExport = async () => {
     try {
-      exportPDF();
+      setExportError("");
+      await exportPDF();
       await exportExcel();
-    } catch (error) {
-      console.error(
-        "Failed to export financial reports:",
-        error
-      );
+    } catch {
+      setExportError("The reports could not be created. Please try again.");
     }
   };
 
   if (loading) {
     return (
       <AppShell>
-        <div className="dashboard-page">
-          <DashboardHeader
-            user={user}
-            currency={currency}
-          />
-        </div>
+        <DashboardSkeleton />
+      </AppShell>
+    );
+  }
+
+  if (error) {
+    return (
+      <AppShell>
+        <EmptyState
+          title="We could not load your dashboard"
+          description={error}
+          actionText="Try again"
+          onAction={reload}
+        />
       </AppShell>
     );
   }
@@ -60,7 +71,6 @@ function Dashboard() {
 
         <DashboardHeader
           user={user}
-          currency={currency}
           dashboardData={dashboardData}
         />
 
@@ -72,6 +82,8 @@ function Dashboard() {
             onExport={handleExport}
             exportLoading={loading}
           />
+
+          {exportError && <p role="alert">{exportError}</p>}
         </Section>
 
         <Section
@@ -81,11 +93,11 @@ function Dashboard() {
           <div className="financial-control-center">
 
             <BudgetProgress
-              monthlyBudget={budget?.monthlyBudget || 0}
+              monthlyBudget={dashboardData.monthlyBudget || 0}
               spent={budgetStats?.spent || 0}
               remaining={budgetStats?.remaining || 0}
+              overspent={budgetStats?.overspent || 0}
               percentageUsed={budgetStats?.percentageUsed || 0}
-              currency={currency}
             />
 
             <SavingsProgress
@@ -95,11 +107,9 @@ function Dashboard() {
               targetAmount={
                 dashboardData?.totalSavingsTarget || 0
               }
-              currency={currency}
             />
 
             <InvestmentSummary
-              currency={currency}
               portfolioValue={
                 dashboardData?.currentInvestmentValue || 0
               }
@@ -117,7 +127,6 @@ function Dashboard() {
         >
           <ChartsSection
             dashboardData={dashboardData}
-            currency={currency}
           />
         </Section>
 
@@ -131,7 +140,6 @@ function Dashboard() {
               transactions={
                 dashboardData?.recentTransactions || []
               }
-              currency={currency}
             />
 
             <AIInsights

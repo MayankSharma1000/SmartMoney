@@ -6,22 +6,23 @@ import {
   FaCalendarDays,
   FaMoneyBillWave,
 } from "react-icons/fa6";
+import { useMoney } from "../../../hooks/useMoney";
 
 function BudgetProgress({
   monthlyBudget = 0,
   spent = 0,
   remaining = 0,
+  overspent = 0,
   percentageUsed = 0,
-  currency = "INR",
 }) {
   const budget = Number(monthlyBudget) || 0;
   const spentAmount = Number(spent) || 0;
   const remainingAmount = Number(remaining) || 0;
 
-  const safePercentage = Math.min(
-    Math.max(Number(percentageUsed) || 0, 0),
-    100
-  );
+  const percentage = Math.max(Number(percentageUsed) || 0, 0);
+
+  /* The bar stops at full; the number does not. */
+  const barWidth = Math.min(percentage, 100);
 
   const today = new Date();
 
@@ -32,7 +33,7 @@ function BudgetProgress({
   ).getDate();
 
   const remainingDays = Math.max(
-    daysInMonth - today.getDate(),
+    daysInMonth - today.getDate() + 1,
     1
   );
 
@@ -41,23 +42,21 @@ function BudgetProgress({
     0
   );
 
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = useMoney();
 
   const status =
-    safePercentage >= 90
+    overspent > 0
+      ? "Over budget"
+      : percentage >= 90
       ? "Critical"
-      : safePercentage >= 70
+      : percentage >= 70
         ? "Watch"
         : "Healthy";
 
   const statusClass =
-    safePercentage >= 90
+    percentage >= 90
       ? "danger"
-      : safePercentage >= 70
+      : percentage >= 70
         ? "warning"
         : "success";
 
@@ -87,21 +86,23 @@ function BudgetProgress({
       </div>
 
       <div className="widget-value">
-        {formatter.format(budget)}
+        {money(budget)}
       </div>
 
       <div className="widget-progress-wrapper">
         <div className="widget-progress">
           <div
             className="budget-progress-fill"
-            style={{ width: `${safePercentage}%` }}
+            style={{ width: `${barWidth}%` }}
           />
         </div>
 
         <div className="widget-progress-info">
-          <span>{safePercentage}% used</span>
+          <span>{percentage}% used</span>
           <span>
-            {formatter.format(remainingAmount)} left
+            {overspent > 0
+              ? `${money(overspent)} over`
+              : `${money(remainingAmount)} left`}
           </span>
         </div>
       </div>
@@ -113,17 +114,17 @@ function BudgetProgress({
           </span>
 
           <strong className="widget-metric-value">
-            {formatter.format(spentAmount)}
+            {money(spentAmount)}
           </strong>
         </div>
 
         <div className="widget-metric">
           <span className="widget-metric-label">
-            Daily budget
+            Left per day
           </span>
 
           <strong className="widget-metric-value">
-            {formatter.format(dailyBudget)}
+            {money(dailyBudget)}
           </strong>
         </div>
       </div>
