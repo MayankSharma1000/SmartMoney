@@ -130,5 +130,15 @@ describe("Login limiter", () => {
       await attempt().expect(401);
     }
     await attempt().expect(429);
+
+    /* The count is in the database, where every copy of the live server sees it. */
+    expect(await db.query("select max(hits) as most from attempts")).toEqual([{ most: 11 }]);
+  });
+
+  test("a right password does not use up a try", async () => {
+    const { email } = await createUser();
+    const login = () => request(app).post("/api/auth/login").send({ email, password: PASSWORD });
+
+    for (let i = 0; i < 12; i += 1) await login().expect(200);
   });
 });

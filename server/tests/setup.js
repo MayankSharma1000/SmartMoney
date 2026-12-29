@@ -9,7 +9,10 @@ const url = process.env.TEST_DATABASE_URL;
 
 beforeAll(() => db.connect(url ? { url } : { memory: true }));
 
-/* Every other table belongs to a user, so this clears them all. */
-afterEach(() => db.query("delete from users"));
+/* Every other table belongs to a user, except the login attempts, so this clears them all. */
+afterEach(async () => {
+  await db.query("delete from users");
+  await db.query("delete from attempts");
+});
 
 afterAll(() => db.close());
