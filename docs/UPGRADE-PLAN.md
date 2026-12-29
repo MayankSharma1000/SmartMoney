@@ -185,7 +185,7 @@ Each phase is its own pull request and leaves the app working.
 
 **You will need to:** create the Neon database and add its connection string to Vercel yourself.
 
-**Ready 29 December 2026.** Vercel's own build tool was run on a computer, and its output passed every browser check against a real Postgres server. It has not run on Vercel or Neon yet. Steps: [Putting it online](07-Launch.md). The live link goes into the README after that.
+**Live 29 December 2026** at [smart-money-teal.vercel.app](https://smart-money-teal.vercel.app). The first version crashed on Vercel, because the API could not load `.mjs` files there; they are now `.js`. After the fix, both demos passed the browser checks on the live site at phone and computer sizes. Signing up was tested only on a computer. Steps: [Putting it online](07-Launch.md).
 
 ## Left out on purpose
 
