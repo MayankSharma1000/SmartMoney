@@ -1,13 +1,11 @@
 function calculateFinancialScore({
     income = 0,
     expenses = 0,
-    savings = 0,
     investments = 0,
     monthlyBudget = 0
   }) {
     const safeIncome = Number(income) || 0;
     const safeExpenses = Number(expenses) || 0;
-    const safeSavings = Number(savings) || 0;
     const safeInvestments = Number(investments) || 0;
     const safeBudget = Number(monthlyBudget) || 0;
 

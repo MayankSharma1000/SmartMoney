@@ -88,7 +88,7 @@ describe("Feedback API", () => {
   test(
     "POST /api/feedback rejects missing message",
     async () => {
-      const { user, token } =
+      const { token } =
         await createUserAndToken();
 
       const response = await request(app)
@@ -111,7 +111,7 @@ describe("Feedback API", () => {
   test(
     "POST /api/feedback rejects message shorter than five characters",
     async () => {
-      const { user, token } =
+      const { token } =
         await createUserAndToken();
 
       const response = await request(app)
@@ -171,7 +171,7 @@ describe("Feedback API", () => {
   test(
     "POST /api/feedback rejects message longer than maximum length",
     async () => {
-      const { user, token } =
+      const { token } =
         await createUserAndToken();
 
       const response = await request(app)

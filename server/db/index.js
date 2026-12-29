@@ -21,8 +21,11 @@ const openServer = (url) => {
   const pool = new Pool({
     connectionString: url,
     max: 10,
+    connectionTimeoutMillis: 15000,
     types: { getTypeParser: (oid, format) => PARSERS[oid] || types.getTypeParser(oid, format) }
   });
+  /* Closes idle connections before Vercel pauses the function. */
+  if (process.env.VERCEL) require("@vercel/functions").attachDatabasePool(pool);
   pool.on("error", (error) => logger.error(`Database connection lost: ${error.message}`));
 
   const wrap = (client) => ({
@@ -112,7 +115,12 @@ const connect = async ({ url = process.env.DATABASE_URL, memory = false } = {}) 
     ? openServer(url)
     : await openLocal(memory ? undefined : defaultDataDir());
 
-  await migrate(current);
+  try {
+    await migrate(current);
+  } catch (error) {
+    await module.exports.close().catch(() => {});
+    throw error;
+  }
   return module.exports;
 };
 
