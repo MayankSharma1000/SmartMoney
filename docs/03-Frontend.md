@@ -10,6 +10,11 @@ React 18 and Vite. The first load is about 66 KB of compressed JavaScript; every
 | `/activity` | All money in and out, with search, edit, undo and changing many categories at once |
 | `/plan` | Goals, bills, regular income and (adults) the month's budget |
 | `/wealth` | Adults: what you own, what you owe and net worth by month |
+| `/learn`, `/learn/:lesson` | Lessons, each with four cards and a quiz |
+| `/learn/grow` | Growth calculator, and options side by side |
+| `/learn/income-plan` | Adults: splitting income, and next steps |
+| `/learn/scams` | Scam checker, and what to do after a fraud |
+| `/learn/practice` | Pretend investing |
 | `/account` | Details, colours, reports, password, recovery code, feedback, deleting the account |
 | `/login`, `/register`, `/recover`, `/setup` | Getting in |
 
@@ -19,6 +24,7 @@ React 18 and Vite. The first load is about 66 KB of compressed JavaScript; every
 | --- | --- |
 | `src/pages` | One file per screen |
 | `src/components` | Shared pieces: `Page`, `Dialog`, `Form`, `QuickAdd`, `PiggyBank`, `Jar` |
+| `src/learn` | The words: lessons, quick questions, options, scam signs and `facts.js` |
 | `src/hooks` | `useData` loads, `useForm` saves, `useRecords` changes records with undo |
 | `src/context` | Who is logged in, and the notice with "Undo" |
 | `src/utils` | Plain functions: dates, goal plans, reading a quick add, reports |
@@ -33,6 +39,13 @@ React 18 and Vite. The first load is about 66 KB of compressed JavaScript; every
 - **Pictures are to scale.** The piggy bank fills by area, and each band in the jar is as tall as its share.
 
 - **Two layouts.** Up to 899 px wide: one column, with the menu at the bottom. From 900 px: a side menu and cards that fill the window. `Page` takes a `layout` name, and the "Computers" part of `app.css` arranges it. `useWide()` is for things a phone should not load at all.
+
+## Changing a lesson or a fact
+
+- Words are in `src/learn`. A new lesson also needs its id in `shared/lessons.mjs`.
+- Every rate, limit or rule needs an entry in `facts.js`: its source, the link and the day you read it. After 90 days the page warns that it may have changed.
+- `npm run test:app` checks sources, quiz answers and the reading level. Keep it at grade 6 or below.
+- Explain how things work. Never say which one to buy, and never show loans, cards or trading to teens.
 
 ## Before changing the look
 

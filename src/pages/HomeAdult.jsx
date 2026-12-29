@@ -9,6 +9,7 @@ import Jar from "../components/Jar";
 import Latest from "../components/Latest";
 import Page from "../components/Page";
 import QuickAdd from "../components/QuickAdd";
+import QuickQuestion from "../components/QuickQuestion";
 import { useSession } from "../context/Session";
 import { refresh } from "../hooks/useData";
 import { useForm } from "../hooks/useForm";
@@ -205,6 +206,7 @@ function HomeAdult({ title, home }) {
       </section>
       <Changes changes={home.changes} />
       {wide && <Latest />}
+      <QuickQuestion who="adult" today={home.today} />
     </Page>
   );
 }

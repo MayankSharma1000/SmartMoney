@@ -10,7 +10,8 @@ const SCREENS = [
   { to: "/", name: "Home", icon: "home" },
   { to: "/activity", name: "Activity", icon: "activity" },
   { to: "/plan", name: "Plan", icon: "plan" },
-  { to: "/wealth", name: "Wealth", icon: "wealth", adultsOnly: true }
+  { to: "/wealth", name: "Wealth", icon: "wealth", adultsOnly: true },
+  { to: "/learn", name: "Learn", icon: "learn" }
 ];
 
 /** Says that this is sample data, and offers the ways out. */
@@ -60,7 +61,7 @@ function Shell() {
         </Link>
         {SCREENS.filter((screen) => !screen.adultsOnly || user.accountType === "adult").map(
           ({ to, name, icon }) => (
-            <NavLink key={to} to={to} end>
+            <NavLink key={to} to={to} end={to === "/"}>
               <Icon name={icon} />
               {name}
             </NavLink>

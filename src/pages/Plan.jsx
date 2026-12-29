@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import {
   FREQUENCIES, GOAL_CATEGORIES, kindOf, PAYMENT_METHODS, RECURRING_CATEGORIES, RECURRING_INCOME
@@ -248,7 +248,7 @@ function Goals({ home, open }) {
   );
 }
 
-function Regular({ title, income, addText, emptyText, open }) {
+function Regular({ title, income, addText, emptyText, open, children }) {
   const money = useMoney();
   const state = useData("/recurring-expenses");
 
@@ -260,6 +260,7 @@ function Regular({ title, income, addText, emptyText, open }) {
           {addText}
         </button>
       </div>
+      {children}
       <Loaded state={state}>
         {(all) => {
           const shown = all.filter((bill) => (kindOf(bill.category) === "income") === Boolean(income));
@@ -358,7 +359,13 @@ function Plan() {
             : "Add your salary with its date, and it is recorded for you on that day."
         }
         open={open}
-      />
+      >
+        {!teen && (
+          <p>
+            <Link to="/learn/income-plan">See how you could split it</Link>
+          </p>
+        )}
+      </Regular>
       {!teen && <Budget home={home} open={open} />}
 
       {form?.name === "goal" && <GoalForm goal={form.record} teen={teen} onClose={close} />}

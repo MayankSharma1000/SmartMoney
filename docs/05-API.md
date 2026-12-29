@@ -24,6 +24,9 @@ Every address starts with `/api`. All need a login except those marked "open". R
 | `GET /wealth` | What you own and owe, and net worth by month |
 | `POST /debts`, `PUT`, `DELETE /debts/:id` | |
 | `GET`, `POST /budget` | This month's budget |
+| `GET /learn` | Lessons finished, with the best score in each |
+| `PUT /learn/:lesson` | Saves a quiz score. A lower score never replaces a higher one |
+| `GET`, `PUT /money-plan` | Adults: the income split, and progress on each next step |
 | `GET`, `POST /feedback` | |
 
 `GET /transactions` also returns `totals` for everything that matches the filters, not only the page shown.

@@ -11,9 +11,9 @@ import QuickAdd from "./QuickAdd";
 /**
  * The frame of every screen after logging in: title, coloured top, white panel.
  * `layout` names how app.css arranges it on a computer; without one, the panel
- * is a single card.
+ * is a single card. `back` links to the screen this one belongs to.
  */
-function Page({ title, name = title, top, addButton = true, layout, children }) {
+function Page({ title, name = title, back, top, addButton = true, layout, children }) {
   const { user } = useSession();
   const [adding, setAdding] = useState(false);
   const heading = useRef(null);
@@ -29,9 +29,12 @@ function Page({ title, name = title, top, addButton = true, layout, children }) 
   return (
     <main className={layout ? `page spread ${layout}` : "page"}>
       <header className="page-head">
-        <h1 ref={heading} tabIndex={-1}>
-          {title}
-        </h1>
+        <div className="page-title">
+          {back && <Link to={back.to}>{back.name}</Link>}
+          <h1 ref={heading} tabIndex={-1}>
+            {title}
+          </h1>
+        </div>
         <span className="date">{shortDay(localToday())}</span>
         {addButton && (
           <button className="add-button" onClick={() => setAdding(true)}>
