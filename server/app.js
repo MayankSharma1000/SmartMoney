@@ -43,7 +43,10 @@ app.get("/", (req, res) => {
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/dashboard", protect, require("./routes/dashboardRoutes"));
 app.use("/api/budget", protect, require("./routes/budgetRoutes"));
-app.use("/api/expenses", protect, require("./routes/expenseRoutes"));
+app.use("/api/transactions", protect, require("./routes/transactionRoutes"));
+app.use("/api/home", protect, require("./routes/homeRoutes"));
+app.use("/api/wealth", protect, require("./routes/wealthRoutes"));
+app.use("/api/debts", protect, require("./routes/debtRoutes"));
 app.use("/api/savings", protect, require("./routes/savingsRoutes"));
 app.use("/api/investments", protect, require("./routes/investmentRoutes"));
 app.use("/api/recurring-expenses", protect, require("./routes/recurringExpenseRoutes"));

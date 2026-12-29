@@ -44,7 +44,7 @@ const buildDashboard = async (user, today) => {
       transactions.list(
         db,
         user.id,
-        { from: monthStart, before: nextMonth },
+        { kind: "expense", from: monthStart, before: nextMonth },
         { limit: RECENT_TRANSACTIONS, offset: 0 }
       ),
       goals.totals(db, user.id),

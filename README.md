@@ -1,46 +1,36 @@
 # SmartMoney
 
-SmartMoney is a full-stack personal finance management application built with React, Node.js, Express and Postgres.
+Know what you can spend, and save for what you want. For ages 12 and up.
 
-## Features
+![The first screen, with a teen and an adult demo](docs/screenshots/welcome.png)
 
-- Accounts with a recovery code, and logins that really end when you log out
-- Expense tracking and categorization
-- Monthly budget management
-- Savings goals and progress tracking
-- Investment portfolio tracking
-- Recurring expense management
-- Financial analytics and visualizations
-- Financial health insights
-- PDF and Excel financial report exports
-- Responsive premium finance dashboard
+**Try it without signing up:** the first screen has a teen demo and an adult demo. Each opens in one click with its own copy of made-up data.
 
-## Tech Stack
+## What it does
 
-React, Vite, Node.js, Express.js, Postgres, Zod, Axios, Recharts, Chart.js, jsPDF, ExcelJS.
+- **Safe to spend:** money in, less spending, bills to come and savings. Tap it to see the sum.
+- **Quick add:** type `450 swiggy yesterday upi` and it is saved.
+- **Goals:** move a slider and see the day you reach it.
+- **Activity:** search, edit and undo, or change many categories at once.
+- **Wealth:** what you own, what you owe, and your net worth by month.
+- **Two versions:** a piggy bank for ages 12 to 17, a jar for adults. Real teen accounts stay closed until parent approval is built.
+- PDF and Excel reports, light and dark, full keyboard use.
 
-## Screenshots
+**On a computer**
 
-### Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
+![Adult home on a computer](docs/screenshots/adult-computer.png)
 
-### Expenses
-![Expenses](docs/screenshots/expenses.png)
+![Teen home on a computer](docs/screenshots/teen-computer.png)
 
-### Analytics
-![Analytics](docs/screenshots/analytics.png)
+**On a phone**
 
-### Savings
-![Savings](docs/screenshots/savings.png)
+| Teen | Adult | Adult, dark |
+| --- | --- | --- |
+| ![Teen home](docs/screenshots/teen-home.png) | ![Adult home](docs/screenshots/adult-home.png) | ![Net worth in dark mode](docs/screenshots/wealth-dark.png) |
 
-### Investments
-![Investments](docs/screenshots/investments.png)
+## Built with
 
-### Recurring Expenses
-![Recurring Expenses](docs/screenshots/recurring-expenses.png)
-
-### Settings
-![Settings](docs/screenshots/settings.png)
+React, Vite, Node.js, Express, Postgres and Zod. No paid services and no AI: every number is worked out from your own records with plain code.
 
 ## Run Locally
 
@@ -48,6 +38,8 @@ React, Vite, Node.js, Express.js, Postgres, Zod, Axios, Recharts, Chart.js, jsPD
 npm install
 npm run dev
 ```
+
+Open http://localhost:5173. To use it on a phone, join the same Wi-Fi and open the "Network" address that the command prints.
 
 That is all: with no settings, the data is kept on your computer in `~/.smartmoney`. See [Database](docs/04-Database.md) to use a Postgres server or bring your data from MongoDB. Needs Node 22.12 or newer.
 

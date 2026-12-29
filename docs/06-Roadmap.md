@@ -1,27 +1,12 @@
-# SmartMoney Roadmap
+# Roadmap
 
-## Version 1
+The full plan, with what "done" means for each phase, is in [UPGRADE-PLAN.md](UPGRADE-PLAN.md).
 
-- Full-stack authentication
-- Expense management
-- Budget tracking
-- Savings goals
-- Investment tracking
-- Recurring expenses
-- Financial dashboard
-- Analytics workspace
-- Financial insights
-- PDF report export
-- Excel report export
-- Responsive premium interface
-
-## Future Improvements
-
-- Production deployment improvements
-- Advanced financial forecasting
-- Expanded automated financial insights
-- Additional analytics and reporting
-- Notification and reminder system
-- Improved test coverage
-- Performance optimization
-- Additional accessibility improvements
+| Phase | Status |
+| --- | --- |
+| 1. Safe and correct | Done |
+| 2. New foundation | Done |
+| 3. Interface | Built; still to be tried by a few people |
+| 4. Learn, protect and grow | Next |
+| 5. Better than asking an AI | |
+| 6. Launch | |

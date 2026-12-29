@@ -1,8 +1,9 @@
 const express = require("express");
 
-const { passwordLimiter, registerLimiter } = require("../middleware/credentialLimiter");
+const { demoLimiter, passwordLimiter, registerLimiter } = require("../middleware/credentialLimiter");
 const { protect, readToken, setSession, clearSession } = require("../middleware/session");
 const auth = require("../services/authService");
+const demo = require("../services/demoService");
 const sessions = require("../services/sessionService");
 const asyncHandler = require("../utils/asyncHandler");
 const parse = require("../utils/parse");
@@ -34,6 +35,14 @@ router.post("/login", passwordLimiter, asyncHandler(async (req, res) => {
 
   setSession(res, session);
   reply(req, res, user);
+}));
+
+/** Opens a private copy of the sample data. Nothing about the visitor is stored. */
+router.post("/demo", demoLimiter, asyncHandler(async (req, res) => {
+  const { user, session } = await demo.open(parse(schemas.demo, req.body).as, req.today);
+
+  setSession(res, session);
+  reply(req, res, user, { status: 201 });
 }));
 
 router.post("/recover", passwordLimiter, asyncHandler(async (req, res) => {

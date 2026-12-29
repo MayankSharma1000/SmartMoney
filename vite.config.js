@@ -9,7 +9,15 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
-    /* The app and API share one address, as they will when deployed. */
-    server: { proxy: { "/api": `http://localhost:${env.PORT || 5500}` } }
+    server: {
+      proxy: {
+        /*
+         * The app and API share one address, as they will when deployed. That
+         * address is passed on unchanged, so the API accepts a phone on the same
+         * Wi-Fi and still refuses other websites.
+         */
+        "/api": { target: `http://localhost:${env.PORT || 5500}`, changeOrigin: false }
+      }
+    }
   };
 });

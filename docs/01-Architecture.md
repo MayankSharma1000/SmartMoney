@@ -7,9 +7,9 @@ React app  ->  /api (Express)  ->  Postgres
                  queries     SQL only
 ```
 
-- `src` is the React app. Pages call the API through `src/services`, which all use `src/config/http.js`.
+- `src` is the React app. Every request goes through `src/api.js`.
 - `server` is the API.
-- `shared` holds what both sides must agree on: the lists of choices, the age rules and one schema per request. The app checks a form with the same schema the API uses.
+- `shared` holds what both sides must agree on: the lists of choices, the age rules and what each request may contain.
 
 ## Three rules
 

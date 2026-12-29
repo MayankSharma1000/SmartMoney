@@ -153,6 +153,8 @@ Each phase is its own pull request and leaves the app working.
 
 **Done when:** Lighthouse is 95+ for performance and accessibility on a phone profile, the first load is under 150 KB of compressed JavaScript, and a few people, including a 12 to 14 year old with a parent present, can add a purchase and set a goal without help.
 
+**Built 29 December 2026.** The chosen style is a piggy bank for teens and a jar for adults. Lighthouse on a phone profile: 100 for performance and 100 for accessibility on the first screen, 99 and 100 on Home. The first load is 66 KB. Still to do: watching a few people, including a 12 to 14 year old with a parent, use it without help.
+
 ### Phase 4: Learn, protect and grow
 - **Learn:** short interactive lessons for each age group, starting with "Open your first bank account".
 - **Grow:** the option pages, a side-by-side comparison and a growth calculator that includes inflation.

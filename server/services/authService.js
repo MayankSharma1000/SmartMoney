@@ -25,7 +25,8 @@ const toPublic = (user, today) => ({
   onboardingCompleted: user.onboardingCompleted,
   dateOfBirth: user.dateOfBirth,
   accountType: accountTypeOn(user.dateOfBirth, today),
-  hasRecoveryCode: Boolean(user.recoveryHash)
+  hasRecoveryCode: Boolean(user.recoveryHash),
+  isDemo: Boolean(user.demoUntil)
 });
 
 /**
@@ -124,6 +125,9 @@ const replaceRecoveryCode = async (user, { password }) => {
 };
 
 const updateProfile = async (user, changes) => {
+  /* A visitor must not be able to hold someone's real email address. */
+  if (user.demoUntil && changes.email) throw fail(403, "The demo account has no email to change.");
+
   try {
     return await users.update(db, user.id, {
       ...changes,

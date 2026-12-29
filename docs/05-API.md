@@ -7,18 +7,23 @@ Every address starts with `/api`. All need a login except those marked "open". R
 | `GET /auth/me` | Who is logged in, or `null` (open) |
 | `POST /auth/register` | Creates an account and gives the recovery code (open) |
 | `POST /auth/login`, `POST /auth/logout` | (open) |
+| `POST /auth/demo` | Opens a demo: `as` is `teen` or `adult` (open) |
 | `POST /auth/recover` | Sets a new password with the recovery code (open) |
 | `PATCH /auth/onboarding`, `/profile`, `/password`, `/date-of-birth` | Change the account |
 | `POST /auth/recovery-code` | Makes a new recovery code; needs the password |
 | `DELETE /auth/account` | Deletes the account and everything in it |
-| `GET /dashboard/summary` | This month at a glance |
-| `GET /expenses` | One page. `page`, `limit` (up to 100), `search`, `category`, `paymentMethod`, `from`, `to` |
-| `GET /expenses/export` | Every expense, for reports |
-| `POST /expenses`, `PUT /expenses/:id`, `DELETE /expenses/:id` | |
-| `GET`, `POST /recurring-expenses`, `DELETE /recurring-expenses/:id` | |
+| `GET /home` | Everything on the first screen |
+| `GET /dashboard/summary` | This month's summary, for reports |
+| `GET /transactions` | One page. `page`, `limit` (up to 100), `search`, `kind`, `category`, `paymentMethod`, `from`, `to` |
+| `GET /transactions/export` | Every record, for reports |
+| `POST /transactions`, `PUT`, `DELETE /transactions/:id` | The category decides whether it is money in or out |
+| `PATCH /transactions/categories` | Changes up to 100 categories, all or none |
+| `GET`, `POST /recurring-expenses`, `PUT`, `DELETE /recurring-expenses/:id` | Bills and regular income |
 | `GET`, `POST /savings`, `PUT`, `DELETE /savings/:id` | |
 | `GET`, `POST /investments`, `PUT`, `DELETE /investments/:id` | |
+| `GET /wealth` | What you own and owe, and net worth by month |
+| `POST /debts`, `PUT`, `DELETE /debts/:id` | |
 | `GET`, `POST /budget` | This month's budget |
 | `GET`, `POST /feedback` | |
 
-`GET /expenses` also returns `totals` for everything that matches the filters, not only the page shown.
+`GET /transactions` also returns `totals` for everything that matches the filters, not only the page shown.
