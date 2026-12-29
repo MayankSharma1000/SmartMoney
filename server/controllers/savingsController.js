@@ -1,6 +1,7 @@
 const Savings = require("../models/Savings");
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/apiResponse");
+const { roundMoney } = require("../utils/money");
 
 /* ========================= */
 /* CREATE SAVINGS GOAL */
@@ -17,14 +18,14 @@ const createSavingsGoal = asyncHandler(async (req, res) => {
     } = req.body;
 
     const normalizedTargetAmount =
-      Number(targetAmount);
+      roundMoney(targetAmount);
 
     const normalizedCurrentAmount =
       currentAmount === undefined ||
       currentAmount === null ||
       currentAmount === ""
         ? 0
-        : Number(currentAmount);
+        : roundMoney(currentAmount);
 
     if (!title) {
       return res.status(400).json({
@@ -155,7 +156,7 @@ const updateSavingsGoal = asyncHandler(async (req, res) => {
       req.body.targetAmount !== undefined
     ) {
       normalizedTargetAmount =
-        Number(req.body.targetAmount);
+        roundMoney(req.body.targetAmount);
 
       if (
         !Number.isFinite(
@@ -175,7 +176,7 @@ const updateSavingsGoal = asyncHandler(async (req, res) => {
       req.body.currentAmount !== undefined
     ) {
       normalizedCurrentAmount =
-        Number(req.body.currentAmount);
+        roundMoney(req.body.currentAmount);
 
       if (
         !Number.isFinite(

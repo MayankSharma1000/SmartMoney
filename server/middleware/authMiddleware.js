@@ -28,10 +28,13 @@ const protect = async (req, res, next) => {
       "-password"
     );
 
-    if (!req.user) {
+    if (
+      !req.user ||
+      (decoded.v || 0) !== (req.user.tokenVersion || 0)
+    ) {
       return res.status(401).json({
         success: false,
-        message: "User not found"
+        message: "Please log in again."
       });
     }
 
@@ -39,11 +42,12 @@ const protect = async (req, res, next) => {
 
   } catch (error) {
 
-    console.error("Authentication Error:", error.message);
+    /* A database problem is not the user being logged out. */
+    if (!(error instanceof jwt.JsonWebTokenError)) return next(error);
 
     return res.status(401).json({
       success: false,
-      message: "Token verification failed"
+      message: "Please log in again."
     });
 
   }

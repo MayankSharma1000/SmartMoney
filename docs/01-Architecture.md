@@ -25,8 +25,6 @@ Controllers
    |
 Services / Analytics Engines
    |
-Repositories
-   |
 Mongoose Models
    |
 MongoDB

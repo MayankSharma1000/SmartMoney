@@ -56,6 +56,13 @@ const recurringExpenseSchema = new mongoose.Schema(
       required: true
     },
 
+    /* Keeps a bill due on the 31st on the 31st after a shorter month. */
+    dueDay: {
+      type: Number,
+      min: 1,
+      max: 31
+    },
+
     paymentMethod: {
       type: String,
       enum: [

@@ -49,6 +49,10 @@ npm install
 npm run dev
 ```
 
+Copy `.env.example` to `.env` first and fill in `MONGO_URI` and `JWT_SECRET`.
+
+`npm test` runs every test. It uses its own temporary database, never yours.
+
 ## Documentation
 
 - [Architecture](docs/01-Architecture.md)

@@ -5,19 +5,21 @@ import {
   FaBullseye,
   FaChartLine
 } from "react-icons/fa";
+import { useMoney } from "../../hooks/useMoney";
 
 function SavingsSummary({
   totalSaved,
   goals,
   averageProgress
 }) {
+  const money = useMoney();
 
   const cards = [
 
     {
       title:"Total Saved",
 
-      value:`₹${Number(totalSaved).toLocaleString("en-IN")}`,
+      value:money(totalSaved),
 
       subtitle:"Across all goals",
 

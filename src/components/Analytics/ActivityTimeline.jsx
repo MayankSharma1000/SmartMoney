@@ -1,13 +1,10 @@
+import { useMoney } from "../../hooks/useMoney";
+
 
 function ActivityTimeline({
   activities = [],
-  currency = "INR",
 }) {
-  const formatter = new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 0,
-  });
+  const money = useMoney();
 
   const hasActivities =
     Array.isArray(activities) &&
@@ -30,8 +27,7 @@ function ActivityTimeline({
           <h3>No recent activity</h3>
 
           <p>
-            Your latest expenses, savings and
-            investments will appear here.
+            Your latest expenses will appear here.
           </p>
         </div>
       ) : (
@@ -60,8 +56,8 @@ function ActivityTimeline({
 
                 <div className="activity-right">
                   <strong>
-                    {amount > 0 ? "+" : ""}
-                    {formatter.format(amount)}
+                    {amount > 0 ? "-" : ""}
+                    {money(amount)}
                   </strong>
 
                   {item?.time && (

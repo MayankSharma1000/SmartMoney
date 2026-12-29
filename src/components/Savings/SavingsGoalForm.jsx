@@ -47,6 +47,7 @@ function SavingsGoalForm({
             <option>Car</option>
             <option>Travel</option>
             <option>House</option>
+            <option>Wedding</option>
             <option>Education</option>
             <option>Retirement</option>
             <option>Other</option>

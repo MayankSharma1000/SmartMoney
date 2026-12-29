@@ -2,13 +2,14 @@ import ExcelJS from "exceljs";
 
 import {
   safeArray,
+  getSummaryRows,
   safeNumber,
   formatDate,
 } from "./reportHelpers";
 
 export const exportExcelReport = async ({
+  currency = "INR",
   dashboardData = {},
-  budget = {},
   budgetStats = {},
   expenses = [],
   insights = [],
@@ -42,62 +43,12 @@ export const exportExcelReport = async ({
       },
     ];
 
-    summarySheet.addRows([
-      {
-        metric: "Total Expenses",
-        value: safeNumber(
-          dashboardData.totalExpenses
-        ),
-      },
-      {
-        metric: "Total Savings",
-        value: safeNumber(
-          dashboardData.totalSavings
-        ),
-      },
-      {
-        metric: "Investment Value",
-        value: safeNumber(
-          dashboardData.currentInvestmentValue
-        ),
-      },
-      {
-        metric: "Investment Profit",
-        value: safeNumber(
-          dashboardData.investmentProfit
-        ),
-      },
-      {
-        metric: "Savings Rate",
-        value: `${safeNumber(
-          dashboardData.savingsRate
-        )}%`,
-      },
-      {
-        metric: "Health Score",
-        value: `${safeNumber(
-          dashboardData.financialHealthScore
-        )}/100`,
-      },
-      {
-        metric: "Monthly Budget",
-        value: safeNumber(
-          budget?.monthlyBudget
-        ),
-      },
-      {
-        metric: "Budget Used",
-        value: `${safeNumber(
-          budgetStats.percentageUsed
-        )}%`,
-      },
-      {
-        metric: "Remaining Budget",
-        value: safeNumber(
-          budgetStats.remaining
-        ),
-      },
-    ]);
+    summarySheet.addRows(
+      [
+        ["Currency", currency],
+        ...getSummaryRows({ dashboardData, budgetStats }),
+      ].map(([metric, value]) => ({ metric, value }))
+    );
 
     /* =====================================
        EXPENSES SHEET

@@ -5,6 +5,7 @@ import {
   Legend,
 } from "chart.js";
 import { Doughnut } from "react-chartjs-2";
+import { useMoney } from "../../hooks/useMoney";
 
 ChartJS.register(
   ArcElement,
@@ -16,7 +17,6 @@ function InvestmentOverview({
   totalSavings = 0,
   currentInvestmentValue = 0,
   investmentProfit = 0,
-  currency = "INR",
 }) {
   const savings =
     Number(totalSavings) || 0;
@@ -38,12 +38,7 @@ function InvestmentOverview({
       ? (profit / investedCapital) * 100
       : 0;
 
-  const formatter =
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0,
-    });
+  const money = useMoney();
 
   const hasFinancialData =
     savings > 0 ||
@@ -81,7 +76,7 @@ function InvestmentOverview({
           <p>Portfolio Value</p>
 
           <h2>
-            {formatter.format(
+            {money(
               investmentValue
             )}
           </h2>
@@ -93,7 +88,7 @@ function InvestmentOverview({
           <h2>
             {profit > 0 ? "+" : ""}
 
-            {formatter.format(
+            {money(
               profit
             )}
           </h2>
@@ -136,7 +131,7 @@ function InvestmentOverview({
             </h3>
 
             <h1>
-              {formatter.format(
+              {money(
                 netWorth
               )}
             </h1>
@@ -148,7 +143,7 @@ function InvestmentOverview({
               </span>
 
               <strong>
-                {formatter.format(
+                {money(
                   savings
                 )}
               </strong>
@@ -162,7 +157,7 @@ function InvestmentOverview({
               </span>
 
               <strong>
-                {formatter.format(
+                {money(
                   investmentValue
                 )}
               </strong>

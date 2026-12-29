@@ -12,6 +12,7 @@ import {
   FaChartPie,
   FaLayerGroup
 } from "react-icons/fa6";
+import { useMoney } from "../../../hooks/useMoney";
 
 const COLORS = [
   "#3B82F6",
@@ -25,6 +26,8 @@ const COLORS = [
 function TopSpending({
   categoryChart = []
 }) {
+  const money = useMoney();
+
   const normalizedCategories =
     categoryChart
       .map((item) => ({
@@ -196,10 +199,7 @@ function TopSpending({
               <span>Total</span>
 
               <strong>
-                ₹
-                {totalExpenses.toLocaleString(
-                  "en-IN"
-                )}
+                {money(totalExpenses)}
               </strong>
 
             </div>
@@ -259,10 +259,7 @@ function TopSpending({
                     </span>
 
                     <strong>
-                      ₹
-                      {item.amount.toLocaleString(
-                        "en-IN"
-                      )}
+                      {money(item.amount)}
                     </strong>
 
                     <small>

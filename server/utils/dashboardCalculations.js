@@ -2,42 +2,26 @@ const {
   RECENT_TRANSACTION_LIMIT
 } = require("../constants/dashboardConstants");
 
+const { roundMoney, sumMoney } = require("./money");
+
 function calculateDashboardTotals(
   expenses = [],
   savings = [],
   investments = []
 ) {
-  const totalExpenses = expenses.reduce(
-    (sum, item) => sum + Number(item.amount || 0),
-    0
-  );
+  const totalExpenses = sumMoney(expenses, "amount");
 
-  const totalSavings = savings.reduce(
-    (sum, item) =>
-      sum + Number(item.currentAmount || 0),
-    0
-  );
+  const totalSavings = sumMoney(savings, "currentAmount");
 
-  const totalSavingsTarget = savings.reduce(
-    (sum, item) =>
-      sum + Number(item.targetAmount || 0),
-    0
-  );
+  const totalSavingsTarget = sumMoney(savings, "targetAmount");
 
-  const totalInvested = investments.reduce(
-    (sum, item) =>
-      sum + Number(item.investedAmount || 0),
-    0
-  );
+  const totalInvested = sumMoney(investments, "investedAmount");
 
-  const currentInvestmentValue = investments.reduce(
-    (sum, item) =>
-      sum + Number(item.currentValue || 0),
-    0
-  );
+  const currentInvestmentValue = sumMoney(investments, "currentValue");
 
-  const investmentProfit =
-    currentInvestmentValue - totalInvested;
+  const investmentProfit = roundMoney(
+    currentInvestmentValue - totalInvested
+  );
 
   return {
     totalExpenses,

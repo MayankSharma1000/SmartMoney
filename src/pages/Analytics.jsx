@@ -1,6 +1,7 @@
 import "../components/Analytics/Analytics.css";
 
 import AppShell from "../components/layout/AppShell";
+import EmptyState from "../components/shared/EmptyState";
 import DashboardSkeleton from "../components/Dashboard/DashboardSkeleton";
 
 import { useAuth } from "../context/AuthContext";
@@ -21,12 +22,9 @@ function Analytics() {
   const {
     dashboardData,
     loading,
+    error,
+    reload,
   } = useDashboard();
-
-  const currency =
-    user?.currency ||
-    dashboardData?.user?.currency ||
-    "INR";
 
   const totalSavings =
     Number(dashboardData?.totalSavings) || 0;
@@ -54,6 +52,19 @@ function Analytics() {
     );
   }
 
+  if (error) {
+    return (
+      <AppShell>
+        <EmptyState
+          title="We could not load your analytics"
+          description={error}
+          actionText="Try again"
+          onAction={reload}
+        />
+      </AppShell>
+    );
+  }
+
   return (
     <AppShell>
       <main className="analytics-page">
@@ -73,7 +84,6 @@ function Analytics() {
 
           <SpendingOverview
             dashboardData={dashboardData}
-            currency={currency}
           />
         </section>
 
@@ -83,7 +93,6 @@ function Analytics() {
             totalSavingsTarget={
               totalSavingsTarget
             }
-            currency={currency}
           />
 
           <InvestmentOverview
@@ -94,7 +103,6 @@ function Analytics() {
             investmentProfit={
               investmentProfit
             }
-            currency={currency}
           />
         </section>
 
@@ -103,7 +111,6 @@ function Analytics() {
             dashboardData?.recentTransactions ||
             []
           }
-          currency={currency}
         />
 
         <AnalyticsFooter user={user} />

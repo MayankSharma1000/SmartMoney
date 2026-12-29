@@ -11,7 +11,7 @@ describe("API health check", () => {
     expect(response.body).toEqual({
       success: true,
       message:
-        "Smart Expense Tracker API Running 🚀"
+        "SmartMoney API is running"
     });
   });
 });

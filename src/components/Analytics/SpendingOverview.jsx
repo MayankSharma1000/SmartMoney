@@ -1,14 +1,15 @@
 import MonthlyOverview from "../Dashboard/widgets/MonthlyOverview";
+import { useMoney } from "../../hooks/useMoney";
+import { weeksSoFar } from "../../utils/weeksSoFar";
 
 function SpendingOverview({
   dashboardData,
-  currency = "INR"
 }) {
   const totalSpent =
     Number(dashboardData?.totalExpenses) || 0;
 
   const avgWeekly =
-    Math.round(totalSpent / 4);
+    Math.round(totalSpent / weeksSoFar());
 
   const categories = (
     dashboardData?.categoryChart || []
@@ -28,12 +29,7 @@ function SpendingOverview({
       (item) => item.value > 0
     );
 
-  const formatter =
-    new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency,
-      maximumFractionDigits: 0
-    });
+  const money = useMoney();
 
   const topCategory =
     categories.length > 0
@@ -63,7 +59,7 @@ function SpendingOverview({
       <div className="spending-kpi">
         <div>
           <h1>
-            {formatter.format(totalSpent)}
+            {money(totalSpent)}
           </h1>
 
           <p>Total Expenses</p>
@@ -81,9 +77,8 @@ function SpendingOverview({
           monthlyChart={
             dashboardData?.monthlyChart || []
           }
-          currency={currency}
-              variant="analytics"
-    />
+          variant="analytics"
+        />
       </div>
 
       <div className="quick-stats">
@@ -91,7 +86,7 @@ function SpendingOverview({
           <p>Weekly Avg</p>
 
           <h3>
-            {formatter.format(avgWeekly)}
+            {money(avgWeekly)}
           </h3>
         </div>
 

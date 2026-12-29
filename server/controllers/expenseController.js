@@ -1,6 +1,8 @@
 const Expense = require("../models/Expense");
+const { postDueBills } = require("../services/recurringService");
 const asyncHandler = require("../utils/asyncHandler");
 const ApiResponse = require("../utils/apiResponse");
+const { roundMoney } = require("../utils/money");
 
 /* ========================= */
 /* ADD EXPENSE */
@@ -16,7 +18,7 @@ const addExpense = asyncHandler(async (req, res) => {
     } = req.body;
 
     const expenseAmount =
-      Number(amount);
+      roundMoney(amount);
 
     if (!title || !category) {
       return res.status(400).json({
@@ -58,9 +60,7 @@ const addExpense = asyncHandler(async (req, res) => {
       title,
       category,
       amount: expenseAmount,
-      ...(normalizedDate && {
-        date: normalizedDate
-      }),
+      date: normalizedDate || req.today,
       note,
       paymentMethod
     });
@@ -78,9 +78,13 @@ const addExpense = asyncHandler(async (req, res) => {
 /* ========================= */
 
 const getExpenses = asyncHandler(async (req, res) => {
+    await postDueBills(req.user._id, req.today);
+
     const expenses = await Expense.find({
       user: req.user._id
-    }).sort({ date: -1 });
+    })
+      .sort({ date: -1, createdAt: -1 })
+      .lean();
 
     return ApiResponse.success(
       res,
@@ -116,7 +120,7 @@ const updateExpense = asyncHandler(async (req, res) => {
 
     if (updates.amount !== undefined) {
       const normalizedAmount =
-        Number(updates.amount);
+        roundMoney(updates.amount);
 
       if (
         !Number.isFinite(normalizedAmount) ||
@@ -162,7 +166,7 @@ const updateExpense = asyncHandler(async (req, res) => {
           $set: updates
         },
         {
-          new: true,
+          returnDocument: "after",
           runValidators: true
         }
       );
