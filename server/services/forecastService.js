@@ -4,7 +4,7 @@ const goals = require("../queries/goals");
 const transactions = require("../queries/transactions");
 const { buildHome, keptFor } = require("./homeService");
 const { datesBefore } = require("./recurringService");
-const { kindOf } = require("../../shared/options.mjs");
+const { kindOf } = require("../../shared/options.js");
 const { addDays, daysBetween, startOfMonth } = require("../utils/calendar");
 const { fromPaise, toPaise } = require("../utils/money");
 

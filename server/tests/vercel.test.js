@@ -44,3 +44,13 @@ test("the script in index.html is the one the security rule allows", () => {
   const hash = crypto.createHash("sha256").update(script).digest("base64");
   expect(JSON.stringify(config.headers)).toContain(`'sha256-${hash}'`);
 });
+
+/* Vercel cannot `require` an .mjs file. It converts .js files, so shared code must be .js. */
+test("the API never requires an .mjs file", () => {
+  const files = ["api", "server"].flatMap((folder) =>
+    fs.readdirSync(folder, { recursive: true }).filter((name) => name.endsWith(".js")).map((name) => `${folder}/${name}`)
+  );
+  const wrong = files.filter((file) => /require\([^)]*\.mjs["'`]\)/.test(fs.readFileSync(file, "utf8")));
+  expect(files.length).toBeGreaterThan(50);
+  expect(wrong).toEqual([]);
+});

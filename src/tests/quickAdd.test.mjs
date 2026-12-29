@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../../shared/options.mjs";
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../../shared/options.js";
 import { readQuickAdd } from "../utils/quickAdd.js";
 
 /* A Friday. */

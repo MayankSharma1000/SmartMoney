@@ -5,8 +5,8 @@ const bills = require("../queries/recurring");
 const transactions = require("../queries/transactions");
 const goalService = require("./goalService");
 const { datesBefore, postDueBills } = require("./recurringService");
-const { accountTypeOn } = require("../../shared/age.mjs");
-const { kindOf } = require("../../shared/options.mjs");
+const { accountTypeOn } = require("../../shared/age.js");
+const { kindOf } = require("../../shared/options.js");
 const { addDays, addMonths, daysBetween, startOfMonth } = require("../utils/calendar");
 const { fromPaise } = require("../utils/money");
 

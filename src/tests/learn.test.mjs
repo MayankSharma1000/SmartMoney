@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { LESSONS } from "../../shared/lessons.mjs";
+import { LESSONS } from "../../shared/lessons.js";
 import { FACTS, isOld } from "../learn/facts.js";
 import { LESSON_WORDS } from "../learn/lessons.js";
 import { OPTIONS, ROWS } from "../learn/options.js";

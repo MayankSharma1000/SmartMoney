@@ -1,5 +1,5 @@
-import { guessCategory } from "../../shared/merchants.mjs";
-import { INCOME_CATEGORIES } from "../../shared/options.mjs";
+import { guessCategory } from "../../shared/merchants.js";
+import { INCOME_CATEGORIES } from "../../shared/options.js";
 import { addDays } from "./days.js";
 
 /*

@@ -1,6 +1,6 @@
 const db = require("../db");
 const rules = require("../queries/merchantRules");
-const { merchantOf, usualCategory } = require("../../shared/merchants.mjs");
+const { merchantOf, usualCategory } = require("../../shared/merchants.js");
 
 /** `{ merchant: category }` for one person. */
 const learned = async (userId) =>
