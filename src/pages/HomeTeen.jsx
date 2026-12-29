@@ -6,7 +6,7 @@ import Latest from "../components/Latest";
 import Page from "../components/Page";
 import PiggyBank from "../components/PiggyBank";
 import QuickAdd from "../components/QuickAdd";
-import Quiz from "../components/Quiz";
+import QuickQuestion from "../components/QuickQuestion";
 import { useMoney } from "../hooks/useMoney";
 import { useWide } from "../hooks/useWide";
 import { dayMonth, weekday } from "../utils/days";
@@ -66,7 +66,7 @@ function HomeTeen({ title, home }) {
     <Page title={title} name="Home" top={top} addButton={false} layout="home">
       <QuickAdd />
       {goal && <GoalSlider goal={goal} today={today} next={nextMoney?.date} />}
-      <Quiz />
+      <QuickQuestion who="teen" today={today} />
       {wide && <Latest />}
     </Page>
   );

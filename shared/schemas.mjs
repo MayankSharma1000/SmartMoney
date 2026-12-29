@@ -255,6 +255,26 @@ export const budget = z.object({
   )
 });
 
+const percent = z.number({ error: "Please choose a share" }).int("Please choose a share").min(0, "Please choose a share").max(100, "Please choose a share");
+const yesNo = z.boolean({ error: "Please answer yes or no" });
+
+/** The three shares travel together, because they must add up to 100. */
+export const moneyPlan = z
+  .object({ needs: percent, wants: percent, savings: percent, healthCover: yesNo, lifeCover: yesNo })
+  .partial()
+  .refine(
+    ({ needs, wants, savings }) => {
+      const shares = [needs, wants, savings].filter((share) => share !== undefined);
+      return !shares.length || (shares.length === 3 && needs + wants + savings === 100);
+    },
+    { error: "The three shares must add up to 100%." }
+  );
+
+const count = z.number({ error: "The score is not valid." }).int("The score is not valid.").min(0, "The score is not valid.").max(50, "The score is not valid.");
+export const quizResult = z
+  .object({ score: count, total: count.min(1, "The score is not valid.") })
+  .refine(({ score, total }) => score <= total, { error: "The score is not valid." });
+
 export const feedback = z.object({ message: text("Feedback", 5, 1000) });
 
 export const recordId = z.object({ id: z.uuid({ error: "Id is not valid." }) });

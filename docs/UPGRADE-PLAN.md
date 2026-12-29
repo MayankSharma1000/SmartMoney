@@ -164,8 +164,11 @@ Each phase is its own pull request and leaves the app working.
 
 **Done when:** every fact has a source and a checked date, every calculator has tests against hand-worked answers, and lessons pass a reading-level check for age 12.
 
+**Built 29 December 2026.** Seven teen and eight adult lessons, each with four cards and a four-question quiz, plus a daily quick question for each age group. Tests check every sum, that every rate or rule names its source, and that every lesson reads at US school grade 6 or below. Facts older than 90 days show a warning on the page.
+
+**To keep up to date:** the savings rates are for October to December 2026, so check them again in January. Five facts come from news, bank or fund pages, because no readable official page was found: the inflation target, the PPF rules, the savings rates, the UPI PIN rule and mutual funds for children.
+
 ### Phase 5: Better than asking an AI
-- **Import** a bank statement (CSV) with duplicates detected. Personal data goes to no third party beyond our own hosting.
 - **Auto-categorise** by merchant, learning from each correction.
 - **Ask box:** "food last month vs this month", "can I afford 30,000 in March?" It answers with the figure, the sum and the transactions behind it. If it does not understand, it says so.
 - **Forecast:** balance to month end from known bills and your usual spending, shown as a range.
@@ -182,7 +185,7 @@ Each phase is its own pull request and leaves the app working.
 
 ## Left out on purpose
 
-Bank account linking, paid AI, recommending specific funds or shares, moving real money, live market prices, native mobile apps, admin dashboard.
+Bank account linking, importing bank statements, reading bank messages, paid AI, recommending specific funds or shares, moving real money, live market prices, native mobile apps, admin dashboard.
 
 ## Sources for the rules
 

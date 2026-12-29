@@ -30,6 +30,14 @@ Sign-up is refused under 18 for now, because keeping a child's data needs a pare
 - **Adult, safe to spend** = money in this month − spent − bills still to come − kept for goals. A recorded salary replaces the usual monthly income. "Kept for goals" is each goal's plan for the month, or what was really put in if that is more.
 - **Teen, can spend** = all money − money in goals − bills before the next pocket money.
 
+## The income plan
+
+`moneyPlanService` compares this month's income, split by the shares the user chose, with what happened.
+
+- **Needs** are food, transport, bills, health and education. **Wants** are all other spending. **Savings** is what went into goals.
+- **Rainy-day fund:** goals of the kind "Emergency Fund", against three months of needs. A month of needs is the average of the last three full months that have records.
+- **Costly debt:** credit cards and personal loans.
+
 ## Demos
 
 `POST /api/auth/demo` makes a private account with made-up records dated around today. It has no password, and stops working after a day. Old ones are deleted when the next demo opens.
