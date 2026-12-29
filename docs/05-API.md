@@ -4,6 +4,7 @@ Every address starts with `/api`. All need a login except those marked "open". R
 
 | Request | Does |
 | --- | --- |
+| `GET /health` | Whether the API can reach its database (open) |
 | `GET /auth/me` | Who is logged in, or `null` (open) |
 | `POST /auth/register` | Creates an account and gives the recovery code (open) |
 | `POST /auth/login`, `POST /auth/logout` | (open) |

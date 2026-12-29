@@ -77,7 +77,7 @@ function Welcome() {
 
       <p className="welcome-note">
         The demos need no email or password. You get your own copy of made-up data, and it deletes
-        itself after a day.
+        itself after a day. <a href="https://github.com/MayankSharma1000/SmartMoney">See the code on GitHub</a>
       </p>
     </main>
   );

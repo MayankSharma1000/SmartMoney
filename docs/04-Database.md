@@ -23,6 +23,7 @@ SmartMoney uses Postgres.
 | `money_plans` | How an adult splits their income, and the cover they say they have |
 | `merchant_rules` | Categories learned from someone's corrections |
 | `dismissed_alerts` | Alerts marked as fine |
+| `attempts` | Tries at logging in, signing up and opening demos, kept for 15 minutes |
 | `feedback` | Messages from users |
 
 The database itself refuses negative amounts, savings above the target, and two budgets for one month. Deleting a user deletes everything they own.

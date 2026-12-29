@@ -40,9 +40,16 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 
 ## Built with
 
-React, Vite, Node.js, Express, Postgres and Zod. No paid services and no AI: every number is worked out from your own records with plain code.
+React, Vite, Node.js, Express, Postgres and Zod, made to run on Vercel and Neon. No paid services and no AI: every number is worked out from your own records with plain code.
 
-## Tested for accuracy
+## Measured
+
+| | Result, 29 December 2026 |
+| --- | --- |
+| Main screens with 20,000 records | Each answered within 50 ms, on one computer |
+| Lighthouse, first screen, phone and computer | 100 for performance, accessibility, best practices and SEO |
+| First load | About 66 KB of compressed JavaScript |
+| Ask box | 251 questions: 199 exact, 0 wrong, 52 "I don't know" |
 
 On a published set of 251 questions about 408 made-up records, the ask box answered 199 exactly, none wrongly, and said "I don't know" to 52. See [the questions, results and limits](accuracy/README.md), or run `npm run accuracy`.
 
@@ -67,6 +74,7 @@ That is all: with no settings, the data is kept on your computer in `~/.smartmon
 - [Database](docs/04-Database.md)
 - [API](docs/05-API.md)
 - [Roadmap](docs/06-Roadmap.md)
+- [Putting it online](docs/07-Launch.md)
 
 ## Author
 

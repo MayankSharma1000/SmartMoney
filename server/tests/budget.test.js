@@ -367,8 +367,7 @@ describe("Budget API", () => {
     const token =
       await createUserAndToken();
 
-    const first =
-      await request(app)
+    await request(app)
         .post("/api/budget")
         .set(
           "Cookie",

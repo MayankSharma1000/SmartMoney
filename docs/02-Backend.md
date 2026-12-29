@@ -16,7 +16,7 @@
 - Logging out, changing the password or using the recovery code ends logins on the server.
 - The recovery code is shown once, works once, and is stored as a hash.
 - Other websites cannot call the API: it checks where a request comes from and accepts JSON only.
-- Ten wrong passwords in 15 minutes blocks further tries for a while.
+- Ten wrong passwords in 15 minutes blocks further tries for a while. The count is in the database, because the live site runs as several copies.
 
 ## Age
 
@@ -85,4 +85,6 @@ When someone opens a screen that shows spending, bills that are due become expen
 TEST_DATABASE_URL=postgres://localhost/smartmoney_test npm run test:api -- --no-file-parallelism
 ```
 
-`npm run measure` times the main screens with 20,000 records. `npm run accuracy` reports how the ask box does on the published questions.
+GitHub runs lint, all tests, the accuracy set, the build and the real Postgres tests side by side on every pull request.
+
+`npm run lint` looks for mistakes such as unused code. `npm run measure` times the main screens with 20,000 records. `npm run accuracy` reports how the ask box does on the published questions.
