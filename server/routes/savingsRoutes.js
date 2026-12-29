@@ -21,7 +21,7 @@ router.post("/", asyncHandler(async (req, res) => {
 
 router.put("/:id", asyncHandler(async (req, res) => {
   const changes = parse(schemas.goalChanges, req.body);
-  success(res, await goals.update(req.user.id, recordId(req), changes), "Savings goal updated successfully");
+  success(res, await goals.update(req.user.id, recordId(req), changes, req.today), "Savings goal updated successfully");
 }));
 
 router.delete("/:id", asyncHandler(async (req, res) => {

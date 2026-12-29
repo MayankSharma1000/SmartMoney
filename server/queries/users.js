@@ -9,7 +9,8 @@ const COLUMNS = {
   onboardingCompleted: "onboarding_completed",
   dateOfBirth: "date_of_birth",
   passwordHash: "password_hash",
-  recoveryHash: "recovery_hash"
+  recoveryHash: "recovery_hash",
+  demoUntil: "demo_until"
 };
 
 const FIELDS = Object.entries(COLUMNS)
@@ -57,6 +58,8 @@ module.exports = {
         [email, oldHash, newHash, passwordHash]
       )
     ),
+
+  removeOldDemos: (db) => db.query("delete from users where demo_until <= now()"),
 
   remove: (db, id) => db.query("delete from users where id = $1", [id])
 };

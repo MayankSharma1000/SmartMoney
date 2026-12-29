@@ -11,7 +11,8 @@ module.exports = {
     (
       await db.query(
         `select ${FIELDS} from sessions s join users u on u.id = s.user_id
-         where s.token_hash = $1 and s.expires_at > now()`,
+         where s.token_hash = $1 and s.expires_at > now()
+           and (u.demo_until is null or u.demo_until > now())`,
         [tokenHash]
       )
     )[0],

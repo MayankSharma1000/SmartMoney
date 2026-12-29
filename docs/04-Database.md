@@ -11,11 +11,14 @@ SmartMoney uses Postgres.
 | --- | --- |
 | `users` | Account, date of birth, income, currency |
 | `sessions` | Who is logged in |
-| `transactions` | Every expense (and income, later) |
-| `recurring` | Bills and when they are next due |
+| `transactions` | All money in and out |
+| `recurring` | Bills and regular income, and when they are next due |
 | `budgets` | One amount per month |
-| `goals` | Savings goals |
-| `holdings` | Investments |
+| `goals` | Savings goals and how much is planned for each |
+| `goal_deposits` | Money put into or taken out of a goal, by day |
+| `holdings` | What someone owns |
+| `debts` | What someone owes |
+| `net_worth` | One row a month, for the line over time |
 | `feedback` | Messages from users |
 
 The database itself refuses negative amounts, savings above the target, and two budgets for one month. Deleting a user deletes everything they own.
@@ -40,4 +43,4 @@ Add a new numbered file to `server/db/migrations`. It runs once, when the server
    npm run import:mongo
    ```
 
-It only reads from MongoDB. Rows and totals are compared for every user, and any difference undoes the whole import. Running it again skips users who are already there. Passwords keep working. Each user is asked for their date of birth at the next login, and can make a recovery code in Settings.
+It only reads from MongoDB. Rows and totals are compared for every user, and any difference undoes the whole import. Running it again skips users who are already there. Passwords keep working. Each user is asked for their date of birth at the next login, and can make a recovery code in their account.

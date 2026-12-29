@@ -12,7 +12,7 @@ export const exportPDFReport = ({
   currency = "INR",
   dashboardData = {},
   budgetStats = {},
-  expenses = [],
+  transactions = [],
   insights = [],
 }) => {
   const doc = new jsPDF();
@@ -23,7 +23,7 @@ export const exportPDFReport = ({
       currency === "INR" ? "en-IN" : "en-US"
     )}`;
 
-  const safeExpenses = safeArray(expenses);
+  const records = safeArray(transactions);
   const safeInsights = safeArray(insights);
 
   doc.setFontSize(20);
@@ -63,9 +63,9 @@ export const exportPDFReport = ({
     });
   }
 
-  /* ---------- Expenses ---------- */
+  /* ---------- Money in and out ---------- */
 
-  if (safeExpenses.length > 0) {
+  if (records.length > 0) {
     const previousTableEnd =
       doc.lastAutoTable?.finalY || 38;
 
@@ -74,18 +74,20 @@ export const exportPDFReport = ({
       head: [
         [
           "Title",
+          "In or out",
           "Category",
           "Amount",
           "Date",
           "Payment",
         ],
       ],
-      body: safeExpenses.map((expense) => [
-        expense?.title || "Untitled",
-        expense?.category || "Uncategorized",
-        money(expense?.amount),
-        formatDate(expense?.date),
-        expense?.paymentMethod || "N/A",
+      body: records.map((record) => [
+        record?.title || "Untitled",
+        record?.kind === "income" ? "In" : "Out",
+        record?.category || "Uncategorized",
+        money(record?.amount),
+        formatDate(record?.date),
+        record?.paymentMethod || "N/A",
       ]),
     });
   }

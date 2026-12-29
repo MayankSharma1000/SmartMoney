@@ -14,11 +14,12 @@ const LIMIT_MS = 50;
 const LIMIT_KB = 50;
 
 const REQUESTS = {
-  "Expense list, first page": "/api/expenses",
-  "Expense list, last page": "/api/expenses?page=2000",
-  "Expense list, search": "/api/expenses?search=item%20199",
-  "Expense list, category and payment": "/api/expenses?category=Food&paymentMethod=UPI",
-  "Dashboard": "/api/dashboard/summary"
+  "Activity, first page": "/api/transactions",
+  "Activity, last page": "/api/transactions?page=2000",
+  "Activity, search": "/api/transactions?search=item%20199",
+  "Activity, category and payment": "/api/transactions?category=Food&paymentMethod=UPI",
+  "Home": "/api/home",
+  "Report summary": "/api/dashboard/summary"
 };
 
 const main = async () => {

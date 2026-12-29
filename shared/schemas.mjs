@@ -1,9 +1,9 @@
-/* One definition of what each request may contain, used by the app and the API. */
+/* One definition of what each request may contain. The app shows the message it gives back. */
 import * as z from "zod";
 
 import {
-  CURRENCIES, EMPLOYMENT_TYPES, EXPENSE_CATEGORIES, FREQUENCIES,
-  GOAL_CATEGORIES, HOLDING_TYPES, MONTHS, PAYMENT_METHODS, RECURRING_CATEGORIES
+  CURRENCIES, DEBT_TYPES, EMPLOYMENT_TYPES, EXPENSE_CATEGORIES, FREQUENCIES, GOAL_CATEGORIES,
+  HOLDING_TYPES, INCOME_CATEGORIES, MONTHS, PAYMENT_METHODS, RECURRING_CATEGORIES, RECURRING_INCOME
 } from "./options.mjs";
 
 /* Far above any personal amount, and still exact when stored in paise. */
@@ -108,6 +108,10 @@ export const recover = z.object({
   newPassword
 });
 
+export const demo = z.object({
+  as: choice(["teen", "adult"], "Please choose the teen or the adult demo")
+});
+
 export const birthday = z.object({ dateOfBirth });
 
 export const onboarding = z.object({ monthlyIncome: income, currency, employmentType });
@@ -127,23 +131,32 @@ export const accountDeletion = z.object({
 
 /* ---------- Money ---------- */
 
-const expense = z.object({
+/* An expense, or money that came in: the category says which. */
+const transaction = z.object({
   title: text("Title", 2, 100),
-  category: choice(EXPENSE_CATEGORIES, "Please choose a valid category"),
-  amount: amount("Please enter a valid expense amount"),
-  date: optionalDay("Please enter a valid expense date"),
+  category: choice([...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES], "Please choose a valid category"),
+  amount: amount("Please enter a valid amount"),
+  date: optionalDay("Please enter a valid date"),
   note: optionalText("Note", 500),
   paymentMethod: choice(PAYMENT_METHODS, "Please enter a valid payment method")
 });
 
-export const newExpense = expense.extend({
-  note: expense.shape.note.default(""),
-  paymentMethod: expense.shape.paymentMethod.default("Cash")
+export const newTransaction = transaction.extend({
+  note: transaction.shape.note.default(""),
+  paymentMethod: transaction.shape.paymentMethod.default("Cash")
 });
 
-export const expenseChanges = expense
-  .extend({ date: day("Please enter a valid expense date") })
+export const transactionChanges = transaction
+  .extend({ date: day("Please enter a valid date") })
   .partial();
+
+/** Moves several records to another category at once, and moves them back for "undo". */
+export const categoryChanges = z.object({
+  changes: z
+    .array(z.object({ id: z.uuid({ error: "Id is not valid." }), category: transaction.shape.category }))
+    .min(1, "Please choose at least one record")
+    .max(100, "Please choose 100 records or fewer")
+});
 
 /* "All" and blank both mean "do not filter". */
 const filter = (schema) =>
@@ -152,19 +165,25 @@ const filter = (schema) =>
     schema.optional()
   );
 
-export const expenseSearch = z.object({
+export const transactionSearch = z.object({
   page: z.coerce.number().int().min(1).max(1e6).default(1).catch(1),
   limit: z.coerce.number().int().min(1).max(100).default(10).catch(10),
   search: filter(optionalText("Search", 100)),
-  category: filter(expense.shape.category),
-  paymentMethod: filter(expense.shape.paymentMethod),
+  kind: filter(choice(["expense", "income"], "Please choose money in or money out")),
+  category: filter(transaction.shape.category),
+  paymentMethod: filter(transaction.shape.paymentMethod),
   from: filter(day("Please enter a valid start date")),
   to: filter(day("Please enter a valid end date"))
 });
 
+const PLAN = "Please enter how much you plan to save";
+
 export const recurring = z.object({
   title: text("Title", 2, 100),
-  category: choice(RECURRING_CATEGORIES, "Please enter a valid recurring expense category").default("Bills"),
+  category: choice(
+    [...RECURRING_CATEGORIES, ...RECURRING_INCOME],
+    "Please enter a valid recurring expense category"
+  ).default("Bills"),
   amount: amount("Please enter a valid recurring expense amount", 1),
   frequency: choice(FREQUENCIES, "Please enter a valid recurring expense frequency").default("Monthly"),
   nextDueDate: day("Please enter a valid next due date"),
@@ -179,6 +198,8 @@ const goal = z.object({
   currentAmount: amount(SAVED, 0),
   targetDate: optionalDay("Please enter a valid target date"),
   category: choice(GOAL_CATEGORIES, "Please choose a valid goal category"),
+  plan: z.preprocess((value) => (value === "" ? null : value), amount(PLAN, 1).nullable().optional()),
+  planPeriod: choice(["week", "month"], "Please choose each week or each month").optional(),
   notes: optionalText("Notes", 500)
 });
 
@@ -210,6 +231,14 @@ export const newHolding = holding.extend({
 export const holdingChanges = holding
   .extend({ purchaseDate: day("Please enter a valid purchase date") })
   .partial();
+
+export const debt = z.object({
+  name: text("Name", 2, 100),
+  type: choice(DEBT_TYPES, "Please choose a valid type"),
+  balance: amount("Please enter how much is left to pay", 1)
+});
+
+export const debtChanges = debt.partial();
 
 const blankIsMissing = (schema) =>
   z.preprocess((value) => (value === "" || value === null ? undefined : value), schema.optional());

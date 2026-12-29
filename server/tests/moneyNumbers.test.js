@@ -35,7 +35,7 @@ describe("Totals", () => {
     const { api } = await createUser();
 
     for (const amount of [0.1, 0.2]) {
-      await inUTC(api("post", "/api/expenses"))
+      await inUTC(api("post", "/api/transactions"))
         .send({ title: "Sweets", category: "Food", amount })
         .expect(201);
     }
@@ -51,7 +51,7 @@ describe("Totals", () => {
     // These zones are 25 hours apart, so their calendar days always differ.
     const save = async (zone) =>
       (
-        await api("post", "/api/expenses")
+        await api("post", "/api/transactions")
           .set("X-Timezone", zone)
           .send({ title: "Lunch", category: "Food", amount: 5 })
           .expect(201)
@@ -97,7 +97,7 @@ describe("Recurring bills", () => {
 
   test("a payment already typed in by hand is not added again", async () => {
     const { api } = await createUser();
-    await inUTC(api("post", "/api/expenses"))
+    await inUTC(api("post", "/api/transactions"))
       .send({ title: "rent", category: "Bills", amount: 100, date: day(0) })
       .expect(201);
     await inUTC(api("post", "/api/recurring-expenses")).send(rent()).expect(201);
@@ -118,8 +118,8 @@ describe("Recurring bills", () => {
     const { api } = await createUser();
     await inUTC(api("post", "/api/recurring-expenses")).send(rent()).expect(201);
 
-    const { body } = await inUTC(api("get", "/api/expenses")).expect(200);
-    await api("delete", `/api/expenses/${body.data.expenses[0].id}`).expect(200);
+    const { body } = await inUTC(api("get", "/api/transactions")).expect(200);
+    await api("delete", `/api/transactions/${body.data.transactions[0].id}`).expect(200);
 
     expect((await summary(api)).totalExpenses).toBe(0);
   });

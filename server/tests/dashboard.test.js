@@ -1,7 +1,6 @@
 const request = require("supertest");
 
-const app = require("../app");
-const { createUser } = require("./helpers");
+const { app, createUser } = require("./helpers");
 
 const {
   Budget, Expense, Investment, Savings, updateUser
