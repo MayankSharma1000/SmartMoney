@@ -30,7 +30,8 @@ export const useRecords = () => {
 
     change: async (record, values) => {
       await run(() => api.put(`${PATH}/${record.id}`, values));
-      notify("Saved.", () => run(() => api.put(`${PATH}/${record.id}`, fieldsOf(record))));
+      const moved = values.category !== record.category;
+      notify(moved ? `Saved. ${values.title} goes in ${values.category} from now on.` : "Saved.", () => run(() => api.put(`${PATH}/${record.id}`, fieldsOf(record))));
     },
 
     remove: async (record) => {

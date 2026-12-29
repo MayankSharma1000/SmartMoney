@@ -7,6 +7,7 @@ import Welcome from "./pages/Welcome";
 const Shell = lazy(() => import("./components/Shell"));
 const Account = lazy(() => import("./pages/Account"));
 const Activity = lazy(() => import("./pages/Activity"));
+const Ask = lazy(() => import("./pages/Ask"));
 const Grow = lazy(() => import("./pages/Grow"));
 const Home = lazy(() => import("./pages/Home"));
 const IncomePlan = lazy(() => import("./pages/IncomePlan"));
@@ -63,6 +64,7 @@ function App() {
         <Route element={<Shell />}>
           <Route path="/" element={<Home />} />
           <Route path="/activity" element={<Activity />} />
+          <Route path="/ask" element={<Ask />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/wealth" element={<Wealth />} />
           <Route path="/learn" element={<Learn />} />

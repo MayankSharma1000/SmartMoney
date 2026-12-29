@@ -1,6 +1,8 @@
 const { app, request, cookieOf, createUser } = require("./helpers");
 const db = require("../db");
 const demo = require("../services/demoService");
+const { alerts } = require("../services/alertService");
+const { forecast } = require("../services/forecastService");
 const { buildHome } = require("../services/homeService");
 
 const start = async (as) => {
@@ -35,6 +37,12 @@ describe("Demo accounts", () => {
       expect(home.changes.hasHistory).toBe(true);
       expect(home.bills.length).toBeGreaterThan(0);
       expect(await buildHome(teen.user, today)).toMatchObject({ have: 2150, kept: 1800, canSpend: 350 });
+
+      /* Both have something to look at, and enough history to look ahead. */
+      expect((await alerts(adult.user.id, today)).map(({ kind }) => kind)).toEqual(["double", "regular"]);
+      expect((await alerts(teen.user.id, today)).map(({ kind }) => kind)).toEqual(["double"]);
+      expect(await forecast(adult.user, today)).toMatchObject({ low: expect.any(Number) });
+      expect(await forecast(teen.user, today)).toMatchObject({ low: expect.any(Number) });
 
       const [{ late }] = await db.query("select count(*)::int as late from transactions where date > $1", [today]);
       expect(late).toBe(0);

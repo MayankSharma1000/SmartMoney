@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import Ahead from "../components/Ahead";
+import Alerts from "../components/Alerts";
 import BigNumber from "../components/BigNumber";
 import GoalSlider from "../components/GoalSlider";
 import Latest from "../components/Latest";
@@ -59,15 +61,17 @@ function HomeTeen({ title, home }) {
           <p>You have {money(have)} in all.</p>
         </div>
       </div>
+      <Ahead forecast={home.forecast} />
     </>
   );
 
   return (
     <Page title={title} name="Home" top={top} addButton={false} layout="home">
       <QuickAdd />
+      <Alerts alerts={home.alerts} />
       {goal && <GoalSlider goal={goal} today={today} next={nextMoney?.date} />}
       <QuickQuestion who="teen" today={today} />
-      {wide && <Latest />}
+      {wide && !home.alerts.length && <Latest />}
     </Page>
   );
 }

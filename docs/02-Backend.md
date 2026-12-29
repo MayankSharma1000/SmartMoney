@@ -6,6 +6,7 @@
 | `server/services` | The rules: logins, recurring bills, totals |
 | `server/queries` | SQL, one file per table |
 | `server/db` | The connection and the migrations |
+| `server/ask` | Turns a typed question into something to look up |
 | `server/analytics` | Health score and insights |
 | `server/import` | The one-time import from MongoDB |
 
@@ -38,6 +39,34 @@ Sign-up is refused under 18 for now, because keeping a child's data needs a pare
 - **Rainy-day fund:** goals of the kind "Emergency Fund", against three months of needs. A month of needs is the average of the last three full months that have records.
 - **Costly debt:** credit cards and personal loans.
 
+## Ask
+
+`ask/read.js` reads the question and `askService` looks up the answer in the database.
+
+- It accounts for every word: a date, an amount, a way of paying, a category, a name from the person's own records, or a word that changes nothing. One word left over means "I don't know", so "food except Swiggy" is never answered as "food".
+- With no date in the question, it means this month. The answer always shows which days it covers.
+- "Average a month" is the last three full months.
+- A close spelling is offered as a question, never used as the answer.
+
+After changing it, run `npm run accuracy`. Add every misreading you find to [the accuracy set](../accuracy/README.md).
+
+## Looking ahead
+
+`forecastService` starts from what is safe to spend and takes away everyday spending for the days left. The range is the least and the most spent on those days in the last three full months, without bills. It needs two full months and, for adults, an income.
+
+## Alerts
+
+`alertService` looks at the last 200 days for:
+
+- **Paid twice:** the same name and amount within a day, and never otherwise.
+- **More than usual:** at least 2.5 times the middle earlier payment, with four or more to compare.
+- **Costs more now:** a monthly payment whose price went up in the last 60 days.
+- **Every month:** three or more payments about a month apart that are not in the bills.
+
+## Categories
+
+`shared/merchants.mjs` has the word list. When someone changes a category, or picks one for a name we do not know, it is kept for them in `merchant_rules` and used from then on. Names we cannot place become "Other".
+
 ## Demos
 
 `POST /api/auth/demo` makes a private account with made-up records dated around today. It has no password, and stops working after a day. Old ones are deleted when the next demo opens.
@@ -56,4 +85,4 @@ When someone opens a screen that shows spending, bills that are due become expen
 TEST_DATABASE_URL=postgres://localhost/smartmoney_test npm run test:api -- --no-file-parallelism
 ```
 
-`npm run measure` times the main screens with 20,000 records.
+`npm run measure` times the main screens with 20,000 records. `npm run accuracy` reports how the ask box does on the published questions.

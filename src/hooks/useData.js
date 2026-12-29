@@ -12,6 +12,12 @@ const screens = new Set();
 /** Call after saving anything: every number on screen may have changed. */
 export const refresh = () => Promise.all([...screens].map((reload) => reload()));
 
+/** Runs `load` on every refresh, for a screen that asks in its own way. Returns how to stop. */
+export const onRefresh = (load) => {
+  screens.add(load);
+  return () => screens.delete(load);
+};
+
 /** Call when the person changes, so nobody sees someone else's money. */
 export const forgetData = () => answers.clear();
 

@@ -1,5 +1,6 @@
 const db = require("../db");
 const transactions = require("../queries/transactions");
+const { learn, learnNew } = require("./categoryService");
 const { postDueBills } = require("./recurringService");
 const { kindOf } = require("../../shared/options.mjs");
 const fail = require("../utils/fail");
@@ -8,15 +9,16 @@ const { fromPaise, toPaise } = require("../utils/money");
 const toPublic = (record) => ({ ...record, amount: fromPaise(record.amount) });
 
 module.exports = {
-  create: async (userId, record, today) =>
-    toPublic(
-      await transactions.create(db, userId, {
-        ...record,
-        kind: kindOf(record.category),
-        amount: toPaise(record.amount),
-        date: record.date || today
-      })
-    ),
+  async create(userId, record, today) {
+    const saved = await transactions.create(db, userId, {
+      ...record,
+      kind: kindOf(record.category),
+      amount: toPaise(record.amount),
+      date: record.date || today
+    });
+    await learnNew(userId, saved.title, saved.category);
+    return toPublic(saved);
+  },
 
   /** One page of records, with totals for everything that matches the filters. */
   async list(userId, { page, limit, ...filters }, today) {
@@ -50,12 +52,16 @@ module.exports = {
   },
 
   async update(userId, id, changes) {
+    const before = await transactions.update(db, userId, id, {});
+    if (!before) throw fail(404, "Transaction not found");
+
     const record = await transactions.update(db, userId, id, {
       ...changes,
       ...(changes.category && { kind: kindOf(changes.category) }),
       ...(changes.amount !== undefined && { amount: toPaise(changes.amount) })
     });
     if (!record) throw fail(404, "Transaction not found");
+    if (record.category !== before.category) await learn(db, userId, record.title, record.category);
     return toPublic(record);
   },
 
@@ -68,6 +74,9 @@ module.exports = {
       if (changed.length !== new Set(changes.map((change) => change.id)).size) {
         throw fail(404, "Transaction not found");
       }
+
+      const merchants = new Map(changed.map(({ title, category }) => [title, category]));
+      for (const [title, category] of merchants) await learn(tx, userId, title, category);
       return { changed: changed.length };
     }),
 

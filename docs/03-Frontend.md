@@ -8,6 +8,7 @@ React 18 and Vite. The first load is about 66 KB of compressed JavaScript; every
 | --- | --- |
 | `/` | Before logging in: what the app does and the two demos. After: Home, which differs for teens and adults |
 | `/activity` | All money in and out, with search, edit, undo and changing many categories at once |
+| `/ask` | A typed question, answered with the figure, the sum and the records |
 | `/plan` | Goals, bills, regular income and (adults) the month's budget |
 | `/wealth` | Adults: what you own, what you owe and net worth by month |
 | `/learn`, `/learn/:lesson` | Lessons, each with four cards and a quiz |
@@ -23,7 +24,7 @@ React 18 and Vite. The first load is about 66 KB of compressed JavaScript; every
 | Folder | Holds |
 | --- | --- |
 | `src/pages` | One file per screen |
-| `src/components` | Shared pieces: `Page`, `Dialog`, `Form`, `QuickAdd`, `PiggyBank`, `Jar` |
+| `src/components` | Shared pieces: `Page`, `Dialog`, `Form`, `QuickAdd`, `Answer`, `Alerts`, `PiggyBank`, `Jar` |
 | `src/learn` | The words: lessons, quick questions, options, scam signs and `facts.js` |
 | `src/hooks` | `useData` loads, `useForm` saves, `useRecords` changes records with undo |
 | `src/context` | Who is logged in, and the notice with "Undo" |

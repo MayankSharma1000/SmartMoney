@@ -15,7 +15,8 @@
     "test:api": "vitest run",
     "test:app": "node --test \"src/tests/*.test.mjs\"",
     "import:mongo": "node scripts/import-mongo.js",
-    "measure": "node scripts/measure-speed.js"
+    "measure": "node scripts/measure-speed.js",
+    "accuracy": "node scripts/measure-accuracy.js"
   },
   "keywords": [
     "expense-tracker",
