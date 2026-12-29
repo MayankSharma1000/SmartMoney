@@ -9,6 +9,7 @@ const debts = require("../queries/debts");
 const goals = require("../queries/goals");
 const holdings = require("../queries/holdings");
 const budgets = require("../queries/budgets");
+const lessons = require("../queries/lessons");
 const netWorth = require("../queries/netWorth");
 const bills = require("../queries/recurring");
 const users = require("../queries/users");
@@ -125,6 +126,7 @@ const fillAdult = async (tx, userId, today) => {
   await debts.create(tx, userId, { name: "Phone EMI", type: "Other", balance: toPaise(8400) });
 
   await budgets.save(tx, userId, thisMonth, toPaise(35000));
+  await lessons.save(tx, userId, { lesson: "split-your-income", score: 4, total: 4 });
 
   const past = [[176000, 171000], [189500, 163000], [205000, 154600], [221800, 145900], [238200, 137200]];
   for (const [i, [owned, owed]] of past.entries()) {
@@ -182,6 +184,7 @@ const fillTeen = async (tx, userId, today) => {
     title: "Headphones", category: "Other", notes: "", planPeriod: "week",
     targetAmount: toPaise(3000), currentAmount: toPaise(1800), plan: toPaise(200)
   });
+  await lessons.save(tx, userId, { lesson: "bank-account", score: 3, total: 4 });
 };
 
 /* ---------- Both ---------- */

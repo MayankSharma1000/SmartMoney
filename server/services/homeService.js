@@ -81,23 +81,29 @@ const compareMonths = async (userId, today) => {
   };
 };
 
+/** This month's income. A recorded salary replaces the usual one, so it is never counted twice. */
+const moneyIn = async (user, today) => {
+  const income = await transactions.incomeByCategory(db, user.id, startOfMonth(today), startOfMonth(today, 1));
+  const recorded = sum(income.filter((row) => row.category === "Salary"));
+  return {
+    salary: recorded || user.monthlyIncome || 0,
+    salaryRecorded: recorded > 0,
+    otherIncome: sum(income) - recorded
+  };
+};
+
 /** Safe to spend = money in - spent - bills still to come - kept for goals. */
 const adultHome = async (user, today, { recurring, goalList }) => {
   const monthStart = startOfMonth(today);
   const nextMonth = startOfMonth(today, 1);
 
-  const [spending, income, deposits, budget, changes] = await Promise.all([
+  const [spending, { salary, salaryRecorded, otherIncome }, deposits, budget, changes] = await Promise.all([
     transactions.byCategory(db, user.id, monthStart, nextMonth),
-    transactions.incomeByCategory(db, user.id, monthStart, nextMonth),
+    moneyIn(user, today),
     goals.deposits(db, user.id, monthStart, nextMonth),
     budgets.find(db, user.id, monthStart),
     compareMonths(user.id, today)
   ]);
-
-  /* A recorded salary replaces the usual income, so it is never counted twice. */
-  const recordedSalary = sum(income.filter((row) => row.category === "Salary"));
-  const salary = recordedSalary || user.monthlyIncome || 0;
-  const otherIncome = sum(income) - recordedSalary;
 
   const spent = sum(spending);
   const billsToCome = sum(dueBefore(recurring, "expense", today, nextMonth));
@@ -115,7 +121,7 @@ const adultHome = async (user, today, { recurring, goalList }) => {
       total: fromPaise(safe),
       perDay: fromPaise(Math.floor(Math.max(0, safe) / daysLeft / 100) * 100),
       salary: fromPaise(salary),
-      salaryRecorded: recordedSalary > 0,
+      salaryRecorded,
       otherIncome: fromPaise(otherIncome),
       spent: fromPaise(spent),
       billsToCome: fromPaise(billsToCome),
@@ -173,4 +179,4 @@ const buildHome = async (user, today) => {
   };
 };
 
-module.exports = { buildHome };
+module.exports = { buildHome, moneyIn };
