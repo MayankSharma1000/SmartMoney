@@ -19,6 +19,8 @@ SmartMoney uses Postgres.
 | `holdings` | What someone owns |
 | `debts` | What someone owes |
 | `net_worth` | One row a month, for the line over time |
+| `lesson_progress` | The best quiz score in each lesson |
+| `money_plans` | How an adult splits their income, and the cover they say they have |
 | `feedback` | Messages from users |
 
 The database itself refuses negative amounts, savings above the target, and two budgets for one month. Deleting a user deletes everything they own.

@@ -13,6 +13,9 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 - **Goals:** move a slider and see the day you reach it.
 - **Activity:** search, edit and undo, or change many categories at once.
 - **Wealth:** what you own, what you owe, and your net worth by month.
+- **Learn:** short lessons with quizzes, different for teens and adults. Every rule links to its source.
+- **Grow:** a calculator that counts rising prices, and ways to save and invest side by side. Teens can practise with pretend money.
+- **Protect:** a scam checker, steps after a fraud, and a next-step plan for your income.
 - **Two versions:** a piggy bank for ages 12 to 17, a jar for adults. Real teen accounts stay closed until parent approval is built.
 - PDF and Excel reports, light and dark, full keyboard use.
 
@@ -21,6 +24,8 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 ![Adult home on a computer](docs/screenshots/adult-computer.png)
 
 ![Teen home on a computer](docs/screenshots/teen-computer.png)
+
+![Learn on a computer](docs/screenshots/learn-computer.png)
 
 **On a phone**
 

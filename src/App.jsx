@@ -7,12 +7,18 @@ import Welcome from "./pages/Welcome";
 const Shell = lazy(() => import("./components/Shell"));
 const Account = lazy(() => import("./pages/Account"));
 const Activity = lazy(() => import("./pages/Activity"));
+const Grow = lazy(() => import("./pages/Grow"));
 const Home = lazy(() => import("./pages/Home"));
+const IncomePlan = lazy(() => import("./pages/IncomePlan"));
+const Learn = lazy(() => import("./pages/Learn"));
+const Lesson = lazy(() => import("./pages/Lesson"));
 const Login = lazy(() => import("./pages/Login"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Plan = lazy(() => import("./pages/Plan"));
+const Practice = lazy(() => import("./pages/Practice"));
 const Recover = lazy(() => import("./pages/Recover"));
 const Register = lazy(() => import("./pages/Register"));
+const Scams = lazy(() => import("./pages/Scams"));
 const Setup = lazy(() => import("./pages/Setup"));
 const Wealth = lazy(() => import("./pages/Wealth"));
 
@@ -59,6 +65,12 @@ function App() {
           <Route path="/activity" element={<Activity />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/wealth" element={<Wealth />} />
+          <Route path="/learn" element={<Learn />} />
+          <Route path="/learn/grow" element={<Grow />} />
+          <Route path="/learn/income-plan" element={<IncomePlan />} />
+          <Route path="/learn/practice" element={<Practice />} />
+          <Route path="/learn/scams" element={<Scams />} />
+          <Route path="/learn/:id" element={<Lesson />} />
           <Route path="/account" element={<Account />} />
         </Route>
 
