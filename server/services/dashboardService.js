@@ -1,235 +1,126 @@
-const Expense = require("../models/Expense");
-const Savings = require("../models/Savings");
-const Investment = require("../models/Investment");
-const Budget = require("../models/Budget");
-const User = require("../models/User");
-
-const {
-  generateAnalytics
-} = require("../analytics/analyticsEngine");
-
+const db = require("../db");
+const budgets = require("../queries/budgets");
+const goals = require("../queries/goals");
+const holdings = require("../queries/holdings");
+const transactions = require("../queries/transactions");
+const { generateAnalytics } = require("../analytics/analyticsEngine");
+const { MONTHS } = require("../../shared/options.mjs");
 const { postDueBills } = require("./recurringService");
-const { MONTHS, startOfMonth } = require("../utils/calendar");
-const { roundMoney } = require("../utils/money");
-
-const {
-  calculateDashboardTotals,
-  getRecentTransactions
-} = require("../utils/dashboardCalculations");
+const { startOfMonth } = require("../utils/calendar");
+const { fromPaise } = require("../utils/money");
 
 /* How many past months describe "typical" spending. */
 const TYPICAL_MONTHS = 3;
 
-/**
- * Average spending over the last full months that have any, or null.
- * This month is left out because it is not finished.
- */
-async function getTypicalMonthlySpend(userId, monthStart) {
-  const months = await Expense.aggregate([
-    {
-      $match: {
-        user: userId,
-        date: {
-          $gte: startOfMonth(monthStart, -TYPICAL_MONTHS),
-          $lt: monthStart
-        }
-      }
-    },
-    {
-      $group: {
-        _id: { $month: "$date" },
-        total: { $sum: "$amount" }
-      }
-    }
-  ]);
+const RECENT_TRANSACTIONS = 5;
 
-  if (!months.length) return null;
+const sum = (rows, field) => rows.reduce((total, row) => total + row[field], 0);
 
-  return roundMoney(
-    months.reduce((sum, month) => sum + month.total, 0) / months.length
-  );
-}
+/** Average of the last full months that have any spending, or null. */
+const typicalSpend = (months) =>
+  months.length ? fromPaise(Math.round(sum(months, "total") / months.length)) : null;
 
 /**
  * The monthly spending to judge someone by. The first days of a month look
  * cheap, so this never uses the current month alone.
  */
-function getSpendingBasis(typicalSpend, monthlyBudget, spentSoFar) {
-  const expected = typicalSpend ?? (monthlyBudget || null);
+const getSpendingBasis = (typicalMonthlySpend, monthlyBudget, spentSoFar) => {
+  const expected = typicalMonthlySpend ?? (monthlyBudget || null);
 
   return expected === null ? null : Math.max(expected, spentSoFar);
-}
+};
 
-async function buildDashboard(userId, today) {
-  await postDueBills(userId, today);
+const buildDashboard = async (user, today) => {
+  await postDueBills(user.id, today);
 
   const monthStart = startOfMonth(today);
-  const nextMonthStart = startOfMonth(today, 1);
-  const currentMonth = MONTHS[today.getUTCMonth()];
-  const currentYear = today.getUTCFullYear();
+  const nextMonth = startOfMonth(today, 1);
 
-  /*
-   * Fetch the authenticated user's actual
-   * financial data.
-   */
-  const [
-    user,
-    expenses,
-    savings,
-    investments,
-    budget,
-    typicalMonthlySpend
-  ] = await Promise.all([
-    User.findById(userId)
-      .select(
-        "name email monthlyIncome currency onboardingCompleted"
-      )
-      .lean(),
+  const [categories, weeks, pastMonths, recent, goalTotals, holdingTotals, budget] =
+    await Promise.all([
+      transactions.byCategory(db, user.id, monthStart, nextMonth),
+      transactions.byWeek(db, user.id, monthStart, nextMonth),
+      transactions.monthTotals(db, user.id, startOfMonth(today, -TYPICAL_MONTHS), monthStart),
+      transactions.list(
+        db,
+        user.id,
+        { from: monthStart, before: nextMonth },
+        { limit: RECENT_TRANSACTIONS, offset: 0 }
+      ),
+      goals.totals(db, user.id),
+      holdings.totals(db, user.id),
+      budgets.find(db, user.id, monthStart)
+    ]);
 
-    Expense.find({
-      user: userId,
-      date: {
-        $gte: monthStart,
-        $lt: nextMonthStart
-      }
-    })
-      .select(
-        "title category amount paymentMethod date"
-      )
-      .sort({ date: -1, createdAt: -1 })
-      .lean(),
-
-    Savings.find({
-      user: userId
-    }).lean(),
-
-    Investment.find({
-      user: userId
-    }).lean(),
-
-    Budget.findOne({
-      user: userId,
-      month: currentMonth,
-      year: currentYear
-    }).lean(),
-
-    getTypicalMonthlySpend(userId, monthStart)
-  ]);
-
-  if (!user) {
-    throw new Error("User not found");
-  }
-
-  const {
-    totalExpenses,
-    totalSavings,
-    totalSavingsTarget,
-    totalInvested,
-    currentInvestmentValue,
-    investmentProfit
-  } = calculateDashboardTotals(
-    expenses,
-    savings,
-    investments
-  );
-
-  const monthlyIncome =
-    Number(user.monthlyIncome) || 0;
-
-  const monthlyBudget =
-    Number(budget?.monthlyBudget) || 0;
-
-  const spendingBasis = getSpendingBasis(
-    typicalMonthlySpend,
-    monthlyBudget,
-    totalExpenses
-  );
-
-  const savingsRate =
-    monthlyIncome > 0 && typicalMonthlySpend !== null
-      ? Math.round((1 - typicalMonthlySpend / monthlyIncome) * 100)
-      : null;
-
-  const analytics =
-    generateAnalytics(
-      {
-        monthlyIncome,
-        monthlyBudget,
-        totalExpenses,
-        spendingBasis,
-        totalSavings,
-        currentInvestmentValue
-      },
-      expenses
-    );
+  const monthlyIncome = fromPaise(user.monthlyIncome) || 0;
+  const monthlyBudget = fromPaise(budget?.amount ?? 0);
+  const totalExpenses = fromPaise(sum(categories, "amount"));
+  const totalSavings = fromPaise(goalTotals.saved);
+  const currentInvestmentValue = fromPaise(holdingTotals.value);
+  const typicalMonthlySpend = typicalSpend(pastMonths);
 
   return {
     user: {
       name: user.name,
       email: user.email,
-      currency: user.currency || "INR",
+      currency: user.currency,
       monthlyIncome,
-      onboardingCompleted:
-        Boolean(user.onboardingCompleted)
+      onboardingCompleted: user.onboardingCompleted
     },
 
     period: {
-      month: currentMonth,
-      year: currentYear
+      month: MONTHS[Number(today.slice(5, 7)) - 1],
+      year: Number(today.slice(0, 4))
     },
 
     monthlyIncome,
-
     monthlyBudget,
-
     totalExpenses,
-
     typicalMonthlySpend,
 
-    savingsRate,
+    savingsRate:
+      monthlyIncome > 0 && typicalMonthlySpend !== null
+        ? Math.round((1 - typicalMonthlySpend / monthlyIncome) * 100)
+        : null,
 
     totalSavings,
-
-    totalSavingsTarget,
-
-    totalInvested,
-
+    totalSavingsTarget: fromPaise(goalTotals.target),
+    totalInvested: fromPaise(holdingTotals.invested),
     currentInvestmentValue,
+    investmentProfit: fromPaise(holdingTotals.value - holdingTotals.invested),
 
-    investmentProfit,
+    expenseCount: sum(categories, "count"),
+    savingsGoalCount: goalTotals.count,
+    investmentCount: holdingTotals.count,
 
-    expenseCount:
-      expenses.length,
+    ...generateAnalytics({
+      monthlyIncome,
+      monthlyBudget,
+      totalExpenses,
+      spendingBasis: getSpendingBasis(typicalMonthlySpend, monthlyBudget, totalExpenses),
+      totalSavings,
+      currentInvestmentValue
+    }),
 
-    savingsGoalCount:
-      savings.length,
+    categoryChart: categories.map(({ category, amount }) => ({
+      category,
+      amount: fromPaise(amount)
+    })),
 
-    investmentCount:
-      investments.length,
+    monthlyChart: [1, 2, 3, 4].map((week) => ({
+      month: `Week ${week}`,
+      expenses: fromPaise(weeks.find((row) => row.week === week)?.amount ?? 0)
+    })),
 
-    financialHealthScore:
-      analytics.financialHealthScore,
-
-    financialHealthLabel:
-      analytics.financialHealthLabel,
-
-    healthBreakdown:
-      analytics.healthBreakdown,
-
-    categoryChart:
-      analytics.categoryChart || [],
-
-    monthlyChart:
-      analytics.monthlyChart || [],
-
-    insights:
-      analytics.insights || [],
-
-    recentTransactions:
-      getRecentTransactions(expenses)
+    recentTransactions: recent.map(({ id, title, category, amount, date, paymentMethod }) => ({
+      id,
+      title,
+      category,
+      amount: fromPaise(amount),
+      date,
+      paymentMethod
+    }))
   };
-}
-
-module.exports = {
-  buildDashboard
 };
+
+module.exports = { buildDashboard };

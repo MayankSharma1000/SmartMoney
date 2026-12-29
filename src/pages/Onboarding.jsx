@@ -12,7 +12,7 @@ import WelcomeStep from "../components/Onboarding/WelcomeStep";
 
 function Onboarding() {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
 
   /*
    * Internal onboarding flow:
@@ -53,7 +53,7 @@ function Onboarding() {
     try {
       setLoading(true);
 
-      await completeOnboarding(formData);
+      updateUser((await completeOnboarding(formData)).user);
 
       navigate("/dashboard", {
         replace: true,

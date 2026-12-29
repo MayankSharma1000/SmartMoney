@@ -1,6 +1,5 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ||
-  "http://localhost:5500";
+/* Empty means "same address as the app", which is the normal setup. */
+const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, "") || "";
 
 export const API_URL = `${API_BASE_URL}/api`;
 

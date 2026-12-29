@@ -132,7 +132,7 @@ function InvestmentCard({
           className="portfolio-delete-btn"
           aria-label={`Delete ${name}`}
           title="Delete investment"
-          onClick={() => onDelete(investment._id)}
+          onClick={() => onDelete(investment.id)}
         >
           <FaTrashCan />
         </button>

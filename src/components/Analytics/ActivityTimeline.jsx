@@ -38,7 +38,7 @@ function ActivityTimeline({
 
             return (
               <div
-                key={item?._id || index}
+                key={item?.id || index}
                 className="activity-item"
               >
                 <div className="activity-content">

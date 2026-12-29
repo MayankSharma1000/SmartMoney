@@ -4,6 +4,9 @@ import { test } from "node:test";
 import { calculateBudgetStats } from "../utils/calculateBudgetStats.js";
 import { formatCurrency } from "../utils/formatCurrency.js";
 import { formatDate } from "../utils/formatDate.js";
+import { ageProblem } from "../utils/ageProblem.js";
+import { localToday } from "../utils/localToday.js";
+import { pageNumbers } from "../utils/pageNumbers.js";
 import { weeksSoFar } from "../utils/weeksSoFar.js";
 import { generateInsights } from "../utils/generateInsights.js";
 
@@ -57,4 +60,25 @@ test("a saved date shows the same day in every timezone", () => {
 test("the weekly average only counts weeks that have started", () => {
   const on = (day) => weeksSoFar(new Date(2026, 11, day));
   assert.deepEqual([1, 7, 8, 21, 22, 31].map(on), [1, 1, 2, 3, 4, 4]);
+});
+
+test("page buttons stay few however many pages there are", () => {
+  assert.deepEqual(pageNumbers(1, 1), [1]);
+  assert.deepEqual(pageNumbers(1, 3), [1, 2, 3]);
+  assert.deepEqual(pageNumbers(3, 5), [1, 2, 3, 4, 5]);
+  assert.deepEqual(pageNumbers(1, 2000), [1, 2, null, 2000]);
+  assert.deepEqual(pageNumbers(50, 2000), [1, null, 49, 50, 51, null, 2000]);
+});
+
+test("a child's details are stopped before they are sent", () => {
+  const today = "2026-12-29";
+  assert.match(ageProblem("2008-12-30", today), /parent/);
+  assert.match(ageProblem("2014-12-30", today), /12 or older/);
+  assert.equal(ageProblem("2008-12-29", today), "");
+  assert.notEqual(ageProblem("", today), "");
+  assert.notEqual(ageProblem("2027-01-01", today), "");
+});
+
+test("today is this device's day, not the UTC one", () => {
+  assert.equal(localToday(new Date(2026, 0, 5, 0, 30)), "2026-01-05");
 });

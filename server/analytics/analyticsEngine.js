@@ -6,15 +6,7 @@ const {
   calculateFinancialScore
 } = require("./financialScore");
 
-const {
-  generateCategoryChart,
-  generateMonthlyChart
-} = require("./chartGenerator");
-
-function generateAnalytics(
-  summary = {},
-  expenses = []
-) {
+function generateAnalytics(summary = {}) {
   /* Null until there is a full month of spending or a budget to go by. */
   const spendingBasis =
     summary.spendingBasis ?? null;
@@ -109,12 +101,6 @@ function generateAnalytics(
           )
         )
     },
-
-    categoryChart:
-      generateCategoryChart(expenses),
-
-    monthlyChart:
-      generateMonthlyChart(expenses),
 
     insights
   };

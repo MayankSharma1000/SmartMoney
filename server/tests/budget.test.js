@@ -1,5 +1,7 @@
 const request = require("supertest");
 const app = require("../app");
+const { createUser } = require("./helpers");
+const { Budget } = require("./records");
 
 /* ========================= */
 /* TEST HELPERS */
@@ -7,19 +9,7 @@ const app = require("../app");
 
 const createUserAndToken = async (
   email = "budget-user@example.com"
-) => {
-  const response =
-    await request(app)
-      .post("/api/auth/register")
-      .send({
-        name: "Budget User",
-        email,
-        password: "Password123"
-      })
-      .expect(201);
-
-  return response.body.token;
-};
+) => (await createUser({ email })).cookie;
 
 const currentMonth =
   new Date().toLocaleString("default", {
@@ -75,8 +65,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validBudget)
         .expect(200);
@@ -90,9 +80,7 @@ describe("Budget API", () => {
       year: validBudget.year
     });
 
-    expect(response.body.data._id).toEqual(
-      expect.any(String)
-    );
+    expect(await Budget.count()).toBe(1);
   });
 
   test("POST /api/budget rejects zero monthly budget", async () => {
@@ -103,8 +91,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -127,8 +115,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -147,8 +135,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -172,8 +160,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -196,8 +184,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -216,8 +204,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -240,8 +228,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -260,8 +248,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -293,8 +281,8 @@ describe("Budget API", () => {
     await request(app)
       .post("/api/budget")
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send({
         monthlyBudget: originalBudget,
@@ -307,8 +295,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           monthlyBudget: 90000,
@@ -331,8 +319,8 @@ describe("Budget API", () => {
       await request(app)
         .get("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -359,8 +347,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           monthlyBudget: 42000
@@ -384,8 +372,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send(validBudget)
         .expect(200);
@@ -394,8 +382,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .send({
           ...validBudget,
@@ -409,9 +397,7 @@ describe("Budget API", () => {
       second.body.data.monthlyBudget
     ).toBe(65000);
 
-    expect(second.body.data._id).toBe(
-      first.body.data._id
-    );
+    expect(await Budget.count()).toBe(1);
   });
 
   /* ========================= */
@@ -425,8 +411,8 @@ describe("Budget API", () => {
     await request(app)
       .post("/api/budget")
       .set(
-        "Authorization",
-        `Bearer ${token}`
+        "Cookie",
+        token
       )
       .send(validBudget)
       .expect(200);
@@ -435,8 +421,8 @@ describe("Budget API", () => {
       await request(app)
         .get("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -458,8 +444,8 @@ describe("Budget API", () => {
       await request(app)
         .get("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${token}`
+          "Cookie",
+          token
         )
         .expect(200);
 
@@ -481,8 +467,8 @@ describe("Budget API", () => {
     await request(app)
       .post("/api/budget")
       .set(
-        "Authorization",
-        `Bearer ${firstToken}`
+        "Cookie",
+        firstToken
       )
       .send({
         ...validBudget,
@@ -494,8 +480,8 @@ describe("Budget API", () => {
       await request(app)
         .get("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${secondToken}`
+          "Cookie",
+          secondToken
         )
         .expect(200);
 
@@ -518,8 +504,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${firstToken}`
+          "Cookie",
+          firstToken
         )
         .send({
           ...validBudget,
@@ -531,8 +517,8 @@ describe("Budget API", () => {
       await request(app)
         .post("/api/budget")
         .set(
-          "Authorization",
-          `Bearer ${secondToken}`
+          "Cookie",
+          secondToken
         )
         .send({
           ...validBudget,
@@ -540,9 +526,7 @@ describe("Budget API", () => {
         })
         .expect(200);
 
-    expect(first.body.data._id).not.toBe(
-      second.body.data._id
-    );
+    expect(await Budget.count()).toBe(2);
 
     expect(
       first.body.data.monthlyBudget

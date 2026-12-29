@@ -105,7 +105,7 @@ function RecentTransactions({
                 <button
                   type="button"
                   key={
-                    transaction._id ||
+                    transaction.id ||
                     `${title}-${index}`
                   }
                   className="transaction-item"
