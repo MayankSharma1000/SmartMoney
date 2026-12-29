@@ -9,8 +9,11 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 ## What it does
 
 - **Safe to spend:** money in, less spending, bills to come and savings. Tap it to see the sum.
-- **Quick add:** type `450 swiggy yesterday upi` and it is saved.
+- **Quick add:** type `450 swiggy yesterday upi` and it is saved. Correct a category once and it remembers.
 - **Goals:** move a slider and see the day you reach it.
+- **Ask:** "food last month vs this month" or "can I afford 30,000 in March?" You get the figure, the sum and the records. If it is not sure, it says so.
+- **Month end:** what you should have left, as a range from your own past months.
+- **Worth a look:** double payments, price rises, unusual amounts and monthly payments you may have forgotten.
 - **Activity:** search, edit and undo, or change many categories at once.
 - **Wealth:** what you own, what you owe, and your net worth by month.
 - **Learn:** short lessons with quizzes, different for teens and adults. Every rule links to its source.
@@ -25,6 +28,8 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 
 ![Teen home on a computer](docs/screenshots/teen-computer.png)
 
+![An answer with its sum](docs/screenshots/ask-computer.png)
+
 ![Learn on a computer](docs/screenshots/learn-computer.png)
 
 **On a phone**
@@ -36,6 +41,10 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 ## Built with
 
 React, Vite, Node.js, Express, Postgres and Zod. No paid services and no AI: every number is worked out from your own records with plain code.
+
+## Tested for accuracy
+
+On a published set of 251 questions about 408 made-up records, the ask box answered 199 exactly, none wrongly, and said "I don't know" to 52. See [the questions, results and limits](accuracy/README.md), or run `npm run accuracy`.
 
 ## Run Locally
 

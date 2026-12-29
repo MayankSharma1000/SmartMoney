@@ -26,7 +26,10 @@ const containing = (options, text) =>
   options.filter((option) => option.toLowerCase().includes(text.toLowerCase()));
 
 /** The part after "where" for a user's records, narrowed by any filters given. */
-const matching = (userId, { search, kind, category, paymentMethod, from, to, before } = {}) => {
+const matching = (
+  userId,
+  { search, kind, category, paymentMethod, from, to, before, methods, above, below, subjects } = {}
+) => {
   const params = [userId];
   const clauses = ["user_id = $1"];
   const add = (value, clause) => {
@@ -41,6 +44,20 @@ const matching = (userId, { search, kind, category, paymentMethod, from, to, bef
   add(from, (p) => `date >= ${p}`);
   add(to, (p) => `date <= ${p}`);
   add(before, (p) => `date < ${p}`);
+  add(methods, (p) => `payment_method = any(${p})`);
+  add(above, (p) => `amount > ${p}`);
+  add(below, (p) => `amount < ${p}`);
+
+  /* Any of these: a category, a list of exact names, or both together. */
+  if (subjects?.length) {
+    const either = subjects.map((subject) => {
+      const both = [];
+      if (subject.category) both.push(`category = $${params.push(subject.category)}`);
+      if (subject.titles) both.push(`title = any($${params.push(subject.titles)})`);
+      return `(${both.join(" and ")})`;
+    });
+    clauses.push(`(${either.join(" or ")})`);
+  }
 
   if (search) {
     /* Categories and payment methods are short lists, so they are matched here, not on every row. */
@@ -86,14 +103,59 @@ module.exports = {
     )[0];
   },
 
-  list: (db, userId, filters, { limit, offset } = {}) => {
+  /** Newest first; `order` can put the largest or the smallest first instead. */
+  list: (db, userId, filters, { limit, offset = 0, order = "newest" } = {}) => {
     const { where, params } = matching(userId, filters);
     const page = limit ? `limit ${Number(limit)} offset ${Number(offset)}` : "";
+    const first = { newest: "", largest: "amount desc,", smallest: "amount," }[order];
     return db.query(
-      `select ${FIELDS} from transactions where ${where} order by ${NEWEST_FIRST} ${page}`,
+      `select ${FIELDS} from transactions where ${where} order by ${first} ${NEWEST_FIRST} ${page}`,
       params
     );
   },
+
+  /** Totals for each category or each month, largest first. */
+  groups: (db, userId, filters, by) => {
+    const { where, params } = matching(userId, filters);
+    const name = by === "month" ? "date_trunc('month', date)::date" : "category";
+    return db.query(
+      `select ${name} as name, sum(amount)::bigint as amount from transactions
+       where ${where} group by 1 order by amount desc, name`,
+      params
+    );
+  },
+
+  /** Every different name someone has used. */
+  titles: async (db, userId) =>
+    (await db.query("select distinct title from transactions where user_id = $1", [userId])).map(({ title }) => title),
+
+  firstDate: async (db, userId) =>
+    (await db.query("select min(date) as first from transactions where user_id = $1", [userId]))[0].first,
+
+  /**
+   * Spending that is not a known bill, for each month from `from`: the whole
+   * month, and only the days after `day` up to `lastDay`.
+   */
+  everyday: (db, userId, { from, before, day, lastDay, bills }) =>
+    db.query(
+      `select date_trunc('month', date)::date as month, sum(amount)::bigint as whole,
+              coalesce(sum(amount) filter (where extract(day from date) > $4 and extract(day from date) <= $5), 0)::bigint as rest
+       from transactions
+       where user_id = $1 and kind = 'expense' and date >= $2 and date < $3
+         and recurring_id is null and lower(title) <> all($6)
+       group by 1 order by 1`,
+      [userId, from, before, day, lastDay, bills]
+    ),
+
+  /** Payments with the same name, oldest first, for spotting patterns. */
+  payments: (db, userId, from, to) =>
+    db.query(
+      `select id, title, category, amount, date, payment_method as "paymentMethod", note, kind
+       from transactions
+       where user_id = $1 and kind = 'expense' and date >= $2 and date <= $3
+       order by date, created_at, id`,
+      [userId, from, to]
+    ),
 
   update: async (db, userId, id, values) => {
     const { sql, params } = changes(COLUMNS, values, 3);
@@ -104,13 +166,13 @@ module.exports = {
     return rows[0];
   },
 
-  /** Changes many categories in one statement; gives the ids it changed. */
+  /** Changes many categories in one statement; gives the records it changed. */
   setCategories: (db, userId, changes) =>
     db.query(
       `update transactions t set category = c.category, kind = c.kind
        from unnest($2::uuid[], $3::text[], $4::text[]) as c (id, category, kind)
        where t.id = c.id and t.user_id = $1
-       returning t.id`,
+       returning t.id, t.title, t.category`,
       [
         userId,
         changes.map((change) => change.id),

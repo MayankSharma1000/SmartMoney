@@ -1,5 +1,6 @@
 const express = require("express");
 
+const { learned } = require("../services/categoryService");
 const transactions = require("../services/transactionService");
 const { success } = require("../utils/apiResponse");
 const asyncHandler = require("../utils/asyncHandler");
@@ -16,6 +17,11 @@ router.get("/", asyncHandler(async (req, res) => {
 
 router.get("/export", asyncHandler(async (req, res) => {
   success(res, { transactions: await transactions.all(req.user.id, req.today) });
+}));
+
+/* The categories this person has chosen for names we did not know, or got wrong. */
+router.get("/learned", asyncHandler(async (req, res) => {
+  success(res, await learned(req.user.id));
 }));
 
 router.post("/", asyncHandler(async (req, res) => {

@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 
 import { useSession } from "../context/Session";
+import { useData } from "../hooks/useData";
 import { useMoney } from "../hooks/useMoney";
 import { useRecords } from "../hooks/useRecords";
 import { dayTitle } from "../utils/days";
@@ -22,7 +23,8 @@ function QuickAdd({ onDone }) {
   const [editing, setEditing] = useState(false);
 
   const today = localToday();
-  const { record, hint } = readQuickAdd(typed, today);
+  const learned = useData("/transactions/learned").data;
+  const { record, hint } = readQuickAdd(typed, today, learned);
   const example = user.accountType === "teen" ? "60 samosa today cash" : "450 swiggy yesterday upi";
 
   const finish = () => {

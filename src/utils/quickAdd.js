@@ -1,4 +1,5 @@
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../../shared/options.mjs";
+import { guessCategory } from "../../shared/merchants.mjs";
+import { INCOME_CATEGORIES } from "../../shared/options.mjs";
 import { addDays } from "./days.js";
 
 /*
@@ -14,37 +15,6 @@ const METHODS = {
   "Net Banking": ["net banking", "netbanking", "neft", "imps"]
 };
 
-const HINTS = {
-  "Pocket money": ["pocket money", "allowance"],
-  Salary: ["salary", "payday"],
-  Gift: ["birthday money", "from nani", "from dadi", "from nana", "from dada", "from grandma", "from grandpa"],
-  Refund: ["refund", "cashback"],
-  Interest: ["interest"],
-  Freelance: ["freelance"],
-  Food: [
-    "swiggy", "zomato", "blinkit", "zepto", "bigbasket", "grocery", "groceries", "lunch", "dinner",
-    "breakfast", "snack", "snacks", "samosa", "chai", "tea", "coffee", "juice", "pizza", "burger",
-    "biryani", "dosa", "momos", "maggi", "chips", "ice cream", "canteen", "restaurant", "milk",
-    "vegetables", "fruit", "cafe"
-  ],
-  Transport: [
-    "uber", "ola", "rapido", "auto", "bus", "metro", "taxi", "cab", "petrol", "diesel", "fuel", "parking"
-  ],
-  Travel: ["flight", "hotel", "train", "irctc", "trip", "oyo"],
-  Bills: [
-    "rent", "electricity", "recharge", "wifi", "internet", "phone bill", "gas", "water bill", "emi",
-    "insurance", "maintenance"
-  ],
-  Entertainment: [
-    "movie", "movies", "netflix", "hotstar", "spotify", "prime", "game", "games", "concert", "bookmyshow"
-  ],
-  Health: ["medicine", "medicines", "doctor", "pharmacy", "hospital", "gym", "dentist"],
-  Education: [
-    "book", "books", "notebook", "notebooks", "tuition", "course", "school", "college", "fees", "pen",
-    "pens", "stationery"
-  ],
-  Shopping: ["amazon", "flipkart", "myntra", "clothes", "shoes", "shirt", "t-shirt", "gift", "toy", "toys"]
-};
 
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -100,8 +70,11 @@ const tidy = (text) => {
   return title.charAt(0).toUpperCase() + title.slice(1);
 };
 
-/** `{ record }` when it can be saved, `{ hint }` when something is missing. */
-export const readQuickAdd = (typed, today) => {
+/**
+ * `{ record }` when it can be saved, `{ hint }` when something is missing.
+ * `learned` holds the categories this person has chosen before, by merchant.
+ */
+export const readQuickAdd = (typed, today, learned) => {
   let text = ` ${typed.trim()} `;
   if (!text.trim()) return {};
 
@@ -121,11 +94,7 @@ export const readQuickAdd = (typed, today) => {
   if (title.length < 2) return { hint: "Say what it was for, like 450 lunch" };
 
   const moneyIn = Boolean(found[1]) || /^from /i.test(title);
-  const hint = findWord(text, HINTS)?.name;
-  const named = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES].find(
-    (category) => category.toLowerCase() === title.toLowerCase()
-  );
-  const guess = named || hint || "Other";
+  const guess = guessCategory(title, learned);
 
   return {
     record: {

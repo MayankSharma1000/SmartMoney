@@ -12,10 +12,13 @@ Every address starts with `/api`. All need a login except those marked "open". R
 | `PATCH /auth/onboarding`, `/profile`, `/password`, `/date-of-birth` | Change the account |
 | `POST /auth/recovery-code` | Makes a new recovery code; needs the password |
 | `DELETE /auth/account` | Deletes the account and everything in it |
-| `GET /home` | Everything on the first screen |
+| `GET /home` | Everything on the first screen, with the month-end forecast and alerts |
+| `POST /ask` | Answers a `question`. `understood: false` means it does not know |
+| `GET /alerts`, `POST /alerts/dismiss`, `/alerts/restore` | Things worth a look; hide one by its `key`, or bring it back |
 | `GET /dashboard/summary` | This month's summary, for reports |
 | `GET /transactions` | One page. `page`, `limit` (up to 100), `search`, `kind`, `category`, `paymentMethod`, `from`, `to` |
 | `GET /transactions/export` | Every record, for reports |
+| `GET /transactions/learned` | Categories learned from corrections, by name |
 | `POST /transactions`, `PUT`, `DELETE /transactions/:id` | The category decides whether it is money in or out |
 | `PATCH /transactions/categories` | Changes up to 100 categories, all or none |
 | `GET`, `POST /recurring-expenses`, `PUT`, `DELETE /recurring-expenses/:id` | Bills and regular income |
