@@ -2,6 +2,8 @@
 
 Know what you can spend, and save for what you want. For ages 12 and up.
 
+**[Open SmartMoney](https://smart-money-teal.vercel.app)**
+
 ![The first screen, with a teen and an adult demo](docs/screenshots/welcome.png)
 
 **Try it without signing up:** the first screen has a teen demo and an adult demo. Each opens in one click with its own copy of made-up data.
@@ -47,7 +49,7 @@ React, Vite, Node.js, Express, Postgres and Zod, made to run on Vercel and Neon.
 | | Result, 29 December 2026 |
 | --- | --- |
 | Main screens with 20,000 records | Each answered within 50 ms, on one computer |
-| Lighthouse, first screen, phone and computer | 100 for performance, accessibility, best practices and SEO |
+| Lighthouse, live first screen, phone and computer | 100 for performance, accessibility, best practices and SEO |
 | First load | About 66 KB of compressed JavaScript |
 | Ask box | 251 questions: 199 exact, 0 wrong, 52 "I don't know" |
 
