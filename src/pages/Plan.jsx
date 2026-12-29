@@ -3,7 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import {
   FREQUENCIES, GOAL_CATEGORIES, kindOf, PAYMENT_METHODS, RECURRING_CATEGORIES, RECURRING_INCOME
-} from "../../shared/options.mjs";
+} from "../../shared/options.js";
 import { api } from "../api";
 import Dialog from "../components/Dialog";
 import { AmountField, Choices, DeleteButton, Field, Problem } from "../components/Form";

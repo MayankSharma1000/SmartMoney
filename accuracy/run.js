@@ -13,7 +13,7 @@ const bills = require("../server/queries/recurring");
 const transactions = require("../server/queries/transactions");
 const users = require("../server/queries/users");
 const { ask } = require("../server/services/askService");
-const { guessCategory, merchantOf } = require("../shared/merchants.mjs");
+const { guessCategory, merchantOf } = require("../shared/merchants.js");
 const { toPaise } = require("../server/utils/money");
 
 /** Puts the made-up account into the database. */

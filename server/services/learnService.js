@@ -1,7 +1,7 @@
 const db = require("../db");
 const lessons = require("../queries/lessons");
-const { LESSONS } = require("../../shared/lessons.mjs");
-const { accountTypeOn } = require("../../shared/age.mjs");
+const { LESSONS } = require("../../shared/lessons.js");
+const { accountTypeOn } = require("../../shared/age.js");
 const fail = require("../utils/fail");
 
 const progress = async (user) => ({ done: await lessons.list(db, user.id) });

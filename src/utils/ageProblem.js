@@ -1,4 +1,4 @@
-import { accountTypeOn, ageOn, MINIMUM_AGE } from "../../shared/age.mjs";
+import { accountTypeOn, ageOn, MINIMUM_AGE } from "../../shared/age.js";
 import { localToday } from "./localToday.js";
 
 /**

@@ -14,7 +14,7 @@ const netWorth = require("../queries/netWorth");
 const bills = require("../queries/recurring");
 const users = require("../queries/users");
 const sessions = require("./sessionService");
-const { kindOf } = require("../../shared/options.mjs");
+const { kindOf } = require("../../shared/options.js");
 const { addDays, addMonths, daysBetween, startOfMonth } = require("../utils/calendar");
 const { toPaise } = require("../utils/money");
 

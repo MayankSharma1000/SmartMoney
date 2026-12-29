@@ -65,7 +65,7 @@ After changing it, run `npm run accuracy`. Add every misreading you find to [the
 
 ## Categories
 
-`shared/merchants.mjs` has the word list. When someone changes a category, or picks one for a name we do not know, it is kept for them in `merchant_rules` and used from then on. Names we cannot place become "Other".
+`shared/merchants.js` has the word list. When someone changes a category, or picks one for a name we do not know, it is kept for them in `merchant_rules` and used from then on. Names we cannot place become "Other".
 
 ## Demos
 

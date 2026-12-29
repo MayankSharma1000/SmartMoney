@@ -1,6 +1,6 @@
 import {
   EXPENSE_CATEGORIES, INCOME_CATEGORIES, kindOf, PAYMENT_METHODS
-} from "../../shared/options.mjs";
+} from "../../shared/options.js";
 import { useForm } from "../hooks/useForm";
 import { useRecords } from "../hooks/useRecords";
 import { localToday } from "../utils/localToday";

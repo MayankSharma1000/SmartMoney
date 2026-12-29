@@ -7,7 +7,7 @@
  * "food except swiggy" from being answered as plain "food".
  */
 const { readDates } = require("./dates");
-const { EXPENSE_CATEGORIES, INCOME_CATEGORIES } = require("../../shared/options.mjs");
+const { EXPENSE_CATEGORIES, INCOME_CATEGORIES } = require("../../shared/options.js");
 
 const METHODS = [
   [/\b(?:credit cards?)\b(?! (?:bill|payment))/, ["Credit Card"]],

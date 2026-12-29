@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { guessCategory, merchantOf } from "../../shared/merchants.mjs";
+import { guessCategory, merchantOf } from "../../shared/merchants.js";
 import { periodName } from "../utils/days.js";
 import { readQuickAdd } from "../utils/quickAdd.js";
 
