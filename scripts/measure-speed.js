@@ -19,6 +19,8 @@ const REQUESTS = {
   "Activity, search": "/api/transactions?search=item%20199",
   "Activity, category and payment": "/api/transactions?category=Food&paymentMethod=UPI",
   "Home": "/api/home",
+  "Ask, one figure": ["/api/ask", { question: "How much did I spend on food last month?" }],
+  "Ask, three months ahead": ["/api/ask", { question: "Can I afford 30000 in 3 months?" }],
   "Report summary": "/api/dashboard/summary"
 };
 
@@ -58,13 +60,16 @@ const main = async () => {
   const results = {};
   let slow = false;
 
-  for (const [name, path] of Object.entries(REQUESTS)) {
+  for (const [name, target] of Object.entries(REQUESTS)) {
+    const [path, body] = [target].flat();
     const times = [];
     let bytes;
 
     for (let i = 0; i < RUNS; i += 1) {
       const start = performance.now();
-      const response = await fetch(base + path, { headers });
+      const response = await fetch(base + path, body
+        ? { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) }
+        : { headers });
       bytes = (await response.arrayBuffer()).byteLength;
       times.push(performance.now() - start);
       if (!response.ok) throw new Error(`${name} answered ${response.status}`);

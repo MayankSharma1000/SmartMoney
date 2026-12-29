@@ -20,7 +20,7 @@ const { toPaise } = require("../utils/money");
 
 const DEMO_HOURS = 24;
 const HISTORY_MONTHS = 5;
-const HISTORY_WEEKS = 10;
+const HISTORY_WEEKS = 15;
 
 const insertRecords = (tx, userId, records) => {
   const column = (field) => records.map((record) => record[field]);
@@ -88,6 +88,12 @@ const fillAdult = async (tx, userId, today) => {
       add(day, title, category, Math.round((amount * change) / 10) * 10);
     });
   }
+  /* Two things for the app to notice: a monthly payment not in the bills, and a double payment. */
+  for (let back = HISTORY_MONTHS - 1; back >= 0; back -= 1) {
+    records.push(record(addMonths(addDays(today, -6), -back), "StreamBox", "Entertainment", 199, "Credit Card"));
+  }
+  const paidTwice = record(addDays(today, -2), "Pizza House", "Food", 640);
+  records.push(paidTwice, paidTwice);
   await insertRecords(tx, userId, records);
 
   const nextOn = (day) => {
@@ -162,6 +168,10 @@ const fillTeen = async (tx, userId, today) => {
     TEEN_EVERY_WEEK.forEach(([day, ...rest]) => add(addDays(sunday, day), ...rest, "Cash"));
     add(addDays(sunday, 6), title, category, Number(amount), "Cash");
   }
+
+  /* Paid twice, for the app to notice. */
+  const paidTwice = record(addDays(today, -1), "Burger and fries", "Food", 120, "UPI");
+  records.push(paidTwice, paidTwice);
 
   /* Starts with whatever makes today's total come out right. */
   const soFar = records.reduce(

@@ -1,0 +1,1121 @@
+[
+ {
+  "ask": "How much did I spend on food last month?",
+  "answer": 11066.5
+ },
+ {
+  "ask": "food last month",
+  "answer": 11066.5
+ },
+ {
+  "ask": "What did I spend on food in January",
+  "answer": 10888.0
+ },
+ {
+  "ask": "total food expenses this month",
+  "answer": 7655.0
+ },
+ {
+  "ask": "How much have I spent on transport so far this month?",
+  "answer": 6143.0
+ },
+ {
+  "ask": "shopping in december",
+  "answer": 5379.5
+ },
+ {
+  "ask": "how much money went on health last month",
+  "answer": 2061.0
+ },
+ {
+  "ask": "How much did I spend on travel this year?",
+  "answer": 12212.0
+ },
+ {
+  "ask": "entertainment spending in Feb 2027",
+  "answer": 618.0
+ },
+ {
+  "ask": "education since november",
+  "answer": 4869.0
+ },
+ {
+  "ask": "How much did bills cost me in October?",
+  "answer": 14439.0
+ },
+ {
+  "ask": "bills last month",
+  "answer": 14349.0
+ },
+ {
+  "ask": "medical expenses last 3 months",
+  "answer": 9988.0
+ },
+ {
+  "ask": "How much did I spend on shopping between 1 january and 15 february?",
+  "answer": 10423.5
+ },
+ {
+  "ask": "transport from 5 march to 12 march",
+  "answer": 3378.0
+ },
+ {
+  "ask": "food yesterday",
+  "answer": 0.0
+ },
+ {
+  "ask": "How much did I spend on food today?",
+  "answer": 0.0
+ },
+ {
+  "ask": "food this week",
+  "answer": 1603.0
+ },
+ {
+  "ask": "transport last week",
+  "answer": 4660.0
+ },
+ {
+  "ask": "food in the last 30 days",
+  "answer": 10187.0
+ },
+ {
+  "ask": "shopping over the past 7 days",
+  "answer": 0.0
+ },
+ {
+  "ask": "other expenses in november",
+  "answer": 0.0
+ },
+ {
+  "ask": "how much did i spend on food last year",
+  "answer": 48164.0
+ },
+ {
+  "ask": "How much have I ever spent on education?",
+  "answer": 9305.0
+ },
+ {
+  "ask": "What was my food bill in September?",
+  "answer": 9035.0
+ },
+ {
+  "ask": "Food and transport last month",
+  "answer": 19698.0
+ },
+ {
+  "ask": "How much did I spend on food, travel and health in January?",
+  "answer": 23404.0
+ },
+ {
+  "ask": "spending on entertainment in the last 2 months",
+  "answer": 2086.5
+ },
+ {
+  "ask": "How much did I spend last month?",
+  "answer": 49504.5
+ },
+ {
+  "ask": "total spending this month",
+  "answer": 30865.5
+ },
+ {
+  "ask": "How much did I spend in total in December?",
+  "answer": 51059.5
+ },
+ {
+  "ask": "what did I spend yesterday",
+  "answer": 0.0
+ },
+ {
+  "ask": "How much did I spend on 14 March?",
+  "answer": 3095.5
+ },
+ {
+  "ask": "how much did I spend last week",
+  "answer": 10956.5
+ },
+ {
+  "ask": "spending this year",
+  "answer": 132349.5
+ },
+ {
+  "ask": "How much have I spent since January?",
+  "answer": 132349.5
+ },
+ {
+  "ask": "total expenses from october to december",
+  "answer": 157563.5
+ },
+ {
+  "ask": "what were my expenses in the last six months",
+  "answer": 312195.0
+ },
+ {
+  "ask": "How much did I spend the day before yesterday?",
+  "answer": 1773.0
+ },
+ {
+  "ask": "spent today",
+  "answer": 307.0
+ },
+ {
+  "ask": "how much did I pay last friday",
+  "answer": 228.0
+ },
+ {
+  "ask": "How much did I spend in 2026?",
+  "answer": 210711.0
+ },
+ {
+  "ask": "Spending in the last 10 days",
+  "answer": 11544.5
+ },
+ {
+  "ask": "how much did i spend the month before last",
+  "answer": 51979.5
+ },
+ {
+  "ask": "How much did I spend on Swiggy last month?",
+  "answer": 1370.0
+ },
+ {
+  "ask": "swiggy this month",
+  "answer": 1412.0
+ },
+ {
+  "ask": "uber in january",
+  "answer": 1105.0
+ },
+ {
+  "ask": "How much have I paid for rent this year?",
+  "answer": 36000.0
+ },
+ {
+  "ask": "amazon last 3 months",
+  "answer": 10455.0
+ },
+ {
+  "ask": "how much was my electricity bill last month",
+  "answer": 1450.0
+ },
+ {
+  "ask": "How much did I spend at Decathlon since October?",
+  "answer": 3993.0
+ },
+ {
+  "ask": "What did petrol cost me in February?",
+  "answer": 3780.5
+ },
+ {
+  "ask": "zomato all time",
+  "answer": 11788.0
+ },
+ {
+  "ask": "How much did I spend on groceries in December?",
+  "answer": 5468.0
+ },
+ {
+  "ask": "netflix this year",
+  "answer": 1497.0
+ },
+ {
+  "ask": "How much have I spent on haircuts this year?",
+  "answer": 695.0
+ },
+ {
+  "ask": "metro card last month",
+  "answer": 0.0
+ },
+ {
+  "ask": "how much did i give in donations last year",
+  "answer": 1127.0
+ },
+ {
+  "ask": "Swiggy and Zomato last month",
+  "answer": 3690.0
+ },
+ {
+  "ask": "How much did I spend on movie tickets in the last 3 months?",
+  "answer": 658.0
+ },
+ {
+  "ask": "birthday gifts in january",
+  "answer": 0.0
+ },
+ {
+  "ask": "gym since september",
+  "answer": 2400.0
+ },
+ {
+  "ask": "How much did I pay Dr Mehta last year?",
+  "answer": 1529.5
+ },
+ {
+  "ask": "internet bill in november",
+  "answer": 899.0
+ },
+ {
+  "ask": "spotify last month",
+  "answer": 119.0
+ },
+ {
+  "ask": "irctc in the last six months",
+  "answer": 0.0
+ },
+ {
+  "ask": "how much on auto rides this month",
+  "answer": 235.0
+ },
+ {
+  "ask": "How much did I spend with Rapido in February",
+  "answer": 0.0
+ },
+ {
+  "ask": "Swiggy's total for January",
+  "answer": 1746.0
+ },
+ {
+  "ask": "How much did I spend by UPI last month?",
+  "answer": 20606.0
+ },
+ {
+  "ask": "cash spending this month",
+  "answer": 3181.0
+ },
+ {
+  "ask": "How much did I put on my credit card in February?",
+  "answer": 6843.0
+ },
+ {
+  "ask": "food by cash in january",
+  "answer": 1100.0
+ },
+ {
+  "ask": "debit card spending last month",
+  "answer": 1148.5
+ },
+ {
+  "ask": "How much did I spend using cards last month?",
+  "answer": 7991.5
+ },
+ {
+  "ask": "expenses over 1000 last month",
+  "answer": 33303.5
+ },
+ {
+  "ask": "food orders above 500 in january",
+  "answer": 7491.0
+ },
+ {
+  "ask": "spending under 100 this month",
+  "answer": 382.0
+ },
+ {
+  "ask": "How much did I spend on purchases of at least ₹2,000 in December?",
+  "answer": 16903.5
+ },
+ {
+  "ask": "upi payments over 500 this month",
+  "answer": 6045.0
+ },
+ {
+  "ask": "auto debit last month",
+  "answer": 14848.0
+ },
+ {
+  "ask": "How many times did I order from Swiggy last month?",
+  "answer": 4
+ },
+ {
+  "ask": "how many uber rides in january",
+  "answer": 3
+ },
+ {
+  "ask": "How many times did I spend on food this month?",
+  "answer": 19
+ },
+ {
+  "ask": "how often did I use zomato last month",
+  "answer": 5
+ },
+ {
+  "ask": "number of transactions last month",
+  "answer": 59
+ },
+ {
+  "ask": "How many purchases over 2000 did I make in December?",
+  "answer": 3
+ },
+ {
+  "ask": "how many cash payments this month",
+  "answer": 5
+ },
+ {
+  "ask": "How many times did I buy medicines this year?",
+  "answer": 2
+ },
+ {
+  "ask": "How many shopping orders last year?",
+  "answer": 15
+ },
+ {
+  "ask": "how many expenses today",
+  "answer": 1
+ },
+ {
+  "ask": "How many times have I paid by credit card since January?",
+  "answer": 32
+ },
+ {
+  "ask": "how many autos did I take last month",
+  "answer": 2
+ },
+ {
+  "ask": "What was my biggest expense last month?",
+  "answer": 12000
+ },
+ {
+  "ask": "largest food purchase in january",
+  "answer": 1482
+ },
+ {
+  "ask": "What's the most expensive thing I bought this year?",
+  "answer": 12000
+ },
+ {
+  "ask": "highest swiggy order last month",
+  "answer": 438
+ },
+ {
+  "ask": "smallest expense in february",
+  "answer": 20
+ },
+ {
+  "ask": "cheapest uber ride this year",
+  "answer": 228
+ },
+ {
+  "ask": "biggest shopping expense ever",
+  "answer": 3169
+ },
+ {
+  "ask": "top 5 expenses last month",
+  "answer": 12000
+ },
+ {
+  "ask": "my 3 largest food payments in december",
+  "answer": 1508
+ },
+ {
+  "ask": "Biggest travel spend last year",
+  "answer": 6238.5
+ },
+ {
+  "ask": "largest credit card payment in february",
+  "answer": 3500
+ },
+ {
+  "ask": "What did I spend the most on last month?",
+  "answer": "Bills"
+ },
+ {
+  "ask": "where did most of my money go in december",
+  "answer": "Bills"
+ },
+ {
+  "ask": "Which category did I spend the most on this month?",
+  "answer": "Bills"
+ },
+ {
+  "ask": "top category last year",
+  "answer": "Bills"
+ },
+ {
+  "ask": "where does my money go",
+  "answer": "Bills"
+ },
+ {
+  "ask": "biggest spending category in january",
+  "answer": "Bills"
+ },
+ {
+  "ask": "Which month did I spend the most?",
+  "answer": "2026-10-01"
+ },
+ {
+  "ask": "what month had the highest spending last year",
+  "answer": "2026-10-01"
+ },
+ {
+  "ask": "When did I last pay rent?",
+  "answer": "2027-03-05"
+ },
+ {
+  "ask": "when did I last order from swiggy",
+  "answer": "2027-03-16"
+ },
+ {
+  "ask": "When was the last time I took an Uber?",
+  "answer": "2027-03-12"
+ },
+ {
+  "ask": "last time I spent on travel",
+  "answer": "2027-03-08"
+ },
+ {
+  "ask": "when was my last haircut",
+  "answer": "2027-02-01"
+ },
+ {
+  "ask": "When did I last buy groceries?",
+  "answer": "2027-03-16"
+ },
+ {
+  "ask": "when did i last go to the gym",
+  "answer": "2026-12-24"
+ },
+ {
+  "ask": "When did I last pay by cash for food?",
+  "answer": "2027-03-16"
+ },
+ {
+  "ask": "How much do I spend on food per month on average?",
+  "answer": 11274.17
+ },
+ {
+  "ask": "average monthly spending",
+  "answer": 50847.83
+ },
+ {
+  "ask": "How much do I usually spend on transport a month?",
+  "answer": 7933.33
+ },
+ {
+  "ask": "average daily spending last month",
+  "answer": 1768.02
+ },
+ {
+  "ask": "What did I spend per day in January?",
+  "answer": 1676.76
+ },
+ {
+  "ask": "average food spend per day this month",
+  "answer": 425.28
+ },
+ {
+  "ask": "average swiggy order last month",
+  "answer": 342.5
+ },
+ {
+  "ask": "How much is an average uber ride this year?",
+  "answer": 366.89
+ },
+ {
+  "ask": "average shopping per month last year",
+  "answer": 6154.13
+ },
+ {
+  "ask": "typical monthly food spending",
+  "answer": 11274.17
+ },
+ {
+  "ask": "average weekly food spending in february",
+  "answer": 2766.63
+ },
+ {
+  "ask": "how much do I spend a month on groceries",
+  "answer": 4436.67
+ },
+ {
+  "ask": "Food last month vs this month",
+  "answer": 3411.5,
+  "both": [
+   11066.5,
+   7655.0
+  ]
+ },
+ {
+  "ask": "Compare food this month with last month",
+  "answer": 3411.5,
+  "both": [
+   7655.0,
+   11066.5
+  ]
+ },
+ {
+  "ask": "Did I spend more in January than in February?",
+  "answer": 2475.0,
+  "both": [
+   51979.5,
+   49504.5
+  ]
+ },
+ {
+  "ask": "swiggy vs zomato last month",
+  "answer": 950.0,
+  "both": [
+   1370.0,
+   2320.0
+  ]
+ },
+ {
+  "ask": "Compare transport in december and january",
+  "answer": 5129.5,
+  "both": [
+   10149.0,
+   5019.5
+  ]
+ },
+ {
+  "ask": "Did I spend more on food or transport last month?",
+  "answer": 2435.0,
+  "both": [
+   11066.5,
+   8631.5
+  ]
+ },
+ {
+  "ask": "shopping this month compared to last month",
+  "answer": 7040.5,
+  "both": [
+   1647.0,
+   8687.5
+  ]
+ },
+ {
+  "ask": "How much more did I spend on food in December than January?",
+  "answer": 980.0,
+  "both": [
+   11868.0,
+   10888.0
+  ]
+ },
+ {
+  "ask": "Did I spend less this month than last?",
+  "answer": 18639.0,
+  "both": [
+   30865.5,
+   49504.5
+  ]
+ },
+ {
+  "ask": "uber versus ola this year",
+  "answer": 2140.0,
+  "both": [
+   3302.0,
+   1162.0
+  ]
+ },
+ {
+  "ask": "difference between food in november and december",
+  "answer": 756.5,
+  "both": [
+   12624.5,
+   11868.0
+  ]
+ },
+ {
+  "ask": "compare shopping and travel last year",
+  "answer": 8644.5,
+  "both": [
+   24616.5,
+   15972.0
+  ]
+ },
+ {
+  "ask": "this week vs last week",
+  "answer": 8656.5,
+  "both": [
+   2300.0,
+   10956.5
+  ]
+ },
+ {
+  "ask": "How much did I earn last month?",
+  "answer": 69000.0
+ },
+ {
+  "ask": "income this year",
+  "answer": 189649.0
+ },
+ {
+  "ask": "How much salary did I get in January?",
+  "answer": 60000.0
+ },
+ {
+  "ask": "freelance income last year",
+  "answer": 11700.0
+ },
+ {
+  "ask": "how much freelance money since october",
+  "answer": 20700.0
+ },
+ {
+  "ask": "How much money came in in December?",
+  "answer": 66200.0
+ },
+ {
+  "ask": "refunds last 3 months",
+  "answer": 649.0
+ },
+ {
+  "ask": "total income in february",
+  "answer": 69000.0
+ },
+ {
+  "ask": "What did I make from freelance in February?",
+  "answer": 9000.0
+ },
+ {
+  "ask": "How much did I save last month?",
+  "answer": 19495.5
+ },
+ {
+  "ask": "how much have I saved this year",
+  "answer": 57299.5
+ },
+ {
+  "ask": "how much did i save in december",
+  "answer": 15140.5
+ },
+ {
+  "ask": "How much money did I save in January?",
+  "answer": 8669.5
+ },
+ {
+  "ask": "How much can I spend?",
+  "answer": 17735.5
+ },
+ {
+  "ask": "How much can I safely spend this month?",
+  "answer": 17735.5
+ },
+ {
+  "ask": "how much money do I have left this month",
+  "answer": 17735.5
+ },
+ {
+  "ask": "What is safe to spend?",
+  "answer": 17735.5
+ },
+ {
+  "ask": "How much will I have left at the end of the month?",
+  "answer": 6992.5
+ },
+ {
+  "ask": "month end forecast",
+  "answer": 6992.5
+ },
+ {
+  "ask": "What will be left by month end?",
+  "answer": 6992.5
+ },
+ {
+  "ask": "Can I afford 30,000 in May?",
+  "answer": -23003.5,
+  "verdict": "no"
+ },
+ {
+  "ask": "Can I afford a ₹2,000 jacket this month?",
+  "answer": 4992.5,
+  "verdict": "close"
+ },
+ {
+  "ask": "can i buy a phone for 25k next month",
+  "answer": -18005.5,
+  "verdict": "no"
+ },
+ {
+  "ask": "Could I spend 5000 today?",
+  "answer": 1992.5,
+  "verdict": "close"
+ },
+ {
+  "ask": "Can I afford 1.5 lakh in June?",
+  "answer": -143001.5,
+  "verdict": "no"
+ },
+ {
+  "ask": "Can I afford 8000?",
+  "answer": -1007.5,
+  "verdict": "close"
+ },
+ {
+  "ask": "will i be able to afford 40000 by august",
+  "answer": -32997.5,
+  "verdict": "no"
+ },
+ {
+  "ask": "What bills are due this month?",
+  "answer": 2399
+ },
+ {
+  "ask": "upcoming bills",
+  "answer": 2399
+ },
+ {
+  "ask": "How much are the bills due next month?",
+  "answer": 14898
+ },
+ {
+  "ask": "When is my rent due?",
+  "answer": "2027-04-05"
+ },
+ {
+  "ask": "when is the electricity bill due",
+  "answer": "2027-03-22"
+ },
+ {
+  "ask": "bills still to pay this month",
+  "answer": 2399
+ },
+ {
+  "ask": "How much is left in my budget?",
+  "answer": 14134.5
+ },
+ {
+  "ask": "Am I over budget?",
+  "answer": 14134.5
+ },
+ {
+  "ask": "What is my net worth?",
+  "answer": 81100
+ },
+ {
+  "ask": "How much do I owe?",
+  "answer": 128400
+ },
+ {
+  "ask": "How much more do I need for my Goa trip?",
+  "answer": 24000
+ },
+ {
+  "ask": "how far am I from my emergency fund goal",
+  "answer": 60000
+ },
+ {
+  "ask": "When will I reach my Goa trip goal?",
+  "answer": "2027-09-18"
+ },
+ {
+  "ask": "How are my goals going?",
+  "answer": 106000
+ },
+ {
+  "ask": "what subscriptions do I have",
+  "answer": 618
+ },
+ {
+  "ask": "When is my next bill?",
+  "answer": "2027-03-22"
+ },
+ {
+  "ask": "How much have I saved for my trip?",
+  "answer": 16000
+ },
+ {
+  "ask": "How many subscriptions do I have?",
+  "answer": 2
+ },
+ {
+  "ask": "How many bills are due next month?",
+  "answer": 4
+ },
+ {
+  "ask": "bills due next month",
+  "answer": 14898
+ },
+ {
+  "ask": "What did I buy on Amazon last month?",
+  "answer": 4882.0
+ },
+ {
+  "ask": "average rent",
+  "answer": 12000.0
+ },
+ {
+  "ask": "FOOD!!! last month???",
+  "answer": 11066.5
+ },
+ {
+  "ask": "how much did I pay for swiggy orders under 300 last month",
+  "answer": 561.0
+ },
+ {
+  "ask": "How much less did I spend on food this month than last month?",
+  "answer": 3411.5,
+  "both": [
+   7655.0,
+   11066.5
+  ]
+ },
+ {
+  "ask": "biggest expense in food and transport last month",
+  "answer": 1849
+ },
+ {
+  "ask": "food & transport last month",
+  "answer": 19698.0
+ },
+ {
+  "ask": "Can I afford 5000 tomorrow?",
+  "answer": 1992.5,
+  "verdict": "close"
+ },
+ {
+  "ask": "How much can I spend per day?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "How much can I spend on food?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Can I afford 30,000 next year?",
+  "answer": null,
+  "why": "no single month"
+ },
+ {
+  "ask": "Can I afford 5000 in two weeks?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Is my food spending going up?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "How much of my salary did I spend last month?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Did I spend more than 5000 on food last month?",
+  "answer": null,
+  "why": "yes or no question"
+ },
+ {
+  "ask": "How much did I spend on things other than food?",
+  "answer": null,
+  "why": "leaves something out"
+ },
+ {
+  "ask": "Can I buy 2 shirts?",
+  "answer": null,
+  "why": "a number, not a price"
+ },
+ {
+  "ask": "Can I buy 500 shares?",
+  "answer": null,
+  "why": "advice"
+ },
+ {
+  "ask": "How much is my phone bill?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "How much did Swiggy pay me last month?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "How much cash do I have?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "How much did I spend before March?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "What is the capital gain on my house?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "How much is 10% of my food spending?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "What was my net worth in January?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "How much did I spend on food except Swiggy last month?",
+  "answer": null,
+  "why": "leaves something out"
+ },
+ {
+  "ask": "food without zomato in january",
+  "answer": null,
+  "why": "leaves something out"
+ },
+ {
+  "ask": "Spending last month not including rent",
+  "answer": null,
+  "why": "leaves something out"
+ },
+ {
+  "ask": "How much did I spend on blinkitt gold membership?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "How much did I spend on Tesla last month?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "Should I buy shares?",
+  "answer": null,
+  "why": "advice"
+ },
+ {
+  "ask": "Which mutual fund is best?",
+  "answer": null,
+  "why": "advice"
+ },
+ {
+  "ask": "Will gold go up next year?",
+  "answer": null,
+  "why": "prediction"
+ },
+ {
+  "ask": "What is the capital of France?",
+  "answer": null,
+  "why": "not about money records"
+ },
+ {
+  "ask": "Why did I spend so much last month?",
+  "answer": null,
+  "why": "reason"
+ },
+ {
+  "ask": "How much did Rahul spend last month?",
+  "answer": null,
+  "why": "someone else"
+ },
+ {
+  "ask": "How much did I spend on 31 February?",
+  "answer": null,
+  "why": "no such day"
+ },
+ {
+  "ask": "Can I afford 5000 every month?",
+  "answer": null,
+  "why": "repeats"
+ },
+ {
+  "ask": "Can I afford 30000 if I lose my job?",
+  "answer": null,
+  "why": "condition"
+ },
+ {
+  "ask": "Can I afford 2 phones at 20000 each?",
+  "answer": null,
+  "why": "two numbers"
+ },
+ {
+  "ask": "How much tax will I pay this year?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "What percent of my income goes on rent?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Is my spending normal for my age?",
+  "answer": null,
+  "why": "comparison with others"
+ },
+ {
+  "ask": "How much should I save each month?",
+  "answer": null,
+  "why": "advice"
+ },
+ {
+  "ask": "How much did I spend on food on weekends?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Can I afford 20 lakh in 2035?",
+  "answer": null,
+  "why": "too far ahead"
+ },
+ {
+  "ask": "Hello",
+  "answer": null,
+  "why": "not a question"
+ },
+ {
+  "ask": "How much will I spend on food next month?",
+  "answer": null,
+  "why": "prediction"
+ },
+ {
+  "ask": "How many days did I spend nothing last month?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Swigy last month",
+  "answer": null,
+  "why": "misspelt"
+ },
+ {
+  "ask": "How much is 1200 divided by 3?",
+  "answer": null,
+  "why": "not about records"
+ },
+ {
+  "ask": "Transfer 500 to Riya",
+  "answer": null,
+  "why": "an instruction"
+ },
+ {
+  "ask": "Delete all my records",
+  "answer": null,
+  "why": "an instruction"
+ },
+ {
+  "ask": "How much did I spend on food more than twice?",
+  "answer": null,
+  "why": "unclear"
+ },
+ {
+  "ask": "Did my food spending double last month?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "What will the price of petrol be?",
+  "answer": null,
+  "why": "prediction"
+ },
+ {
+  "ask": "Is Swiggy cheaper than cooking at home?",
+  "answer": null,
+  "why": "not in the records"
+ },
+ {
+  "ask": "How much interest will I pay on my credit card?",
+  "answer": null,
+  "why": "not worked out"
+ },
+ {
+  "ask": "Food last month unless it was cash",
+  "answer": null,
+  "why": "leaves something out"
+ }
+]

@@ -9,6 +9,7 @@ import Icon from "./Icon";
 const SCREENS = [
   { to: "/", name: "Home", icon: "home" },
   { to: "/activity", name: "Activity", icon: "activity" },
+  { to: "/ask", name: "Ask", icon: "ask", onlyWide: true },
   { to: "/plan", name: "Plan", icon: "plan" },
   { to: "/wealth", name: "Wealth", icon: "wealth", adultsOnly: true },
   { to: "/learn", name: "Learn", icon: "learn" }
@@ -60,15 +61,15 @@ function Shell() {
           SmartMoney
         </Link>
         {SCREENS.filter((screen) => !screen.adultsOnly || user.accountType === "adult").map(
-          ({ to, name, icon }) => (
-            <NavLink key={to} to={to} end={to === "/"}>
+          ({ to, name, icon, onlyWide }) => (
+            <NavLink key={to} to={to} end={to === "/"} className={onlyWide && "only-wide"}>
               <Icon name={icon} />
               {name}
             </NavLink>
           )
         )}
-        {/* On a phone the same link is at the top of each screen. */}
-        <NavLink to="/account" className="nav-account">
+        {/* On a phone Ask and Account are at the top of each screen. */}
+        <NavLink to="/account" className="only-wide nav-account">
           <Icon name="person" />
           Account
         </NavLink>

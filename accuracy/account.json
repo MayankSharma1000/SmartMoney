@@ -1,0 +1,3339 @@
+{
+ "today": "2027-03-18",
+ "monthlyIncome": 60000,
+ "budget": 45000,
+ "bills": [
+  {
+   "title": "Rent",
+   "category": "Rent",
+   "amount": 12000,
+   "nextDueDate": "2027-04-05"
+  },
+  {
+   "title": "Electricity",
+   "category": "Utilities",
+   "amount": 1500,
+   "nextDueDate": "2027-03-22"
+  },
+  {
+   "title": "Internet",
+   "category": "Internet",
+   "amount": 899,
+   "nextDueDate": "2027-03-25"
+  },
+  {
+   "title": "Netflix",
+   "category": "Subscription",
+   "amount": 499,
+   "nextDueDate": "2027-04-10"
+  }
+ ],
+ "goals": [
+  {
+   "title": "Goa trip",
+   "category": "Travel",
+   "targetAmount": 40000,
+   "currentAmount": 16000,
+   "plan": 4000
+  },
+  {
+   "title": "Emergency fund",
+   "category": "Emergency Fund",
+   "targetAmount": 150000,
+   "currentAmount": 90000,
+   "plan": 5000
+  }
+ ],
+ "holdings": [
+  {
+   "name": "Savings account",
+   "type": "Bank account",
+   "investedAmount": 52000,
+   "currentValue": 52000
+  },
+  {
+   "name": "Index fund",
+   "type": "Mutual Fund",
+   "investedAmount": 45000,
+   "currentValue": 51500
+  }
+ ],
+ "debts": [
+  {
+   "name": "Credit card",
+   "type": "Credit card",
+   "balance": 8400
+  },
+  {
+   "name": "College loan",
+   "type": "Education loan",
+   "balance": 120000
+  }
+ ],
+ "transactions": [
+  {
+   "date": "2026-09-01",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 75,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-01",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 809,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-09-01",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2026-09-01",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 452,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-01",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 262,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-02",
+   "kind": "expense",
+   "title": "DMart Andheri",
+   "category": "Food",
+   "amount": 1889,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-03",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 116,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-03",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 644,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-03",
+   "kind": "expense",
+   "title": "Kurta for Diwali",
+   "category": "Shopping",
+   "amount": 1485,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-03",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 157,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-04",
+   "kind": "expense",
+   "title": "Myntra",
+   "category": "Shopping",
+   "amount": 1523,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-09-04",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 417,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-05",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 569,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-09-05",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 383,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-06",
+   "kind": "expense",
+   "title": "Cafe Coffee Day",
+   "category": "Food",
+   "amount": 287,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "expense",
+   "title": "Bowling",
+   "category": "Entertainment",
+   "amount": 1131.5,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "expense",
+   "title": "Decathlon",
+   "category": "Shopping",
+   "amount": 1386,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "expense",
+   "title": "Hotel Mysore",
+   "category": "Travel",
+   "amount": 4645.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 52,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "expense",
+   "title": "Vegetables",
+   "category": "Food",
+   "amount": 268,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-07",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 282,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-09",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 25,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-09-09",
+   "kind": "expense",
+   "title": "PVR Phoenix",
+   "category": "Entertainment",
+   "amount": 859.5,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-10",
+   "kind": "expense",
+   "title": "Gym",
+   "category": "Health",
+   "amount": 1200,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-09-10",
+   "kind": "expense",
+   "title": "PVR Phoenix",
+   "category": "Entertainment",
+   "amount": 878,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-11",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 658,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-12",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 61,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-09-12",
+   "kind": "expense",
+   "title": "Courier",
+   "category": "Other",
+   "amount": 99,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-12",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-12",
+   "kind": "expense",
+   "title": "Paani puri",
+   "category": "Food",
+   "amount": 36.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-12",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 371,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-13",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 319,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-14",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 49.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-15",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 349,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-09-16",
+   "kind": "expense",
+   "title": "DMart Andheri",
+   "category": "Food",
+   "amount": 1303,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-17",
+   "kind": "expense",
+   "title": "IndiGo",
+   "category": "Travel",
+   "amount": 6238.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-17",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 360,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-18",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 21,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-09-19",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 72,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-19",
+   "kind": "expense",
+   "title": "Myntra",
+   "category": "Shopping",
+   "amount": 838,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-21",
+   "kind": "expense",
+   "title": "Decathlon",
+   "category": "Shopping",
+   "amount": 2311,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-22",
+   "kind": "expense",
+   "title": "Electricity",
+   "category": "Bills",
+   "amount": 1620,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-09-22",
+   "kind": "expense",
+   "title": "Namma Yatri",
+   "category": "Transport",
+   "amount": 115,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-09-22",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 139,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-24",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 1029,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-24",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 68,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-24",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 707,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-25",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 43,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-09-25",
+   "kind": "expense",
+   "title": "Internet",
+   "category": "Bills",
+   "amount": 899,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-09-25",
+   "kind": "expense",
+   "title": "Kindle book",
+   "category": "Education",
+   "amount": 360,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-25",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 355,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-26",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 59.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-26",
+   "kind": "expense",
+   "title": "Society event",
+   "category": "Other",
+   "amount": 534,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 55,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 574,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-09-28",
+   "kind": "expense",
+   "title": "Rapido",
+   "category": "Transport",
+   "amount": 90,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 122,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 1640,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 2102,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1339,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-03",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 988,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-10-05",
+   "kind": "expense",
+   "title": "Donation",
+   "category": "Other",
+   "amount": 285,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-05",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-10-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-10-05",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 360,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 1966,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 1149,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Namma Yatri",
+   "category": "Transport",
+   "amount": 193,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 66,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 384,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 456,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-06",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 512,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-07",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 55,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-07",
+   "kind": "expense",
+   "title": "DMart Andheri",
+   "category": "Food",
+   "amount": 1210,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-07",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 58,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-07",
+   "kind": "expense",
+   "title": "Paani puri",
+   "category": "Food",
+   "amount": 68,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-10-08",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-10-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-09",
+   "kind": "expense",
+   "title": "Cafe Coffee Day",
+   "category": "Food",
+   "amount": 184,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-09",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 720,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-09",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 293,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-10",
+   "kind": "expense",
+   "title": "AWS certification",
+   "category": "Education",
+   "amount": 3500,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-10-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-10-11",
+   "kind": "expense",
+   "title": "Birthday cake",
+   "category": "Food",
+   "amount": 725.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-12",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 239,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-12",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 737,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 754,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-13",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1609,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "income",
+   "title": "Freelance logo work",
+   "category": "Freelance",
+   "amount": 7500,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-14",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 277,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-15",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 709,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-15",
+   "kind": "expense",
+   "title": "Donation",
+   "category": "Other",
+   "amount": 842,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-15",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-18",
+   "kind": "expense",
+   "title": "Westside",
+   "category": "Shopping",
+   "amount": 1038,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-19",
+   "kind": "expense",
+   "title": "BookMyShow",
+   "category": "Entertainment",
+   "amount": 837,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-19",
+   "kind": "expense",
+   "title": "DMart Andheri",
+   "category": "Food",
+   "amount": 1980,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-21",
+   "kind": "expense",
+   "title": "Dr Mehta",
+   "category": "Health",
+   "amount": 660.5,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-22",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 89,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-22",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 93,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-22",
+   "kind": "expense",
+   "title": "Electricity",
+   "category": "Bills",
+   "amount": 1540,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 959,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "expense",
+   "title": "BookMyShow",
+   "category": "Entertainment",
+   "amount": 796,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "expense",
+   "title": "Books",
+   "category": "Education",
+   "amount": 576,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "expense",
+   "title": "Haircut",
+   "category": "Other",
+   "amount": 394,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-23",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 296,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-24",
+   "kind": "expense",
+   "title": "Birthday cake",
+   "category": "Food",
+   "amount": 784,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-24",
+   "kind": "expense",
+   "title": "Dr Mehta",
+   "category": "Health",
+   "amount": 869,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-24",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 210,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-24",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 657,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-25",
+   "kind": "expense",
+   "title": "Internet",
+   "category": "Bills",
+   "amount": 899,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-10-25",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 66,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-10-27",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 278,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-27",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 157,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-28",
+   "kind": "expense",
+   "title": "IndiGo",
+   "category": "Travel",
+   "amount": 5088,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-10-28",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 504,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-10-28",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 597,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2026-11-01",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 191,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "expense",
+   "title": "Blinkit",
+   "category": "Food",
+   "amount": 337,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 588,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-03",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 221,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-04",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 627,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-11-06",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 955,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-06",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 349,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "expense",
+   "title": "Board games evening",
+   "category": "Entertainment",
+   "amount": 211.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1347,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 1454,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 79,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 571,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-07",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 509,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-08",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 496,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-08",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 157,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 79,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-11-11",
+   "kind": "expense",
+   "title": "PVR Phoenix",
+   "category": "Entertainment",
+   "amount": 723,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-12",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1604,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 938,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "expense",
+   "title": "Decathlon",
+   "category": "Shopping",
+   "amount": 2217,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 249,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-13",
+   "kind": "expense",
+   "title": "Vegetables",
+   "category": "Food",
+   "amount": 290,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-14",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 507,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-15",
+   "kind": "expense",
+   "title": "Kindle book",
+   "category": "Education",
+   "amount": 279.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-15",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 354,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-16",
+   "kind": "expense",
+   "title": "Concert",
+   "category": "Entertainment",
+   "amount": 1732,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-16",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 333,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-17",
+   "kind": "expense",
+   "title": "DMart Andheri",
+   "category": "Food",
+   "amount": 1087,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 331,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-18",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 275,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "income",
+   "title": "Amazon refund",
+   "category": "Refund",
+   "amount": 1299,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 64,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 139,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 665,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "expense",
+   "title": "Rapido",
+   "category": "Transport",
+   "amount": 125,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-19",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 558,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-20",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 52.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-20",
+   "kind": "expense",
+   "title": "SWIGGY*ORDER 88213",
+   "category": "Food",
+   "amount": 246,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "expense",
+   "title": "Electricity",
+   "category": "Bills",
+   "amount": 1380,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-11-22",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 588,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 137,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 871.5,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1435,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "expense",
+   "title": "Medicines",
+   "category": "Health",
+   "amount": 305,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 99,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-23",
+   "kind": "expense",
+   "title": "Thyrocare",
+   "category": "Health",
+   "amount": 1033,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 32,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "expense",
+   "title": "Internet",
+   "category": "Bills",
+   "amount": 899,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-11-25",
+   "kind": "expense",
+   "title": "Vegetables",
+   "category": "Food",
+   "amount": 142,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-11-26",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 2727,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 1608,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 23,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 725,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-27",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 236,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 3043,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-11-28",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 134,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 2819,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 886,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 853,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-03",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 899,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "expense",
+   "title": "Apollo Pharmacy",
+   "category": "Health",
+   "amount": 284,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 110,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "expense",
+   "title": "Lunch at office",
+   "category": "Food",
+   "amount": 207,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-12-05",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 248,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 43,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 63,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 65,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "expense",
+   "title": "Movie tickets",
+   "category": "Entertainment",
+   "amount": 658,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-06",
+   "kind": "expense",
+   "title": "Rapido",
+   "category": "Transport",
+   "amount": 66,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 61,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 146,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-07",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 270,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "expense",
+   "title": "SWIGGY*ORDER 88213",
+   "category": "Food",
+   "amount": 383,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-09",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 238,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-12-10",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 472,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 784,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-11",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 782,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "expense",
+   "title": "PVR Phoenix",
+   "category": "Entertainment",
+   "amount": 932,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-12",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 382,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 2084.5,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 1120,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-13",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1426,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "expense",
+   "title": "Blinkit",
+   "category": "Food",
+   "amount": 638,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "expense",
+   "title": "DMart Andheri",
+   "category": "Food",
+   "amount": 930,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "income",
+   "title": "Freelance logo work",
+   "category": "Freelance",
+   "amount": 4200,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "expense",
+   "title": "Laundry",
+   "category": "Other",
+   "amount": 221,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-14",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 178,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 584,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "expense",
+   "title": "Birthday cake",
+   "category": "Food",
+   "amount": 596,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "expense",
+   "title": "Metro card",
+   "category": "Transport",
+   "amount": 355.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-16",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 364,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1508,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 140,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "expense",
+   "title": "Thyrocare",
+   "category": "Health",
+   "amount": 1120,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-17",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 651,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "expense",
+   "title": "Flipkart",
+   "category": "Shopping",
+   "amount": 1859,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "expense",
+   "title": "Haircut",
+   "category": "Other",
+   "amount": 326,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "expense",
+   "title": "Miniso",
+   "category": "Shopping",
+   "amount": 339.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-18",
+   "kind": "expense",
+   "title": "Phone case",
+   "category": "Shopping",
+   "amount": 362,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 449,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-19",
+   "kind": "expense",
+   "title": "Eye checkup",
+   "category": "Health",
+   "amount": 352,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-20",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 1410,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 155,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "expense",
+   "title": "Electricity",
+   "category": "Bills",
+   "amount": 1290,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 1298,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 1874,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 653,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "expense",
+   "title": "Gym",
+   "category": "Health",
+   "amount": 1200,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 379,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "income",
+   "title": "Gift from uncle",
+   "category": "Gift",
+   "amount": 2000,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "expense",
+   "title": "Internet",
+   "category": "Bills",
+   "amount": 899,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 1275,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 254,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 34.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 996.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "expense",
+   "title": "SWIGGY*ORDER 88213",
+   "category": "Food",
+   "amount": 230,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 78,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 677,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "expense",
+   "title": "Passport photo",
+   "category": "Other",
+   "amount": 96,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-04",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 57,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 452,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 328,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "expense",
+   "title": "Birthday cake",
+   "category": "Food",
+   "amount": 888,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1265,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 78,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 592,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "expense",
+   "title": "Udemy course",
+   "category": "Education",
+   "amount": 500,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 241,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 371,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "expense",
+   "title": "Udemy course",
+   "category": "Education",
+   "amount": 589.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 642,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "expense",
+   "title": "Medicines",
+   "category": "Health",
+   "amount": 642,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "expense",
+   "title": "redBus",
+   "category": "Travel",
+   "amount": 988,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "expense",
+   "title": "redBus",
+   "category": "Travel",
+   "amount": 1275,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 52,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "expense",
+   "title": "Hotel Mysore",
+   "category": "Travel",
+   "amount": 4073,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "expense",
+   "title": "PVR Phoenix",
+   "category": "Entertainment",
+   "amount": 850.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-14",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 327,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-15",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 151,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-15",
+   "kind": "expense",
+   "title": "Westside",
+   "category": "Shopping",
+   "amount": 2217,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-16",
+   "kind": "expense",
+   "title": "Passport photo",
+   "category": "Other",
+   "amount": 78,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-17",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 422,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-17",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 468,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 795,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-01-18",
+   "kind": "expense",
+   "title": "Medicines",
+   "category": "Health",
+   "amount": 566,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-19",
+   "kind": "income",
+   "title": "Amazon refund",
+   "category": "Refund",
+   "amount": 649,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-19",
+   "kind": "expense",
+   "title": "Rapido",
+   "category": "Transport",
+   "amount": 82,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-19",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 269,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1482,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "expense",
+   "title": "Lunch at office",
+   "category": "Food",
+   "amount": 144,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "expense",
+   "title": "Namma Yatri",
+   "category": "Transport",
+   "amount": 199,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 553,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-21",
+   "kind": "expense",
+   "title": "Donation",
+   "category": "Other",
+   "amount": 922,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-01-22",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 22,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-22",
+   "kind": "expense",
+   "title": "Electricity",
+   "category": "Bills",
+   "amount": 1310,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-01-22",
+   "kind": "expense",
+   "title": "IndiGo",
+   "category": "Travel",
+   "amount": 4972,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-01-23",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 969,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-01-24",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 745,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-24",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 597,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-25",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 2754,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-01-25",
+   "kind": "expense",
+   "title": "Internet",
+   "category": "Bills",
+   "amount": 899,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-01-26",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 246,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-26",
+   "kind": "expense",
+   "title": "Society event",
+   "category": "Other",
+   "amount": 351,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-27",
+   "kind": "expense",
+   "title": "Haircut",
+   "category": "Other",
+   "amount": 371,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-27",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 142.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-01-27",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 423,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-01-27",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 368,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 103,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 335,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "expense",
+   "title": "Rapido",
+   "category": "Transport",
+   "amount": 83,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-02-01",
+   "kind": "expense",
+   "title": "Haircut",
+   "category": "Other",
+   "amount": 324,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-01",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 661,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2027-02-02",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 752,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-03",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 1713,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-03",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 3169,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-03",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 599,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-04",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 1849,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-04",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 141,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-04",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 47,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-04",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 438,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-05",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1414,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-02-06",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1457,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-06",
+   "kind": "expense",
+   "title": "Miniso",
+   "category": "Shopping",
+   "amount": 570.5,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-02-06",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 270,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-07",
+   "kind": "expense",
+   "title": "AWS certification",
+   "category": "Education",
+   "amount": 3500,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-07",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 20,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-07",
+   "kind": "expense",
+   "title": "SWIGGY*ORDER 88213",
+   "category": "Food",
+   "amount": 371,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-08",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 1279,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-08",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 155,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-08",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 369,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-09",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 272,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-10",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 63,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-10",
+   "kind": "expense",
+   "title": "Cafe Coffee Day",
+   "category": "Food",
+   "amount": 370,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-02-10",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 475.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-10",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 467,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-02-12",
+   "kind": "expense",
+   "title": "Domino's Pizza",
+   "category": "Food",
+   "amount": 531,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-12",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 312,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-13",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 167,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-13",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 274,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-14",
+   "kind": "income",
+   "title": "Freelance logo work",
+   "category": "Freelance",
+   "amount": 9000,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-14",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 813,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-14",
+   "kind": "expense",
+   "title": "HP PETROL PUMP 5521",
+   "category": "Transport",
+   "amount": 1027.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 291,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 409,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-15",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 402,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-17",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 312,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-18",
+   "kind": "expense",
+   "title": "Decathlon",
+   "category": "Shopping",
+   "amount": 1776,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-18",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 681,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-19",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 1360,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-19",
+   "kind": "expense",
+   "title": "Vegetables",
+   "category": "Food",
+   "amount": 111,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-02-20",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 621,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-21",
+   "kind": "expense",
+   "title": "Paani puri",
+   "category": "Food",
+   "amount": 50,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-22",
+   "kind": "expense",
+   "title": "Blood test",
+   "category": "Health",
+   "amount": 1309,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-22",
+   "kind": "expense",
+   "title": "Electricity",
+   "category": "Bills",
+   "amount": 1450,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-02-22",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 304,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-23",
+   "kind": "expense",
+   "title": "Laundry",
+   "category": "Other",
+   "amount": 267,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-02-23",
+   "kind": "expense",
+   "title": "Nandini parlour",
+   "category": "Food",
+   "amount": 137,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-24",
+   "kind": "expense",
+   "title": "Dr Mehta",
+   "category": "Health",
+   "amount": 752,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-24",
+   "kind": "expense",
+   "title": "Miniso",
+   "category": "Shopping",
+   "amount": 692,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-24",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 47,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-25",
+   "kind": "expense",
+   "title": "Internet",
+   "category": "Bills",
+   "amount": 899,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-02-25",
+   "kind": "expense",
+   "title": "Vegetables",
+   "category": "Food",
+   "amount": 147,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-02-26",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 57,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-26",
+   "kind": "expense",
+   "title": "Paani puri",
+   "category": "Food",
+   "amount": 62.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-28",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 63,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-28",
+   "kind": "expense",
+   "title": "Birthday gift",
+   "category": "Shopping",
+   "amount": 767,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-02-28",
+   "kind": "expense",
+   "title": "Chai with Riya",
+   "category": "Food",
+   "amount": 49.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-01",
+   "kind": "income",
+   "title": "Salary",
+   "category": "Salary",
+   "amount": 60000,
+   "paymentMethod": "Net Banking"
+  },
+  {
+   "date": "2027-03-02",
+   "kind": "expense",
+   "title": "Natural Ice Cream",
+   "category": "Food",
+   "amount": 229,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-03",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 151,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-04",
+   "kind": "expense",
+   "title": "BookMyShow",
+   "category": "Entertainment",
+   "amount": 484,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-04",
+   "kind": "expense",
+   "title": "Cafe Coffee Day",
+   "category": "Food",
+   "amount": 329,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-04",
+   "kind": "expense",
+   "title": "FASTag top up",
+   "category": "Transport",
+   "amount": 500,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-04",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 456,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-05",
+   "kind": "expense",
+   "title": "Cafe Coffee Day",
+   "category": "Food",
+   "amount": 302,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-05",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 965,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-05",
+   "kind": "expense",
+   "title": "Rent",
+   "category": "Bills",
+   "amount": 12000,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-03-05",
+   "kind": "expense",
+   "title": "Sharma Sweets",
+   "category": "Food",
+   "amount": 251,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-06",
+   "kind": "expense",
+   "title": "Amazon",
+   "category": "Shopping",
+   "amount": 1647,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-07",
+   "kind": "expense",
+   "title": "Namma Yatri",
+   "category": "Transport",
+   "amount": 69,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-03-07",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 226,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-08",
+   "kind": "expense",
+   "title": "IRCTC",
+   "category": "Travel",
+   "amount": 904,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-08",
+   "kind": "expense",
+   "title": "Spotify",
+   "category": "Entertainment",
+   "amount": 119,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-08",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 342,
+   "paymentMethod": "Debit Card"
+  },
+  {
+   "date": "2027-03-08",
+   "kind": "expense",
+   "title": "Zomato",
+   "category": "Food",
+   "amount": 347,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-09",
+   "kind": "expense",
+   "title": "Blinkit",
+   "category": "Food",
+   "amount": 640,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-09",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 1195,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-09",
+   "kind": "expense",
+   "title": "Vegetables",
+   "category": "Food",
+   "amount": 231,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-10",
+   "kind": "expense",
+   "title": "Bike service",
+   "category": "Transport",
+   "amount": 1486,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-03-10",
+   "kind": "expense",
+   "title": "Netflix",
+   "category": "Entertainment",
+   "amount": 499,
+   "paymentMethod": "Auto Debit"
+  },
+  {
+   "date": "2027-03-10",
+   "kind": "expense",
+   "title": "Parking",
+   "category": "Transport",
+   "amount": 35,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-11",
+   "kind": "expense",
+   "title": "Birthday cake",
+   "category": "Food",
+   "amount": 690,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-11",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 66,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-11",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 365,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-12",
+   "kind": "expense",
+   "title": "Uber",
+   "category": "Transport",
+   "amount": 228,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-03-13",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 322,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-13",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 392,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Auto",
+   "category": "Transport",
+   "amount": 84,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Birthday cake",
+   "category": "Food",
+   "amount": 660,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Board games evening",
+   "category": "Entertainment",
+   "amount": 485.5,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Bowling",
+   "category": "Entertainment",
+   "amount": 539,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Milk",
+   "category": "Food",
+   "amount": 60,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Petrol",
+   "category": "Transport",
+   "amount": 1199,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-14",
+   "kind": "expense",
+   "title": "Rapido",
+   "category": "Transport",
+   "amount": 68,
+   "paymentMethod": "UPI"
+  },
+  {
+   "date": "2027-03-15",
+   "kind": "expense",
+   "title": "Third Wave Roasters",
+   "category": "Food",
+   "amount": 220,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-16",
+   "kind": "expense",
+   "title": "Board games evening",
+   "category": "Entertainment",
+   "amount": 390,
+   "paymentMethod": "Credit Card"
+  },
+  {
+   "date": "2027-03-16",
+   "kind": "expense",
+   "title": "Groceries",
+   "category": "Food",
+   "amount": 1027,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-03-16",
+   "kind": "expense",
+   "title": "Swiggy",
+   "category": "Food",
+   "amount": 356,
+   "paymentMethod": "Cash"
+  },
+  {
+   "date": "2027-03-18",
+   "kind": "expense",
+   "title": "Ola cab",
+   "category": "Transport",
+   "amount": 307,
+   "paymentMethod": "UPI"
+  }
+ ]
+}

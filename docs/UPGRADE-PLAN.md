@@ -176,6 +176,8 @@ Each phase is its own pull request and leaves the app working.
 
 **Done when:** a published test set of at least 200 questions and 300 transactions shows every answered question is numerically exact, and reports how often the app says "I don't know". We can run a chatbot on the same set for a fair comparison.
 
+**Built 29 December 2026.** On 251 questions about 408 records: 199 answered exactly, none wrongly, and "I don't know" to 52, where 51 have no answer the app could give. [The set, the results and their limits](../accuracy/README.md) are published. No chatbot has been run on it yet, so we do not claim to beat one.
+
 ### Phase 6: Launch
 - Deploy on Vercel with both demos working from the first screen and a GitHub link for recruiters.
 - CI runs lint, tests, build and the accuracy set in parallel.

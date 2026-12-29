@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 
 import { api } from "../api";
+import Ahead from "../components/Ahead";
+import Alerts from "../components/Alerts";
 import BigNumber from "../components/BigNumber";
 import Dialog from "../components/Dialog";
 import { AmountField, Problem } from "../components/Form";
@@ -129,6 +131,7 @@ function SafeToSpend({ home }) {
             ))}
         </dl>
       </div>
+      <Ahead forecast={home.forecast} />
       {open && <SafeSum home={home} onClose={() => setOpen(false)} />}
     </>
   );
@@ -186,6 +189,7 @@ function HomeAdult({ title, home }) {
       layout="home"
     >
       <QuickAdd />
+      <Alerts alerts={home.alerts} />
       <section>
         <h2>Bills coming up</h2>
         {home.bills.length ? (
@@ -205,7 +209,7 @@ function HomeAdult({ title, home }) {
         )}
       </section>
       <Changes changes={home.changes} />
-      {wide && <Latest />}
+      {wide && !home.alerts.length && <Latest />}
       <QuickQuestion who="adult" today={home.today} />
     </Page>
   );
