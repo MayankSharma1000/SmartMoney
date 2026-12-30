@@ -7,7 +7,6 @@
 | `server/queries` | SQL, one file per table |
 | `server/db` | The connection and the migrations |
 | `server/ask` | Turns a typed question into something to look up |
-| `server/analytics` | Health score and insights |
 | `server/import` | The one-time import from MongoDB |
 
 ## Logins

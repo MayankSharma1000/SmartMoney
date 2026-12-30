@@ -42,7 +42,7 @@ describe("Totals", () => {
 
     const data = await summary(api);
     expect(data.totalExpenses).toBe(0.3);
-    expect(data.categoryChart).toEqual([{ category: "Food", amount: 0.3 }]);
+    expect(data.categories).toEqual([{ category: "Food", amount: 0.3 }]);
   });
 
   test("a new expense without a date lands on today in the user's own timezone", async () => {
@@ -79,7 +79,7 @@ describe("Recurring bills", () => {
 
     const data = await summary(api);
     expect(data.totalExpenses).toBe(100);
-    expect(data.recentTransactions[0].title).toBe("Rent");
+    expect(data.categories).toEqual([{ category: "Bills", amount: 100 }]);
 
     const bill = await RecurringExpense.findOne();
     expect(bill.nextDueDate > day(0)).toBe(true);
@@ -136,9 +136,8 @@ describe("Health score and savings rate", () => {
 
     // Nothing spent this month yet, but a typical month is 800 of 1000.
     const data = await summary(api);
-    expect(data.typicalMonthlySpend).toBe(800);
     expect(data.savingsRate).toBe(20);
-    expect(data.financialHealthScore).toBeLessThan(50);
+    expect(data.healthScore).toBeLessThan(50);
   });
 
   test("one expensive month does not change what is usual, but does lower the score", async () => {
@@ -152,7 +151,7 @@ describe("Health score and savings rate", () => {
 
     expect(before.savingsRate).toBe(70);
     expect(after.savingsRate).toBe(70);
-    expect(after.financialHealthScore).toBeLessThan(before.financialHealthScore);
+    expect(after.healthScore).toBeLessThan(before.healthScore);
   });
 
   test("say there is not enough data instead of guessing", async () => {
@@ -161,8 +160,7 @@ describe("Health score and savings rate", () => {
 
     const data = await summary(api);
     expect(data.savingsRate).toBeNull();
-    expect(data.financialHealthLabel).toBe("Not enough data");
-    expect(data.financialHealthScore).toBe(0);
+    expect(data.healthScore).toBeNull();
   });
 
   test("spending more than you earn gives a negative savings rate", async () => {

@@ -1,221 +1,46 @@
 import ExcelJS from "exceljs";
 
-import {
-  safeArray,
-  getSummaryRows,
-  safeNumber,
-  formatDate,
-} from "./reportHelpers";
+import { formatDate } from "./formatDate";
 
-export const exportExcelReport = async ({
-  currency = "INR",
-  dashboardData = {},
-  budgetStats = {},
-  transactions = [],
-  insights = [],
-}) => {
-  try {
-    const records = safeArray(transactions);
-    const safeInsights = safeArray(insights);
+const TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-    const workbook = new ExcelJS.Workbook();
+/* `columns` are `[title, width]`. The first row is bold and stays in view. */
+const addSheet = (workbook, name, columns, rows) => {
+  const sheet = workbook.addWorksheet(name);
+  sheet.columns = columns.map(([header, width]) => ({ header, width }));
+  sheet.addRows(rows);
 
-    workbook.creator = "SmartMoney";
-    workbook.created = new Date();
+  const heading = sheet.getRow(1);
+  heading.font = { bold: true };
+  heading.alignment = { vertical: "middle" };
+  sheet.views = [{ state: "frozen", ySplit: 1 }];
+};
 
-    /* =====================================
-       SUMMARY SHEET
-    ===================================== */
+const save = (blob, name) => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(link.href);
+};
 
-    const summarySheet =
-      workbook.addWorksheet("Summary");
+export const exportExcelReport = async ({ currency, summary, insights, transactions }) => {
+  const workbook = new ExcelJS.Workbook();
+  workbook.creator = "SmartMoney";
+  workbook.created = new Date();
 
-    summarySheet.columns = [
-      {
-        header: "Metric",
-        key: "metric",
-        width: 28,
-      },
-      {
-        header: "Value",
-        key: "value",
-        width: 24,
-      },
-    ];
+  addSheet(workbook, "Summary", [["Metric", 28], ["Value", 24]], [["Currency", currency], ...summary]);
+  addSheet(
+    workbook,
+    "Money in and out",
+    [["Title", 24], ["In or out", 12], ["Category", 20], ["Amount", 16], ["Date", 18], ["Payment", 20], ["Note", 35]],
+    transactions.map(({ title, kind, category, amount, date, paymentMethod, note }) => [
+      title, kind === "income" ? "In" : "Out", category, amount, formatDate(date), paymentMethod, note
+    ])
+  );
+  addSheet(workbook, "Insights", [["No.", 10], ["Insight", 80]], insights.map((insight, i) => [i + 1, insight]));
 
-    summarySheet.addRows(
-      [
-        ["Currency", currency],
-        ...getSummaryRows({ dashboardData, budgetStats }),
-      ].map(([metric, value]) => ({ metric, value }))
-    );
-
-    /* =====================================
-       MONEY IN AND OUT SHEET
-    ===================================== */
-
-    const recordsSheet =
-      workbook.addWorksheet("Money in and out");
-
-    recordsSheet.columns = [
-      {
-        header: "Title",
-        key: "title",
-        width: 24,
-      },
-      {
-        header: "In or out",
-        key: "kind",
-        width: 12,
-      },
-      {
-        header: "Category",
-        key: "category",
-        width: 20,
-      },
-      {
-        header: "Amount",
-        key: "amount",
-        width: 16,
-      },
-      {
-        header: "Date",
-        key: "date",
-        width: 18,
-      },
-      {
-        header: "Payment",
-        key: "payment",
-        width: 20,
-      },
-      {
-        header: "Note",
-        key: "note",
-        width: 35,
-      },
-    ];
-
-    records.forEach((record) => {
-      recordsSheet.addRow({
-        title:
-          record?.title || "Untitled",
-        kind:
-          record?.kind === "income" ? "In" : "Out",
-        category:
-          record?.category ||
-          "Uncategorized",
-        amount: safeNumber(
-          record?.amount
-        ),
-        date: formatDate(
-          record?.date
-        ),
-        payment:
-          record?.paymentMethod ||
-          "N/A",
-        note:
-          record?.note || "",
-      });
-    });
-
-    /* =====================================
-       INSIGHTS SHEET
-    ===================================== */
-
-    const insightsSheet =
-      workbook.addWorksheet("Insights");
-
-    insightsSheet.columns = [
-      {
-        header: "No.",
-        key: "number",
-        width: 10,
-      },
-      {
-        header: "Insight",
-        key: "insight",
-        width: 80,
-      },
-    ];
-
-    safeInsights.forEach(
-      (item, index) => {
-        insightsSheet.addRow({
-          number: index + 1,
-          insight:
-            typeof item === "string"
-              ? item
-              : JSON.stringify(item),
-        });
-      }
-    );
-
-    /* =====================================
-       BASIC WORKSHEET FORMATTING
-    ===================================== */
-
-    [
-      summarySheet,
-      recordsSheet,
-      insightsSheet,
-    ].forEach((sheet) => {
-      const headerRow = sheet.getRow(1);
-
-      headerRow.font = {
-        bold: true,
-      };
-
-      headerRow.alignment = {
-        vertical: "middle",
-      };
-
-      sheet.views = [
-        {
-          state: "frozen",
-          ySplit: 1,
-        },
-      ];
-    });
-
-    /* =====================================
-       GENERATE & DOWNLOAD FILE
-    ===================================== */
-
-    const buffer =
-      await workbook.xlsx.writeBuffer();
-
-    const blob = new Blob(
-      [buffer],
-      {
-        type:
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      }
-    );
-
-    const url =
-      URL.createObjectURL(blob);
-
-    const link =
-      document.createElement("a");
-
-    link.href = url;
-
-    link.download =
-      "smartmoney-financial-report.xlsx";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    document.body.removeChild(link);
-
-    URL.revokeObjectURL(url);
-  } catch (error) {
-    console.error(
-      "Failed to export Excel report:",
-      error
-    );
-
-    throw error;
-  }
+  save(new Blob([await workbook.xlsx.writeBuffer()], { type: TYPE }), "smartmoney-financial-report.xlsx");
 };

@@ -25,5 +25,3 @@ export function formatCurrency(value = 0, currency = "INR") {
     maximumFractionDigits: digits,
   }).format(amount);
 }
-
-export default formatCurrency;

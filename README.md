@@ -18,6 +18,7 @@ Know what you can spend, and save for what you want. For ages 12 and up.
 - **Worth a look:** double payments, price rises, unusual amounts and monthly payments you may have forgotten.
 - **Activity:** search, edit and undo, or change many categories at once.
 - **Wealth:** what you own, what you owe, and your net worth by month.
+- **Clear your debts:** adults move a slider for what they can pay each month and see when they will be free of debt, what the interest costs, which debt to clear first, and where to find money to finish sooner.
 - **Learn:** short lessons with quizzes, different for teens and adults. Every rule links to its source.
 - **Grow:** a calculator that counts rising prices, and ways to save and invest side by side. Teens can practise with pretend money.
 - **Protect:** a scam checker, steps after a fraud, and a next-step plan for your income.

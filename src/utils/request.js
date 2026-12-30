@@ -6,8 +6,8 @@
  * they are tried three times. Anything else is tried once, because the first try
  * may have worked, unless the caller says it is safe with `repeat`.
  */
-export const REPEAT_LIMITS = [5000, 10000, 20000];
-export const ONCE_LIMITS = [30000];
+const REPEAT_LIMITS = [5000, 10000, 20000];
+const ONCE_LIMITS = [30000];
 
 /* The server is starting, or was too busy to answer. */
 const TRY_AGAIN = [502, 503, 504];

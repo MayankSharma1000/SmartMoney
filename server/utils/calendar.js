@@ -49,4 +49,4 @@ const setToday = (req, res, next) => {
   next();
 };
 
-module.exports = { todayIn, startOfMonth, addMonths, addDays, daysBetween, setToday };
+module.exports = { startOfMonth, addMonths, addDays, daysBetween, setToday };

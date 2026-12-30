@@ -1,6 +1,5 @@
 import { api } from "../api";
-import { calculateBudgetStats } from "./calculateBudgetStats";
-import { generateInsights } from "./generateInsights";
+import { insightsOf, summaryRows } from "./reportSummary";
 
 const FORMATS = {
   pdf: () => import("./exportPDFReport").then((file) => file.exportPDFReport),
@@ -17,9 +16,8 @@ export const downloadReport = async (format, currency) => {
 
   await make({
     currency,
-    dashboardData: summary,
-    budgetStats: calculateBudgetStats(summary.monthlyBudget, summary.totalExpenses),
-    insights: generateInsights(summary),
+    summary: summaryRows(summary),
+    insights: insightsOf(summary),
     transactions: records.transactions
   });
 };
