@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { api } from "../api";
 import { Problem } from "../components/Form";
 import Jar from "../components/Jar";
 import PiggyBank from "../components/PiggyBank";
@@ -18,6 +19,11 @@ function Welcome() {
   const { openDemo, unreachable } = useSession();
   const [opening, setOpening] = useState("");
   const [error, setError] = useState("");
+
+  /* A database that has been quiet takes a second to wake. Start now, before anyone taps. */
+  useEffect(() => {
+    api.get("/health").catch(() => {});
+  }, []);
 
   const open = (as) => async () => {
     setOpening(as);

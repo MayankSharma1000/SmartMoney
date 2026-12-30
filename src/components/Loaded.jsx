@@ -1,4 +1,5 @@
 import { refresh } from "../hooks/useData";
+import Loading from "./Loading";
 
 /** Shows a screen's data, or says that it is loading or why it could not. */
 function Loaded({ state, children }) {
@@ -10,7 +11,7 @@ function Loaded({ state, children }) {
       </>
     );
   }
-  return state.error ? <Failed message={state.error} /> : <p className="loading">Loading</p>;
+  return state.error ? <Failed message={state.error} /> : <Loading />;
 }
 
 function Failed({ message }) {

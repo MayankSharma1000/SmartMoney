@@ -7,11 +7,14 @@ import Page from "../components/Page";
 import Slider from "../components/Slider";
 import { useNotice } from "../context/Notice";
 import { useSession } from "../context/Session";
-import { refresh, useData } from "../hooks/useData";
+import { patchData, useData } from "../hooks/useData";
 import { useMoney } from "../hooks/useMoney";
 import { moveSplit } from "../utils/growth";
 
 const SAVE_AFTER = 600;
+
+/* The answer to a change is the whole plan, so there is nothing to ask for again. */
+const showPlan = ({ data }) => patchData((path) => path === "/money-plan", () => data);
 
 const NAMES = {
   needs: { name: "Needs", about: "Food, travel, bills, health, school" },
@@ -31,8 +34,7 @@ function Split({ data }) {
     if (!moved) return undefined;
     const timer = setTimeout(async () => {
       try {
-        await api.put("/money-plan", moved);
-        await refresh();
+        showPlan(await api.put("/money-plan", moved));
       } catch (error) {
         notify(error.message);
       }
@@ -94,11 +96,14 @@ function Steps({ data }) {
   const notify = useNotice();
   const { emergency, costlyDebt, done, plan } = data;
 
+  /* The box moves at once, and moves back if it could not be saved. */
   const tick = (name) => async (event) => {
+    const { checked } = event.target;
+    showPlan({ data: { ...data, plan: { ...plan, [name]: checked } } });
     try {
-      await api.put("/money-plan", { [name]: event.target.checked });
-      await refresh();
+      showPlan(await api.put("/money-plan", { [name]: checked }));
     } catch (error) {
+      showPlan({ data });
       notify(error.message);
     }
   };
@@ -137,7 +142,7 @@ function Steps({ data }) {
             )}
           </p>
           <p>
-            <Link to="/learn/costly-debt">{costlyDebt > 0 ? "How to clear it" : "Why card bills grow"}</Link>
+            {costlyDebt > 0 ? <Link to="/debt">Plan how to clear it</Link> : <Link to="/learn/costly-debt">Why card bills grow</Link>}
           </p>
         </Step>
         <Step done={done.cover} title="Cover the big risks">

@@ -15,6 +15,7 @@ const TOOLS = {
   ],
   adult: [
     { to: "/learn/income-plan", name: "Your income plan", about: "Split your pay and see your next step." },
+    { to: "/debt", name: "Clear your debts", about: "See when you will be free, and how to get there sooner." },
     { to: "/learn/grow", name: "Ways to grow money", about: "Compare eight options and do the sums." },
     { to: "/learn/scams", name: "Is it a scam?", about: "Check a message, or act after a fraud." }
   ]

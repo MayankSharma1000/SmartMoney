@@ -20,15 +20,18 @@ Every address starts with `/api`. All need a login except those marked "open". R
 | `GET /transactions` | One page. `page`, `limit` (up to 100), `search`, `kind`, `category`, `paymentMethod`, `from`, `to` |
 | `GET /transactions/export` | Every record, for reports |
 | `GET /transactions/learned` | Categories learned from corrections, by name |
-| `POST /transactions`, `PUT`, `DELETE /transactions/:id` | The category decides whether it is money in or out |
+| `POST /transactions`, `PUT`, `DELETE /transactions/:id` | The category decides whether it is money in or out. A new record may bring its own `id`; sent twice, it is added once |
 | `PATCH /transactions/categories` | Changes up to 100 categories, all or none |
 | `GET`, `POST /recurring-expenses`, `PUT`, `DELETE /recurring-expenses/:id` | Bills and regular income |
 | `GET`, `POST /savings`, `PUT`, `DELETE /savings/:id` | |
 | `GET`, `POST /investments`, `PUT`, `DELETE /investments/:id` | |
 | `GET /wealth` | What you own and owe, and net worth by month |
-| `POST /debts`, `PUT`, `DELETE /debts/:id` | |
+| `POST /debts`, `PUT`, `DELETE /debts/:id` | Adults |
+| `POST /debts/:id/payments` | Lowers what is left. The last payment removes the debt |
+| `GET`, `PUT /debts/plan` | Adults: debts, the chosen monthly amount and order, and usual spending on wants |
 | `GET`, `POST /budget` | This month's budget |
-| `GET /learn` | Lessons finished, with the best score in each |
+| `GET /learn` | Lessons finished, with the best score in each, and quick questions answered |
+| `PUT /learn/quick/:question`, `DELETE /learn/quick` | Remembers an answer; starts again |
 | `PUT /learn/:lesson` | Saves a quiz score. A lower score never replaces a higher one |
 | `GET`, `PUT /money-plan` | Adults: the income split, and progress on each next step |
 | `GET`, `POST /feedback` | |
