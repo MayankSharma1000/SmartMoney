@@ -61,7 +61,6 @@
   --on-top: var(--plum);
   --on-top-soft: var(--plum);
   --top-label: var(--plum);
-  --top-card: #fff0c4;
   --strong: var(--plum);
   --on-strong: #ffffff;
   --slide: #c2185b;
@@ -72,7 +71,6 @@
   --on-top: #ffffff;
   --on-top-soft: #e6d8ea;
   --top-label: var(--marigold);
-  --top-card: #47264f;
   --panel: #fbf5fc;
   --ground: #f3eaf6;
   --strong: var(--marigold);
@@ -100,5 +98,4 @@
 /* A softer marigold at night: still the piggy bank's colour, without the glare. */
 [data-theme="dark"][data-look="teen"] {
   --top: #e0a51f;
-  --top-card: #fbe3a4;
 }

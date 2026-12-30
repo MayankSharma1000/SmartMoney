@@ -1,44 +1,38 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { calculateBudgetStats } from "../utils/calculateBudgetStats.js";
 import { formatCurrency } from "../utils/formatCurrency.js";
 import { formatDate } from "../utils/formatDate.js";
 import { ageProblem } from "../utils/ageProblem.js";
 import { localToday } from "../utils/localToday.js";
-import { generateInsights } from "../utils/generateInsights.js";
+import { budgetStats, insightsOf } from "../utils/reportSummary.js";
 
 const plain = (text) => text.replace(/\s/g, " ");
 
 test("overspending is reported, not hidden", () => {
-  assert.deepEqual(calculateBudgetStats(50000, 69999), {
-    spent: 69999,
-    remaining: 0,
-    overspent: 19999,
-    percentageUsed: 140
-  });
+  assert.deepEqual(budgetStats(50000, 69999), { left: 0, over: 19999, percentUsed: 140 });
 });
 
 test("just over budget never rounds back to 100%", () => {
-  assert.equal(calculateBudgetStats(50000, 50100).percentageUsed, 101);
+  assert.equal(budgetStats(50000, 50100).percentUsed, 101);
 });
 
 test("just under budget never rounds up to 100%", () => {
-  assert.equal(calculateBudgetStats(50000, 49900).percentageUsed, 99);
+  assert.equal(budgetStats(50000, 49900).percentUsed, 99);
 });
 
 test("the budget insight uses this month's spending only", () => {
   const month = {
     monthlyBudget: 1000,
     totalExpenses: 100,
-    categoryChart: [{ category: "Food", amount: 100 }]
+    categories: [{ category: "Food", amount: 100 }]
   };
-  assert.ok(!generateInsights(month).some((text) => /budget/i.test(text)));
+  assert.ok(!insightsOf(month).some((text) => /budget/i.test(text)));
   assert.ok(
-    generateInsights({ ...month, totalExpenses: 850 }).some((text) => /80%/.test(text))
+    insightsOf({ ...month, totalExpenses: 850 }).some((text) => /80%/.test(text))
   );
   assert.ok(
-    generateInsights({ ...month, totalExpenses: 1200 }).some((text) => /over your/i.test(text))
+    insightsOf({ ...month, totalExpenses: 1200 }).some((text) => /over your/i.test(text))
   );
 });
 

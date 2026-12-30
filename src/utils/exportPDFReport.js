@@ -1,94 +1,40 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
-import {
-  safeArray,
-  getSummaryRows,
-  safeNumber,
-  formatDate,
-} from "./reportHelpers";
+import { formatDate } from "./formatDate";
 
-export const exportPDFReport = ({
-  currency = "INR",
-  dashboardData = {},
-  budgetStats = {},
-  transactions = [],
-  insights = [],
-}) => {
+const GAP = 12;
+
+export const exportPDFReport = ({ currency, summary, insights, transactions }) => {
   const doc = new jsPDF();
 
   /* The PDF's built-in font has no rupee sign, so amounts use the code. */
-  const money = (value) =>
-    `${currency} ${safeNumber(value).toLocaleString(
-      currency === "INR" ? "en-IN" : "en-US"
-    )}`;
-
-  const records = safeArray(transactions);
-  const safeInsights = safeArray(insights);
+  const money = (value) => `${currency} ${value.toLocaleString(currency === "INR" ? "en-IN" : "en-US")}`;
 
   doc.setFontSize(20);
   doc.text("SmartMoney Financial Report", 14, 18);
-
   doc.setFontSize(11);
-  doc.text(
-    `Generated on: ${new Date().toLocaleDateString("en-IN", { dateStyle: "medium" })}`,
-    14,
-    28
-  );
-
-  /* ---------- Financial Summary ---------- */
+  doc.text(`Generated on: ${new Date().toLocaleDateString("en-IN", { dateStyle: "medium" })}`, 14, 28);
 
   autoTable(doc, {
     startY: 38,
     head: [["Metric", "Value"]],
-    body: getSummaryRows({ dashboardData, budgetStats }).map(
-      ([label, value]) => [
-        label,
-        typeof value === "number" ? money(value) : value,
-      ]
-    ),
+    body: summary.map(([label, value]) => [label, typeof value === "number" ? money(value) : value])
   });
 
-  /* ---------- Smart Insights ---------- */
+  autoTable(doc, {
+    startY: doc.lastAutoTable.finalY + GAP,
+    head: [["Smart Insights"]],
+    body: insights.map((insight) => [insight])
+  });
 
-  if (safeInsights.length > 0) {
+  if (transactions.length) {
     autoTable(doc, {
-      startY: doc.lastAutoTable.finalY + 12,
-      head: [["Smart Insights"]],
-      body: safeInsights.map((item) => [
-        typeof item === "string"
-          ? item
-          : JSON.stringify(item),
-      ]),
-    });
-  }
-
-  /* ---------- Money in and out ---------- */
-
-  if (records.length > 0) {
-    const previousTableEnd =
-      doc.lastAutoTable?.finalY || 38;
-
-    autoTable(doc, {
-      startY: previousTableEnd + 12,
-      head: [
-        [
-          "Title",
-          "In or out",
-          "Category",
-          "Amount",
-          "Date",
-          "Payment",
-        ],
-      ],
-      body: records.map((record) => [
-        record?.title || "Untitled",
-        record?.kind === "income" ? "In" : "Out",
-        record?.category || "Uncategorized",
-        money(record?.amount),
-        formatDate(record?.date),
-        record?.paymentMethod || "N/A",
-      ]),
+      startY: doc.lastAutoTable.finalY + GAP,
+      head: [["Title", "In or out", "Category", "Amount", "Date", "Payment"]],
+      body: transactions.map(({ title, kind, category, amount, date, paymentMethod }) => [
+        title, kind === "income" ? "In" : "Out", category, money(amount), formatDate(date), paymentMethod
+      ])
     });
   }
 

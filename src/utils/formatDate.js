@@ -14,14 +14,3 @@ export function formatDate(value, { year = true } = {}) {
     ...(year && { year: "numeric" }),
   });
 }
-
-/** Whole days from today (the user's own today) until a saved date. */
-export function daysUntil(value, now = new Date()) {
-  const due = new Date(value);
-
-  return Math.round(
-    (Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate()) -
-      Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) /
-      (24 * 60 * 60 * 1000)
-  );
-}

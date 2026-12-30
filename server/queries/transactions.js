@@ -239,16 +239,6 @@ module.exports = {
       )
     )[0].balance,
 
-  /** Days 1-7, 8-14, 15-21 and the rest of the month. */
-  byWeek: (db, userId, from, before) =>
-    db.query(
-      `select least(4, ceil(extract(day from date) / 7.0))::int as week, sum(amount)::bigint as amount
-       from transactions
-       where user_id = $1 and kind = 'expense' and date >= $2 and date < $3
-       group by week`,
-      [userId, from, before]
-    ),
-
   /** One total for each month that has any spending. */
   monthTotals: (db, userId, from, before) =>
     db.query(

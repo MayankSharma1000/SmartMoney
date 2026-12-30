@@ -60,9 +60,7 @@ module.exports = {
   totals: async (db, userId) =>
     (
       await db.query(
-        `select count(*)::int as count, coalesce(sum(saved), 0)::bigint as saved,
-                coalesce(sum(target), 0)::bigint as target
-         from goals where user_id = $1`,
+        "select coalesce(sum(saved), 0)::bigint as saved from goals where user_id = $1",
         [userId]
       )
     )[0]
