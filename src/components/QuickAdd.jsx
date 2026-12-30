@@ -69,7 +69,7 @@ function QuickAdd({ onDone }) {
           }}
         />
         <button className="main-button" disabled={saving}>
-          Add
+          {saving ? "Adding" : "Add"}
         </button>
       </form>
       <Problem>{error}</Problem>

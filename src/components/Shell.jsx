@@ -1,11 +1,14 @@
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
 
 import { useNotice } from "../context/Notice";
 import { useSession } from "../context/Session";
+import { preload } from "../hooks/useData";
 import BirthdayStep from "../pages/BirthdayStep";
+import { activityPath } from "../utils/activityPath";
 import { logOut } from "../utils/logOut";
 import Icon from "./Icon";
+import Loading from "./Loading";
 
 const SCREENS = [
   { to: "/", name: "Home", icon: "home" },
@@ -15,6 +18,9 @@ const SCREENS = [
   { to: "/wealth", name: "Wealth", icon: "wealth", adultsOnly: true },
   { to: "/learn", name: "Learn", icon: "learn" }
 ];
+
+/* What Activity asks for when it opens. */
+const RECENT = activityPath({ search: "", kind: "", category: "", page: 1 });
 
 /** Says that this is sample data, and offers the ways out. */
 function DemoStrip() {
@@ -56,6 +62,18 @@ function DemoStrip() {
 /** Everything around the screens you see after logging in. */
 function Shell() {
   const { user } = useSession();
+  const ready = Boolean(user?.accountType);
+  const adult = user?.accountType === "adult";
+
+  /* Once the first screen has had its turn, get what the other tabs show. */
+  useEffect(() => {
+    if (!ready) return undefined;
+    const timer = setTimeout(
+      () => ["/home", "/savings", "/recurring-expenses", "/learn", RECENT, ...(adult ? ["/wealth", "/debts/plan"] : [])].forEach(preload),
+      1200
+    );
+    return () => clearTimeout(timer);
+  }, [ready, adult]);
 
   if (!user) return <Navigate to="/login" replace />;
   /* Accounts made before we asked for a date of birth. */
@@ -82,7 +100,7 @@ function Shell() {
           Account
         </NavLink>
       </nav>
-      <Suspense fallback={<main className="page" />}>
+      <Suspense fallback={<main className="page"><div className="panel"><Loading /></div></main>}>
         <Outlet />
       </Suspense>
     </div>

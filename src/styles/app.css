@@ -82,11 +82,14 @@ h1:focus { outline: none; }
   gap: 12px;
 }
 
-.loading {
-  padding: 32px var(--side);
-  text-align: center;
-  font-weight: 600;
-}
+.loading { display: grid; gap: 12px; padding: 8px 0; }
+#root > .loading { padding: 32px var(--side); }
+.loading i { height: 72px; border-radius: var(--round); background: var(--track); animation: waiting 1.2s ease-in-out infinite alternate; }
+.loading i:first-of-type { width: 45%; height: 28px; }
+/* Kept out of sight for four seconds. Most screens are long open by then. */
+.loading p { font-weight: 600; visibility: hidden; animation: appear 0s 4s forwards; }
+@keyframes waiting { to { opacity: 0.45; } }
+@keyframes appear { to { visibility: visible; } }
 
 /* ---------- Buttons ---------- */
 
@@ -693,6 +696,8 @@ details > p { margin-bottom: 12px; }
 .verdict { display: grid; gap: 6px; padding: 14px 16px; border-left: 6px solid var(--card-line); background: var(--track); }
 .verdict.careful { border-color: var(--marigold); }
 .verdict.stop { border-color: var(--more); }
+.debt { display: grid; gap: 4px; padding: 12px 0; }
+.plain { display: grid; gap: 8px; margin: 0; padding-left: 20px; list-style: disc; }
 .after ol, .steps { display: grid; gap: 16px; margin: 0; padding-left: 24px; }
 .after li::marker, .steps li::marker { font-weight: 800; }
 .step { gap: 6px; }
@@ -1085,6 +1090,8 @@ dialog::backdrop { background: rgb(20 5 24 / 0.6); }
   .lesson-list { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--gap); }
   .lesson-card { min-height: 128px; border-color: transparent; }
 
+  .debts .top { margin-bottom: var(--gap); }
+
   /* A lesson: its cards on the left, its quiz beside them. */
   .spread.lesson .panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lesson .panel > section.quiz { grid-area: 1 / 3 / span 2; }
@@ -1144,6 +1151,7 @@ dialog::backdrop { background: rgb(20 5 24 / 0.6); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+  .loading i { animation: none; }
 }
 
 /* High-contrast mode removes background colours, so bars and bands need edges. */

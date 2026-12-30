@@ -17,7 +17,9 @@ SmartMoney uses Postgres.
 | `goals` | Savings goals and how much is planned for each |
 | `goal_deposits` | Money put into or taken out of a goal, by day |
 | `holdings` | What someone owns |
-| `debts` | What someone owes |
+| `debts` | What someone owes, with its yearly interest and least monthly payment when known |
+| `debt_plans` | How much someone pays on debts each month, and which goes first |
+| `quick_answers` | Quick questions already answered |
 | `net_worth` | One row a month, for the line over time |
 | `lesson_progress` | The best quiz score in each lesson |
 | `money_plans` | How an adult splits their income, and the cover they say they have |

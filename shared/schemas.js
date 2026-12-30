@@ -141,7 +141,9 @@ const transaction = z.object({
   paymentMethod: choice(PAYMENT_METHODS, "Please enter a valid payment method")
 });
 
+/* The app chooses the id, so sending the same record twice adds it once. */
 export const newTransaction = transaction.extend({
+  id: z.uuid({ error: "Id is not valid." }).optional(),
   note: transaction.shape.note.default(""),
   paymentMethod: transaction.shape.paymentMethod.default("Cash")
 });
@@ -232,13 +234,31 @@ export const holdingChanges = holding
   .extend({ purchaseDate: day("Please enter a valid purchase date") })
   .partial();
 
+/* Blank means "I do not know", which is kept as null. */
+const orUnknown = (schema) => z.preprocess((value) => (value === "" ? null : value), schema.nullable().optional());
+
 export const debt = z.object({
   name: text("Name", 2, 100),
   type: choice(DEBT_TYPES, "Please choose a valid type"),
-  balance: amount("Please enter how much is left to pay", 1)
+  balance: amount("Please enter how much is left to pay", 1),
+  rate: orUnknown(
+    amount("Please enter the interest as a share a year, like 42", 0)
+      .refine((value) => value <= 500, "Please check the interest. It should be 500% a year or less.")
+  ),
+  payment: orUnknown(amount("Please enter the least you must pay each month", 1))
 });
 
 export const debtChanges = debt.partial();
+
+export const debtPlan = z.object({
+  monthly: amount("Please choose how much to pay each month", 1),
+  first: choice(["interest", "smallest"], "Please choose which debt goes first")
+});
+
+export const debtPayment = z.object({
+  amount: amount("Please enter how much you paid"),
+  addRecord: z.boolean({ error: "Please answer yes or no" }).default(false)
+});
 
 const blankIsMissing = (schema) =>
   z.preprocess((value) => (value === "" || value === null ? undefined : value), schema.optional());
@@ -271,6 +291,8 @@ export const moneyPlan = z
   );
 
 const count = z.number({ error: "The score is not valid." }).int("The score is not valid.").min(0, "The score is not valid.").max(50, "The score is not valid.");
+export const quickAnswer = z.object({ correct: z.boolean({ error: "Please answer yes or no" }) });
+
 export const quizResult = z
   .object({ score: count, total: count.min(1, "The score is not valid.") })
   .refine(({ score, total }) => score <= total, { error: "The score is not valid." });

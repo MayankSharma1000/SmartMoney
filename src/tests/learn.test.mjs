@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { LESSONS } from "../../shared/lessons.js";
+import { LESSONS, QUICK_QUESTIONS } from "../../shared/lessons.js";
 import { FACTS, isOld } from "../learn/facts.js";
 import { LESSON_WORDS } from "../learn/lessons.js";
 import { OPTIONS, ROWS } from "../learn/options.js";
@@ -22,6 +22,10 @@ test("every question has one answer that exists, and a reason", () => {
     assert.ok(question.why.length > 10, question.ask);
     assert.equal(new Set(question.options).size, question.options.length, question.ask);
   }
+});
+
+test("the server knows every quick question", () => {
+  for (const who of ["teen", "adult"]) assert.deepEqual(QUICK[who].map(({ id }) => id), QUICK_QUESTIONS[who]);
 });
 
 test("teens and adults never get the same quick question", () => {

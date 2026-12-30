@@ -10,12 +10,15 @@ const toPublic = (record) => ({ ...record, amount: fromPaise(record.amount) });
 
 module.exports = {
   async create(userId, record, today) {
-    const saved = await transactions.create(db, userId, {
+    const added = await transactions.create(db, userId, {
       ...record,
       kind: kindOf(record.category),
       amount: toPaise(record.amount),
       date: record.date || today
     });
+    /* The app sends a record again when the first answer got lost. */
+    const saved = added ?? (await transactions.update(db, userId, record.id, {}));
+    if (!saved) throw fail(409, "This record could not be added. Please try again.");
     await learnNew(userId, saved.title, saved.category);
     return toPublic(saved);
   },

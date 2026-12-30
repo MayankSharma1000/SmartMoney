@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { api } from "../api";
 import { Answer, DontKnow } from "../components/Answer";
 import { Problem } from "../components/Form";
+import Loading from "../components/Loading";
 import Page from "../components/Page";
 import { useSession } from "../context/Session";
 import { onRefresh } from "../hooks/useData";
@@ -35,6 +36,7 @@ function Ask() {
   const [asked, setAsked] = useState({ question: state?.question ?? "" });
   const [answer, setAnswer] = useState(null);
   const [error, setError] = useState("");
+  const [waiting, setWaiting] = useState(false);
 
   const askFor = (question) => {
     setTyped(question);
@@ -49,14 +51,16 @@ function Ask() {
   useEffect(() => {
     if (!asked.question) return undefined;
     let current = true;
+    setWaiting(true);
     const load = async () => {
       try {
-        const { data } = await api.post("/ask", asked);
+        const { data } = await api.post("/ask", asked, { repeat: true });
         if (current) setAnswer(data);
         if (current) setError("");
       } catch (problem) {
         if (current) setError(problem.message);
       }
+      if (current) setWaiting(false);
     };
     load();
     /* Changing a record below the answer changes the answer too. */
@@ -94,9 +98,10 @@ function Ask() {
     <Page title="Ask" top={top} layout="ask">
       <Problem>{error}</Problem>
       <div className="hidden" aria-live="polite">
-        {answer && !error ? (answer.understood ? `Answer ready: ${answer.title}` : "I don’t know that one") : ""}
+        {answer && !error && !waiting ? (answer.understood ? `Answer ready: ${answer.title}` : "I don’t know that one") : ""}
       </div>
-      {answer && (answer.understood ? <Answer answer={answer} /> : <DontKnow answer={answer} asked={asked.question} onAsk={askFor} />)}
+      {waiting && <Loading />}
+      {answer && !waiting && (answer.understood ? <Answer answer={answer} /> : <DontKnow answer={answer} asked={asked.question} onAsk={askFor} />)}
       <section className="tries">
         <h2>{answer ? "Ask something else" : "Try one of these"}</h2>
         <div className="examples">
