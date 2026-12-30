@@ -3,18 +3,11 @@ const debts = require("../queries/debts");
 const goals = require("../queries/goals");
 const holdings = require("../queries/holdings");
 const netWorth = require("../queries/netWorth");
+const { toPublic } = require("./debtService");
 const { startOfMonth } = require("../utils/calendar");
-const fail = require("../utils/fail");
-const { fromPaise, toPaise } = require("../utils/money");
+const { fromPaise } = require("../utils/money");
 
 const HISTORY_MONTHS = 12;
-
-const debtToPublic = (debt) => ({ ...debt, balance: fromPaise(debt.balance) });
-
-const debtInPaise = (debt) => ({
-  ...debt,
-  ...(debt.balance !== undefined && { balance: toPaise(debt.balance) })
-});
 
 const sum = (rows, field) => rows.reduce((total, row) => total + row[field], 0);
 
@@ -48,21 +41,8 @@ module.exports = {
         currentValue: fromPaise(currentValue),
         change: fromPaise(currentValue - investedAmount)
       })),
-      owed: owing.map(debtToPublic),
+      owed: owing.map(toPublic),
       history: history.map((row) => ({ month: row.month, netWorth: fromPaise(row.owned - row.owed) }))
     };
-  },
-
-  createDebt: async (userId, debt) =>
-    debtToPublic(await debts.create(db, userId, debtInPaise(debt))),
-
-  async updateDebt(userId, id, changes) {
-    const debt = await debts.update(db, userId, id, debtInPaise(changes));
-    if (!debt) throw fail(404, "Debt not found");
-    return debtToPublic(debt);
-  },
-
-  async removeDebt(userId, id) {
-    if (!(await debts.remove(db, userId, id))) throw fail(404, "Debt not found");
   }
 };

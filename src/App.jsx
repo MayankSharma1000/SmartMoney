@@ -1,27 +1,13 @@
-import { lazy, Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
+import Loading from "./components/Loading";
 import { useSession } from "./context/Session";
 import Welcome from "./pages/Welcome";
-
-const Shell = lazy(() => import("./components/Shell"));
-const Account = lazy(() => import("./pages/Account"));
-const Activity = lazy(() => import("./pages/Activity"));
-const Ask = lazy(() => import("./pages/Ask"));
-const Grow = lazy(() => import("./pages/Grow"));
-const Home = lazy(() => import("./pages/Home"));
-const IncomePlan = lazy(() => import("./pages/IncomePlan"));
-const Learn = lazy(() => import("./pages/Learn"));
-const Lesson = lazy(() => import("./pages/Lesson"));
-const Login = lazy(() => import("./pages/Login"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const Plan = lazy(() => import("./pages/Plan"));
-const Practice = lazy(() => import("./pages/Practice"));
-const Recover = lazy(() => import("./pages/Recover"));
-const Register = lazy(() => import("./pages/Register"));
-const Scams = lazy(() => import("./pages/Scams"));
-const Setup = lazy(() => import("./pages/Setup"));
-const Wealth = lazy(() => import("./pages/Wealth"));
+import {
+  Account, Activity, Ask, Debt, Grow, Home, IncomePlan, Learn, Lesson, loadScreens, Login, NotFound,
+  Plan, Practice, Recover, Register, Scams, Setup, Shell, Wealth
+} from "./screens";
 
 /* Addresses from before the redesign, in case someone saved one. */
 const MOVED = {
@@ -38,7 +24,9 @@ const MOVED = {
 function App() {
   const { user, checking, unreachable, check } = useSession();
 
-  if (checking) return <p className="loading">Loading</p>;
+  useEffect(loadScreens, []);
+
+  if (checking) return <Loading />;
 
   /* Someone who is not logged in can still read the first screen. */
   if (unreachable && !user && window.location.pathname !== "/") {
@@ -53,7 +41,7 @@ function App() {
   }
 
   return (
-    <Suspense fallback={<p className="loading">Loading</p>}>
+    <Suspense fallback={<Loading />}>
       <Routes>
         {!user && <Route path="/" element={<Welcome />} />}
         <Route path="/login" element={<Login />} />
@@ -67,6 +55,7 @@ function App() {
           <Route path="/ask" element={<Ask />} />
           <Route path="/plan" element={<Plan />} />
           <Route path="/wealth" element={<Wealth />} />
+          <Route path="/debt" element={<Debt />} />
           <Route path="/learn" element={<Learn />} />
           <Route path="/learn/grow" element={<Grow />} />
           <Route path="/learn/income-plan" element={<IncomePlan />} />

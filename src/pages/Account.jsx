@@ -8,7 +8,7 @@ import PasswordField from "../components/PasswordField";
 import RecoveryCode from "../components/RecoveryCode";
 import { useNotice } from "../context/Notice";
 import { useSession } from "../context/Session";
-import { refresh } from "../hooks/useData";
+import { refreshSoon } from "../hooks/useData";
 import { useForm } from "../hooks/useForm";
 import { useWide } from "../hooks/useWide";
 import { downloadReport } from "../utils/downloadReport";
@@ -46,7 +46,7 @@ function Details() {
         ...(monthlyIncome !== "" && { monthlyIncome })
       };
       update((await api.patch("/auth/profile", changes)).user);
-      await refresh();
+      await refreshSoon();
       notify("Saved.");
     }
   );

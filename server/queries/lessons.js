@@ -1,4 +1,16 @@
 module.exports = {
+  quickAnswers: async (db, userId) =>
+    (await db.query("select question from quick_answers where user_id = $1 order by question", [userId])).map((row) => row.question),
+
+  /* The first answer counts. */
+  saveQuickAnswer: (db, userId, question, correct) =>
+    db.query(
+      "insert into quick_answers (user_id, question, correct) values ($1, $2, $3) on conflict do nothing",
+      [userId, question, correct]
+    ),
+
+  forgetQuickAnswers: (db, userId) => db.query("delete from quick_answers where user_id = $1", [userId]),
+
   list: (db, userId) =>
     db.query("select lesson, score, total from lesson_progress where user_id = $1 order by done_at", [userId]),
 

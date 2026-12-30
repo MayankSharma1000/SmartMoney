@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api } from "../api";
 import { useNotice } from "../context/Notice";
 import { useSession } from "../context/Session";
-import { refresh } from "../hooks/useData";
+import { refreshSoon } from "../hooks/useData";
 import { useMoney } from "../hooks/useMoney";
 import { dayMonth } from "../utils/days";
 import RecordForm from "./RecordForm";
@@ -47,10 +47,10 @@ function Alerts({ alerts }) {
     setBusy(true);
     try {
       await change();
-      await refresh();
+      await refreshSoon();
       notify(said, async () => {
         await undo();
-        await refresh();
+        await refreshSoon();
       });
     } catch (error) {
       notify(error.message);

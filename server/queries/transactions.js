@@ -76,14 +76,16 @@ const matching = (
 };
 
 module.exports = {
+  /** Undefined when a record with this id is already there. */
   create: async (db, userId, record) =>
     (
       await db.query(
-        `insert into transactions (user_id, kind, title, category, amount, date, note, payment_method)
-         values ($1, $2, $3, $4, $5, $6, $7, $8) returning ${FIELDS}`,
+        `insert into transactions (user_id, kind, title, category, amount, date, note, payment_method, id)
+         values ($1, $2, $3, $4, $5, $6, $7, $8, coalesce($9::uuid, gen_random_uuid()))
+         on conflict (id) do nothing returning ${FIELDS}`,
         [
           userId, record.kind, record.title, record.category, record.amount,
-          record.date, record.note, record.paymentMethod
+          record.date, record.note, record.paymentMethod, record.id ?? null
         ]
       )
     )[0],

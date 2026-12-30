@@ -10,10 +10,10 @@ import { useSession } from "../context/Session";
 import { useData } from "../hooks/useData";
 import { useMoney } from "../hooks/useMoney";
 import { useRecords } from "../hooks/useRecords";
+import { activityPath } from "../utils/activityPath";
 import { dayTitle } from "../utils/days";
 import { localToday } from "../utils/localToday";
 
-const PER_PAGE = 30;
 const TYPING_PAUSE = 250;
 const CATEGORIES = [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES];
 
@@ -55,9 +55,7 @@ function Activity() {
   const search = useSettled(filters.typed);
   const { kind, category, page } = filters;
 
-  const list = useData(
-    `/transactions?${new URLSearchParams({ search, kind, category, page, limit: PER_PAGE })}`
-  );
+  const list = useData(activityPath({ search, kind, category, page }));
   const today = localToday();
   const teen = user.accountType === "teen";
 

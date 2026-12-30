@@ -5,10 +5,9 @@ const plans = require("../queries/moneyPlans");
 const transactions = require("../queries/transactions");
 const { moneyIn } = require("./homeService");
 const { postDueBills } = require("./recurringService");
-const { accountTypeOn } = require("../../shared/age.js");
 const { COSTLY_DEBTS, NEEDS } = require("../../shared/lessons.js");
+const adultsOnly = require("../utils/adultsOnly");
 const { startOfMonth } = require("../utils/calendar");
-const fail = require("../utils/fail");
 const { fromPaise } = require("../utils/money");
 
 const DEFAULT_PLAN = { needs: 50, wants: 30, savings: 20, healthCover: false, lifeCover: false };
@@ -29,10 +28,6 @@ const usualNeeds = async (userId, today) => {
   const used = months.filter((rows) => rows.length);
   /* Whole rupees: an average is not exact to the paisa. */
   return used.length ? Math.round(sum(used.flat().filter(isNeed)) / used.length / 100) * 100 : 0;
-};
-
-const adultsOnly = (user, today) => {
-  if (accountTypeOn(user.dateOfBirth, today) === "teen") throw fail(403, "This is for adult accounts");
 };
 
 const build = async (user, today) => {

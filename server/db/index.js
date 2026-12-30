@@ -17,11 +17,15 @@ const PARSERS = { 20: Number, 1082: (value) => value };
 let current;
 
 const openServer = (url) => {
-  const { Pool, types } = require("pg");
+  const { DatabaseError, Pool, types } = require("pg");
   const pool = new Pool({
     connectionString: url,
     max: 10,
-    connectionTimeoutMillis: 15000,
+    /* A lost connection gives an error within 10 seconds instead of hanging. */
+    connectionTimeoutMillis: 10000,
+    query_timeout: 10000,
+    idleTimeoutMillis: 5000,
+    keepAlive: true,
     types: { getTypeParser: (oid, format) => PARSERS[oid] || types.getTypeParser(oid, format) }
   });
   /* Closes idle connections before Vercel pauses the function. */
@@ -37,16 +41,24 @@ const openServer = (url) => {
     ...wrap(pool),
     async transaction(work) {
       const client = await pool.connect();
+      let lost = false;
       try {
         await client.query("begin");
         const result = await work(wrap(client));
         await client.query("commit");
         return result;
       } catch (error) {
-        await client.query("rollback").catch(() => {});
+        /* With the connection lost, Postgres undoes the work by itself. */
+        lost = error.message === "Query read timeout";
+        if (!lost) {
+          await client.query("rollback").catch((problem) => {
+            lost = !(problem instanceof DatabaseError);
+          });
+        }
         throw error;
       } finally {
-        client.release();
+        /* `true` closes a lost connection, so the next request gets a new one. */
+        client.release(lost);
       }
     },
     close: () => pool.end()

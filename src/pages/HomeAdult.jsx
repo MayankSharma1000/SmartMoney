@@ -13,7 +13,7 @@ import Page from "../components/Page";
 import QuickAdd from "../components/QuickAdd";
 import QuickQuestion from "../components/QuickQuestion";
 import { useSession } from "../context/Session";
-import { refresh } from "../hooks/useData";
+import { refreshSoon } from "../hooks/useData";
 import { useForm } from "../hooks/useForm";
 import { useMoney } from "../hooks/useMoney";
 import { useWide } from "../hooks/useWide";
@@ -64,7 +64,7 @@ function AskIncome() {
   const { update } = useSession();
   const form = useForm({ monthlyIncome: "" }, async (values) => {
     update((await api.patch("/auth/profile", values)).user);
-    await refresh();
+    await refreshSoon();
   });
 
   return (

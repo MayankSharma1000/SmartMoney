@@ -13,7 +13,7 @@ import Page from "../components/Page";
 import Term from "../components/Term";
 import { useNotice } from "../context/Notice";
 import { useSession } from "../context/Session";
-import { refresh, useData } from "../hooks/useData";
+import { refreshSoon, useData } from "../hooks/useData";
 import { useForm } from "../hooks/useForm";
 import { useMoney } from "../hooks/useMoney";
 import { addDays, dayMonth } from "../utils/days";
@@ -24,7 +24,7 @@ const useSave = (onClose) => {
   const notify = useNotice();
   return async (request, message) => {
     await request();
-    await refresh();
+    await refreshSoon();
     notify(message);
     onClose();
   };

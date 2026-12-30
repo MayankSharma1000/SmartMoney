@@ -128,8 +128,11 @@ const fillAdult = async (tx, userId, today) => {
   await own("Fixed deposit", "Fixed Deposit", 50000, 52300);
   await own("Savings account", "Bank account", 48000, 48000);
 
-  await debts.create(tx, userId, { name: "College loan", type: "Education loan", balance: toPaise(120000) });
-  await debts.create(tx, userId, { name: "Phone EMI", type: "Other", balance: toPaise(8400) });
+  const owe = (name, type, balance, rate, payment) =>
+    debts.create(tx, userId, { name, type, balance: toPaise(balance), rate, payment: toPaise(payment) });
+  await owe("College loan", "Education loan", 104000, 9.5, 2600);
+  await owe("Phone EMI", "Other", 8400, 0, 1400);
+  await owe("Credit card", "Credit card", 16000, 42, 800);
 
   await budgets.save(tx, userId, thisMonth, toPaise(35000));
   await lessons.save(tx, userId, { lesson: "split-your-income", score: 4, total: 4 });
