@@ -9,4 +9,4 @@ The full plan, with what "done" means for each phase, is in [UPGRADE-PLAN.md](UP
 | 3. Interface | Built; still to be tried by a few people |
 | 4. Learn, protect and grow | Done |
 | 5. Better than asking an AI | Done |
-| 6. Launch | Ready; the owner still has to [create the database and the site](07-Launch.md) |
+| 6. Launch | Done: [live](https://smart-money-teal.vercel.app) since 29 December 2026 |
